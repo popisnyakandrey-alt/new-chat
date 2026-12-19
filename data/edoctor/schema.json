@@ -1,0 +1,1010 @@
+{
+ "ks_content": {
+  "columns": [
+   "id",
+   "struc_id",
+   "rec_id",
+   "key",
+   "val"
+  ],
+  "types": [
+   "int",
+   "int",
+   "int",
+   "varchar",
+   "longtext"
+  ],
+  "rows": 15
+ },
+ "ks_be_users": {
+  "columns": [
+   "id",
+   "gid",
+   "login",
+   "password",
+   "status"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar",
+   "varchar",
+   "enum"
+  ],
+  "rows": 9
+ },
+ "ks_client": {
+  "columns": [
+   "id",
+   "name",
+   "type",
+   "text",
+   "logo",
+   "order",
+   "visible"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "int",
+   "longtext",
+   "varchar",
+   "int",
+   "int"
+  ],
+  "rows": 72
+ },
+ "ks_catalog_content": {
+  "columns": [
+   "id",
+   "struc_id",
+   "lang_alias",
+   "title",
+   "desc",
+   "text"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar",
+   "varchar",
+   "longtext",
+   "longtext"
+  ],
+  "rows": 1
+ },
+ "ks_forms": {
+  "columns": [
+   "id",
+   "name",
+   "display",
+   "visible",
+   "order",
+   "struc_type"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "varchar",
+   "tinyint",
+   "int",
+   "enum"
+  ],
+  "rows": 16
+ },
+ "ks_text_page": {
+  "columns": [
+   "id",
+   "struc_id",
+   "title",
+   "short_text",
+   "text",
+   "order",
+   "visible"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar",
+   "longtext",
+   "longtext",
+   "int",
+   "int"
+  ],
+  "rows": 32
+ },
+ "ks_news": {
+  "columns": [
+   "id",
+   "struc_id",
+   "title",
+   "data",
+   "short_text",
+   "text",
+   "order",
+   "visible"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar",
+   "date",
+   "longtext",
+   "longtext",
+   "int",
+   "int"
+  ],
+  "rows": 8
+ },
+ "ks_define": {
+  "columns": [
+   "id",
+   "title",
+   "var",
+   "val",
+   "form"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "varchar",
+   "longtext",
+   "enum"
+  ],
+  "rows": 9
+ },
+ "ks_project": {
+  "columns": [
+   "id",
+   "title",
+   "count_work_place",
+   "type",
+   "short_text",
+   "text",
+   "order",
+   "visible"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "int",
+   "int",
+   "longtext",
+   "longtext",
+   "int",
+   "int"
+  ],
+  "rows": 5
+ },
+ "ks_file": {
+  "columns": [
+   "id",
+   "struc_id",
+   "logo",
+   "file_name",
+   "title",
+   "desc",
+   "size",
+   "data_change",
+   "order",
+   "visible"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar",
+   "varchar",
+   "varchar",
+   "longtext",
+   "int",
+   "date",
+   "int",
+   "int"
+  ],
+  "rows": 4
+ },
+ "ks_fe_users": {
+  "columns": [
+   "id",
+   "name",
+   "login",
+   "email",
+   "password",
+   "add_data",
+   "last_visit",
+   "active",
+   "fio",
+   "phone",
+   "ras_version",
+   "ras_news"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "varchar",
+   "varchar",
+   "varchar",
+   "datetime",
+   "datetime",
+   "tinyint",
+   "varchar",
+   "varchar",
+   "int",
+   "int"
+  ],
+  "rows": 436
+ },
+ "ks_meta": {
+  "columns": [
+   "id",
+   "struc_id",
+   "rec_id",
+   "title",
+   "keywords",
+   "description",
+   "title_inherit",
+   "keywords_inherit",
+   "description_inherit"
+  ],
+  "types": [
+   "int",
+   "int",
+   "int",
+   "longtext",
+   "longtext",
+   "longtext",
+   "enum",
+   "enum",
+   "enum"
+  ],
+  "rows": 3
+ },
+ "ks_be_groups": {
+  "columns": [
+   "id",
+   "name",
+   "status"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "enum"
+  ],
+  "rows": 3
+ },
+ "ks_content_plus": {
+  "columns": [
+   "id",
+   "struc_id",
+   "desc"
+  ],
+  "types": [
+   "int",
+   "int",
+   "longtext"
+  ],
+  "rows": 0
+ },
+ "ks_counter_pages": {
+  "columns": [
+   "id",
+   "name"
+  ],
+  "types": [
+   "int",
+   "longtext"
+  ],
+  "rows": 0
+ },
+ "ks_content_gallery_group": {
+  "columns": [
+   "id",
+   "rec_id",
+   "order",
+   "title",
+   "desc"
+  ],
+  "types": [
+   "int",
+   "int",
+   "int",
+   "varchar",
+   "varchar"
+  ],
+  "rows": 0
+ },
+ "ks_fe_groups": {
+  "columns": [
+   "id",
+   "title",
+   "text"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "longtext"
+  ],
+  "rows": 3
+ },
+ "ks_forms_fields_types": {
+  "columns": [
+   "id",
+   "name",
+   "display"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "varchar"
+  ],
+  "rows": 14
+ },
+ "ks_modules": {
+  "columns": [
+   "id",
+   "name"
+  ],
+  "types": [
+   "int",
+   "varchar"
+  ],
+  "rows": 1
+ },
+ "ks_partners": {
+  "columns": [
+   "id",
+   "name",
+   "logo",
+   "text",
+   "order",
+   "visible"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "varchar",
+   "longtext",
+   "int",
+   "int"
+  ],
+  "rows": 1
+ },
+ "ks_word_group": {
+  "columns": [
+   "id",
+   "title"
+  ],
+  "types": [
+   "int",
+   "varchar"
+  ],
+  "rows": 1
+ },
+ "ks_spam": {
+  "columns": [
+   "id",
+   "email",
+   "status",
+   "struc_id"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "tinyint",
+   "int"
+  ],
+  "rows": 32
+ },
+ "ks_version": {
+  "columns": [
+   "id",
+   "name",
+   "data",
+   "text",
+   "order",
+   "visible"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "date",
+   "longtext",
+   "int",
+   "int"
+  ],
+  "rows": 0
+ },
+ "ks_be_permissions": {
+  "columns": [
+   "gid",
+   "node"
+  ],
+  "types": [
+   "int",
+   "int"
+  ],
+  "rows": 13
+ },
+ "ks_counter_search": {
+  "columns": [
+   "query",
+   "counter"
+  ],
+  "types": [
+   "varchar",
+   "int"
+  ],
+  "rows": 1
+ },
+ "ks_catalog_images": {
+  "columns": [
+   "id",
+   "struc_id",
+   "image"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar"
+  ],
+  "rows": 0
+ },
+ "ks_counter_ip": {
+  "columns": [
+   "id",
+   "ip",
+   "putdate",
+   "id_page"
+  ],
+  "types": [
+   "int",
+   "longtext",
+   "datetime",
+   "int"
+  ],
+  "rows": 0
+ },
+ "ks_content_lang": {
+  "columns": [
+   "id",
+   "alias",
+   "title",
+   "default"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "varchar",
+   "int"
+  ],
+  "rows": 1
+ },
+ "ks_ajax_mod": {
+  "columns": [
+   "id",
+   "param",
+   "module",
+   "method"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "varchar",
+   "varchar"
+  ],
+  "rows": 4
+ },
+ "ks_be_sessions": {
+  "columns": [
+   "id",
+   "sid",
+   "uid",
+   "ip",
+   "login_time"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "int",
+   "varchar",
+   "int"
+  ],
+  "rows": 104
+ },
+ "ks_catalog_pages": {
+  "columns": [
+   "id",
+   "content_id",
+   "title",
+   "text"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar",
+   "longtext"
+  ],
+  "rows": 0
+ },
+ "ks_be_available": {
+  "columns": [
+   "node",
+   "order",
+   "alias",
+   "display",
+   "visible"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar",
+   "varchar",
+   "tinyint"
+  ],
+  "rows": 16
+ },
+ "ks_fe_groups2permissions": {
+  "columns": [
+   "group_id",
+   "permission_id"
+  ],
+  "types": [
+   "int",
+   "int"
+  ],
+  "rows": 5
+ },
+ "ks_content_gallery": {
+  "columns": [
+   "id",
+   "rec_id",
+   "group_id",
+   "order",
+   "text",
+   "img"
+  ],
+  "types": [
+   "int",
+   "int",
+   "int",
+   "int",
+   "varchar",
+   "varchar"
+  ],
+  "rows": 0
+ },
+ "ks_fe_permissions": {
+  "columns": [
+   "id",
+   "rule",
+   "display"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "varchar"
+  ],
+  "rows": 4
+ },
+ "ks_form_field_params": {
+  "columns": [
+   "id",
+   "field_id",
+   "var",
+   "val"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar",
+   "varchar"
+  ],
+  "rows": 29
+ },
+ "ks_form_params": {
+  "columns": [
+   "id",
+   "form_id",
+   "var",
+   "val"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar",
+   "varchar"
+  ],
+  "rows": 34
+ },
+ "ks_map": {
+  "columns": [
+   "id",
+   "small_map",
+   "big_map"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "varchar"
+  ],
+  "rows": 1
+ },
+ "ks_fe_user_param_vals": {
+  "columns": [
+   "id",
+   "param_id",
+   "user_id",
+   "value"
+  ],
+  "types": [
+   "int",
+   "int",
+   "int",
+   "varchar"
+  ],
+  "rows": 66
+ },
+ "ks_lists": {
+  "columns": [
+   "id",
+   "lang",
+   "name",
+   "display"
+  ],
+  "types": [
+   "int",
+   "char",
+   "varchar",
+   "varchar"
+  ],
+  "rows": 4
+ },
+ "ks_catalog_struc": {
+  "columns": [
+   "id",
+   "pid",
+   "order",
+   "type",
+   "visible",
+   "new",
+   "spec",
+   "leader"
+  ],
+  "types": [
+   "int",
+   "int",
+   "int",
+   "enum",
+   "enum",
+   "int",
+   "int",
+   "int"
+  ],
+  "rows": 1
+ },
+ "ks_list_vals": {
+  "columns": [
+   "id",
+   "list_id",
+   "order",
+   "var",
+   "val"
+  ],
+  "types": [
+   "int",
+   "int",
+   "int",
+   "varchar",
+   "varchar"
+  ],
+  "rows": 15
+ },
+ "ks_catalog_uploads": {
+  "columns": [
+   "id",
+   "content_id",
+   "title",
+   "text",
+   "type",
+   "size",
+   "file",
+   "counter"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar",
+   "longtext",
+   "varchar",
+   "varchar",
+   "varchar",
+   "int"
+  ],
+  "rows": 0
+ },
+ "ks_rotator_counter": {
+  "columns": [
+   "bid",
+   "shows",
+   "clicks"
+  ],
+  "types": [
+   "int",
+   "int",
+   "int"
+  ],
+  "rows": 1
+ },
+ "ks_rotator_place": {
+  "columns": [
+   "pid",
+   "zone",
+   "page_id"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar"
+  ],
+  "rows": 2
+ },
+ "ks_poll_ip": {
+  "columns": [
+   "id",
+   "ip",
+   "date",
+   "poll_id",
+   "answer_id"
+  ],
+  "types": [
+   "int",
+   "longtext",
+   "varchar",
+   "int",
+   "int"
+  ],
+  "rows": 1
+ },
+ "ks_poll_answer": {
+  "columns": [
+   "id",
+   "answer",
+   "order",
+   "hit",
+   "poll_id"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "int",
+   "int",
+   "int"
+  ],
+  "rows": 8
+ },
+ "ks_poll": {
+  "columns": [
+   "id",
+   "question",
+   "archive",
+   "visible",
+   "date"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "tinyint",
+   "tinyint",
+   "varchar"
+  ],
+  "rows": 2
+ },
+ "ks_fe_user_param_vars": {
+  "columns": [
+   "id",
+   "var",
+   "title_ru",
+   "required",
+   "form",
+   "visible",
+   "order"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "varchar",
+   "tinyint",
+   "enum",
+   "tinyint",
+   "int"
+  ],
+  "rows": 3
+ },
+ "ks_fe_user_param_lists": {
+  "columns": [
+   "id",
+   "param_id",
+   "order",
+   "visible",
+   "value_ru",
+   "value_lv",
+   "default"
+  ],
+  "types": [
+   "int",
+   "int",
+   "int",
+   "tinyint",
+   "varchar",
+   "varchar",
+   "tinyint"
+  ],
+  "rows": 0
+ },
+ "ks_rotator_zone": {
+  "columns": [
+   "zone",
+   "alias",
+   "width",
+   "height"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "int",
+   "int"
+  ],
+  "rows": 1
+ },
+ "ks_rotator_context": {
+  "columns": [
+   "cid",
+   "text",
+   "link",
+   "visible",
+   "pid"
+  ],
+  "types": [
+   "int",
+   "varchar",
+   "varchar",
+   "enum",
+   "int"
+  ],
+  "rows": 0
+ },
+ "ks_words": {
+  "columns": [
+   "id",
+   "group_id",
+   "alias"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar"
+  ],
+  "rows": 5
+ },
+ "ks_resize_img": {
+  "columns": [
+   "id",
+   "width",
+   "height",
+   "width_thumb",
+   "height_thumb",
+   "comment"
+  ],
+  "types": [
+   "int",
+   "int",
+   "int",
+   "int",
+   "int",
+   "varchar"
+  ],
+  "rows": 3
+ },
+ "ks_rotator_banner": {
+  "columns": [
+   "bid",
+   "type",
+   "data",
+   "link",
+   "title",
+   "target",
+   "visible",
+   "pid"
+  ],
+  "types": [
+   "int",
+   "enum",
+   "longtext",
+   "varchar",
+   "varchar",
+   "varchar",
+   "enum",
+   "int"
+  ],
+  "rows": 3
+ },
+ "ks_form_fields": {
+  "columns": [
+   "id",
+   "form_id",
+   "name",
+   "display",
+   "type",
+   "list_id",
+   "def_val",
+   "require",
+   "condition",
+   "message"
+  ],
+  "types": [
+   "int",
+   "int",
+   "varchar",
+   "varchar",
+   "varchar",
+   "int",
+   "varchar",
+   "enum",
+   "varchar",
+   "varchar"
+  ],
+  "rows": 92
+ },
+ "ks_struc": {
+  "columns": [
+   "id",
+   "pid",
+   "order",
+   "alias",
+   "display",
+   "type",
+   "visible",
+   "lock",
+   "form",
+   "module"
+  ],
+  "types": [
+   "int",
+   "int",
+   "int",
+   "varchar",
+   "varchar",
+   "enum",
+   "enum",
+   "enum",
+   "int",
+   "varchar"
+  ],
+  "rows": 32
+ },
+ "ks_version_text": {
+  "columns": [
+   "id",
+   "version_id",
+   "data",
+   "user_id",
+   "type_id",
+   "module_id",
+   "text",
+   "order",
+   "visible"
+  ],
+  "types": [
+   "int",
+   "int",
+   "date",
+   "varchar",
+   "varchar",
+   "varchar",
+   "longtext",
+   "int",
+   "int"
+  ],
+  "rows": 5
+ }
+}

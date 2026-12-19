@@ -1,0 +1,567 @@
+{
+ "ks_be_groups": {
+  "0": {
+   "id": "1",
+   "status": "1",
+   "name": "content managers"
+  },
+  "1": {
+   "status": "1",
+   "id": "5",
+   "name": "managers"
+  },
+  "2": {
+   "status": "1",
+   "id": "6",
+   "name": "supervisors"
+  }
+ },
+ "ks_be_permissions": {
+  "0": {
+   "gid": "1",
+   "node": "1"
+  },
+  "1": {
+   "gid": "1",
+   "node": "2"
+  },
+  "2": {
+   "node": "3",
+   "gid": "1"
+  }
+ },
+ "ks_be_sessions": {
+  "0": {
+   "id": "1",
+   "uid": "1",
+   "login_time": "1204033204",
+   "ip": "2130706433",
+   "sid": "04de0dfc1541996a2dd84cf1011777ed"
+  },
+  "1": {
+   "id": "2",
+   "uid": "1",
+   "login_time": "1204582557",
+   "ip": "2130706433",
+   "sid": "05491cda4498a76ddcb518d9454ed0bb"
+  },
+  "2": {
+   "id": "3",
+   "uid": "1",
+   "ip": "2130706433",
+   "login_time": "1204638034",
+   "sid": "086d46b04e7b9ceeb38a208dca60fc90"
+  }
+ },
+ "ks_be_users": {
+  "0": {
+   "gid": "5",
+   "status": "1",
+   "id": "1",
+   "login": "abul",
+   "password": "knoppix"
+  },
+  "1": {
+   "id": "9",
+   "gid": "1",
+   "status": "1",
+   "login": "admin",
+   "password": "qazwsx"
+  },
+  "2": {
+   "gid": "5",
+   "status": "0",
+   "id": "17",
+   "password": "dmit",
+   "login": "alkuz"
+  }
+ },
+ "ks_catalog_content": {
+  "0": {
+   "text": "",
+   "desc": "",
+   "struc_id": "1",
+   "id": "1",
+   "lang_alias": "ru",
+   "title": "Каталог"
+  },
+  "1": {
+   "lang_alias": "",
+   "id": "",
+   "struc_id": "",
+   "title": "",
+   "desc": "",
+   "text": ""
+  },
+  "2": {
+   "id": "",
+   "struc_id": "",
+   "lang_alias": "",
+   "title": "",
+   "desc": "",
+   "text": ""
+  }
+ },
+ "ks_client": {
+  "0": {
+   "logo": "",
+   "text": "",
+   "type": "4",
+   "id": "5",
+   "visible": "1",
+   "order": "1",
+   "name": "ГУ «Республиканская больница» Управления делами Президента Республики Беларусь"
+  },
+  "1": {
+   "type": "4",
+   "text": "",
+   "logo": "",
+   "id": "6",
+   "order": "2",
+   "visible": "1",
+   "name": "УЗ «Гродненская областная клиническая больница»"
+  },
+  "2": {
+   "logo": "",
+   "text": "",
+   "id": "7",
+   "type": "4",
+   "order": "3",
+   "visible": "0",
+   "name": "Учреждение здравоохранения «Брестская областная больница»"
+  }
+ },
+ "ks_content": {
+  "0": {
+   "struc_id": "2",
+   "rec_id": "1",
+   "id": "1",
+   "key": "text",
+   "val": "<p><br/>\r\n</p>"
+  },
+  "1": {
+   "id": "4",
+   "rec_id": "4",
+   "struc_id": "5",
+   "key": "text",
+   "val": "Ut euismod arcu non libero. Nulla felis. Pellentesque ut sapien. Nam sed felis non arcu sollicitudin"
+  },
+  "2": {
+   "rec_id": "5",
+   "id": "5",
+   "struc_id": "21",
+   "key": "text",
+   "val": "<img width=\"110\" height=\"90\" align=\"left\" alt=\"\" style=\"MARGIN-RIGHT: 10px\" src=\"http://edoctor.by/u"
+  }
+ },
+ "ks_counter_pages": {
+  "0": {
+   "name": "",
+   "id": ""
+  },
+  "1": {
+   "id": "",
+   "name": ""
+  },
+  "2": {
+   "name": "",
+   "id": ""
+  }
+ },
+ "ks_counter_search": {
+  "0": {
+   "counter": "1",
+   "query": "статья"
+  },
+  "1": {
+   "counter": "",
+   "query": ""
+  },
+  "2": {
+   "query": "",
+   "counter": ""
+  }
+ },
+ "ks_define": {
+  "0": {
+   "val": "5",
+   "id": "1",
+   "form": "input",
+   "var": "client_count",
+   "title": "Количество записей на странице клиенты"
+  },
+  "1": {
+   "id": "11",
+   "form": "input",
+   "var": "mail1",
+   "val": "olga.golovko@bsl.by",
+   "title": "E-Mail для вопросов специалисту"
+  },
+  "2": {
+   "id": "12",
+   "var": "mail2",
+   "form": "input",
+   "val": "olga.golovko@bsl.by",
+   "title": "E-Mail для записис на Демо"
+  }
+ },
+ "ks_fe_groups": {
+  "0": {
+   "text": "",
+   "id": "1",
+   "title": "unregistered"
+  },
+  "1": {
+   "text": "",
+   "id": "2",
+   "title": "registered"
+  },
+  "2": {
+   "text": "",
+   "id": "3",
+   "title": "moderator"
+  }
+ },
+ "ks_fe_permissions": {
+  "0": {
+   "id": "1",
+   "rule": "add",
+   "display": "Создавать записи"
+  },
+  "1": {
+   "id": "2",
+   "rule": "edit_all",
+   "display": "Редактировать записи"
+  },
+  "2": {
+   "id": "3",
+   "rule": "delete_all",
+   "display": "Удалять записи"
+  }
+ },
+ "ks_fe_users": {
+  "0": {
+   "name": "",
+   "active": "0",
+   "id": "33",
+   "ras_version": "0",
+   "ras_news": "0",
+   "login": "ncgb",
+   "phone": "530550",
+   "email": "info@ncgb.by",
+   "fio": "Новополоцк ЦГБ",
+   "last_visit": "0000-00-00 00:00:00",
+   "add_data": "2010-11-08 08:50:57",
+   "password": "b8ed4ab86f945ee1aed649b25bb63eb8"
+  },
+  "1": {
+   "name": "",
+   "id": "34",
+   "login": "rasolka",
+   "active": "1",
+   "ras_version": "0",
+   "ras_news": "0",
+   "email": "olga.rasolko@bsl.by",
+   "phone": "396 15 03",
+   "add_data": "2009-03-16 11:09:06",
+   "last_visit": "2009-03-16 13:58:12",
+   "password": "98279f04fd60e31f434d6330b4381bcd",
+   "fio": "Расолько Ольга Александровна"
+  },
+  "2": {
+   "name": "",
+   "id": "35",
+   "login": "dmit",
+   "active": "1",
+   "phone": "",
+   "ras_version": "0",
+   "ras_news": "0",
+   "email": "dmit@belsoft.by",
+   "add_data": "2009-01-28 16:37:43",
+   "last_visit": "2019-04-09 09:44:07",
+   "fio": "Мицура Дмитрий Владимирович",
+   "password": "f81f04e058ef7f9c8f20f2eb3aff3275"
+  }
+ },
+ "ks_file": {
+  "0": {
+   "desc": "",
+   "id": "2",
+   "visible": "1",
+   "order": "7",
+   "struc_id": "43",
+   "size": "156672",
+   "data_change": "2008-10-26",
+   "logo": "9d53807f0feb.gif",
+   "file_name": "aa4b61defc64.doc",
+   "title": "Наименование модуля"
+  },
+  "1": {
+   "id": "7",
+   "struc_id": "44",
+   "size": "156672",
+   "order": "1",
+   "visible": "1",
+   "data_change": "2008-10-27",
+   "file_name": "c9206cbe6f13.doc",
+   "logo": "084a402f4f29.gif",
+   "title": "Наименование модуля",
+   "desc": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas fermentum, elit non lobortis curs"
+  },
+  "2": {
+   "id": "8",
+   "struc_id": "43",
+   "file_name": "",
+   "desc": "",
+   "order": "5",
+   "visible": "1",
+   "size": "156672",
+   "title": "zczcdsfafd",
+   "data_change": "2008-10-27",
+   "logo": "160773d7db60.gif"
+  }
+ },
+ "ks_forms": {
+  "0": {
+   "order": "2",
+   "id": "1",
+   "visible": "1",
+   "struc_type": "page",
+   "name": "announces",
+   "display": "Текстовая страница"
+  },
+  "1": {
+   "visible": "1",
+   "id": "2",
+   "order": "3",
+   "struc_type": "list",
+   "name": "default",
+   "display": "Новости"
+  },
+  "2": {
+   "id": "3",
+   "visible": "0",
+   "order": "11",
+   "struc_type": "list",
+   "name": "downloads",
+   "display": "Рекламные компании и акции"
+  }
+ },
+ "ks_lists": {
+  "0": {
+   "id": "1",
+   "lang": "ru",
+   "name": "client",
+   "display": "Типы учреждений здравоохранения для клиентов"
+  },
+  "1": {
+   "id": "2",
+   "lang": "ru",
+   "name": "module",
+   "display": "Список пользователей для контроля версий"
+  },
+  "2": {
+   "id": "3",
+   "lang": "ru",
+   "display": "Тип операции",
+   "name": "type_operation"
+  }
+ },
+ "ks_meta": {
+  "0": {
+   "keywords": "",
+   "description": "",
+   "title": "",
+   "description_inherit": "",
+   "keywords_inherit": "",
+   "rec_id": "0",
+   "id": "1",
+   "struc_id": "4",
+   "title_inherit": "1"
+  },
+  "1": {
+   "title": "",
+   "keywords": "",
+   "id": "2",
+   "description": "",
+   "rec_id": "0",
+   "struc_id": "6",
+   "keywords_inherit": "",
+   "description_inherit": "",
+   "title_inherit": "1"
+  },
+  "2": {
+   "title": "",
+   "keywords": "",
+   "description": "",
+   "description_inherit": "",
+   "rec_id": "0",
+   "keywords_inherit": "",
+   "id": "3",
+   "title_inherit": "0",
+   "struc_id": "21"
+  }
+ },
+ "ks_news": {
+  "0": {
+   "order": "6",
+   "visible": "1",
+   "id": "1",
+   "struc_id": "32",
+   "data": "2018-05-25",
+   "title": "Приказ Министерства здравоохранения Республики Беларусь  №536 от 25.05.2018 г.\"",
+   "short_text": "Вступил в действие Приказ Министерства здравоохранения Республики Беларусь  №536 от 25.05.2018 г.\"О ",
+   "text": "<div style=\"text-align: justify;\">Вступил в действие Приказ Министерства здравоохранения Республики "
+  },
+  "1": {
+   "id": "2",
+   "struc_id": "32",
+   "order": "4",
+   "visible": "1",
+   "data": "2018-06-17",
+   "title": "День медицинского работника",
+   "short_text": "Поздравляем с днем медицинского работника! ",
+   "text": "<div style=\"text-align: justify;\">Дорогие медицинские работники! Поздравляем вас с вашим профессиона"
+  },
+  "2": {
+   "id": "7",
+   "struc_id": "32",
+   "data": "2017-01-03",
+   "order": "10",
+   "visible": "1",
+   "title": "Пилотный проект автоматизированной информационной системы \"Электронный рецепт»",
+   "short_text": "В Пинском регионе с 01.01.2017 г.  стартовал пилотный проект автоматизированной информационной систе",
+   "text": "<div style=\"text-align: justify;\">В Пинском регионе с 01.01.2017 г.  стартовал пилотный проект автом"
+  }
+ },
+ "ks_partners": {
+  "0": {
+   "order": "1",
+   "id": "7",
+   "visible": "1",
+   "name": "Махаон",
+   "logo": "a3889179c287.gif",
+   "text": "<span style=\"font-weight: bold;\"><span style=\"font-weight: normal;\"></span>\r\n<h3 style=\"text-align: "
+  },
+  "1": {
+   "text": "",
+   "id": "",
+   "logo": "",
+   "name": "",
+   "order": "",
+   "visible": ""
+  },
+  "2": {
+   "id": "",
+   "name": "",
+   "logo": "",
+   "text": "",
+   "visible": "",
+   "order": ""
+  }
+ },
+ "ks_poll": {
+  "0": {
+   "id": "1",
+   "visible": "1",
+   "archive": "1",
+   "date": "1200437590",
+   "question": "Кто оплачивает Ваши разговоры по мобильному телефону?"
+  },
+  "1": {
+   "id": "3",
+   "visible": "1",
+   "archive": "0",
+   "date": "1200439400",
+   "question": "ккккккккккк ккккк?"
+  },
+  "2": {
+   "id": "",
+   "question": "",
+   "archive": "",
+   "visible": "",
+   "date": ""
+  }
+ },
+ "ks_project": {
+  "0": {
+   "order": "1",
+   "type": "4",
+   "visible": "1",
+   "id": "4",
+   "count_work_place": "500",
+   "title": "Больницы",
+   "text": "<div style=\"text-align: justify;\"> В процессе внедрения и эксплуатации ГИС Edoctor создана современн",
+   "short_text": "<div>УЗ \"Гродненская областная клиническая больница\" </div>\r\n<div>УЗ \"Пинская центральная городская "
+  },
+  "1": {
+   "id": "6",
+   "type": "5",
+   "order": "4",
+   "count_work_place": "100",
+   "visible": "1",
+   "title": "Медицинские центры",
+   "short_text": "<div>ГУ \"Республиканский клинический медицинский центр\" Управления делами Президента РБ</div>\r\n<div>",
+   "text": "<div style=\"text-align: justify;\"> В процессе внедрения и эксплуатации ГИС Edoctor создана современн"
+  },
+  "2": {
+   "id": "9",
+   "type": "1",
+   "count_work_place": "200",
+   "order": "5",
+   "visible": "1",
+   "title": "Медсанчасти",
+   "short_text": "<div>Медико-санитарная часть ОАО \"Минский автомобильный завод\" - управляющая компания холдинга \"БЕЛА",
+   "text": "<div style=\"text-align: justify;\"> В процессе внедрения и эксплуатации ГИС Edoctor создана современн"
+  }
+ },
+ "ks_spam": {
+  "0": {
+   "status": "1",
+   "struc_id": "0",
+   "id": "11",
+   "email": "oid...p@list.ru"
+  },
+  "1": {
+   "status": "1",
+   "struc_id": "0",
+   "id": "12",
+   "email": "vitalik_vg@mail.ru"
+  },
+  "2": {
+   "id": "13",
+   "status": "1",
+   "struc_id": "0",
+   "email": "kuirig@rambler.ru"
+  }
+ },
+ "ks_text_page": {
+  "0": {
+   "id": "7",
+   "visible": "1",
+   "order": "4",
+   "struc_id": "29",
+   "title": "АРМ «Стоматолог»",
+   "short_text": "Ведение карты пациента, формирование зубной формулы",
+   "text": "<ul style=\"text-align: justify;\">\r\n    <li>ведение электронной стоматологической  карты пациента;</l"
+  },
+  "1": {
+   "id": "8",
+   "struc_id": "29",
+   "order": "3",
+   "visible": "1",
+   "short_text": "Ведение истории болезни пациента",
+   "title": "АРМ «Терапевт» и узкие специалисты",
+   "text": "<ul>\r\n    <li style=\"text-align: justify;\">ведение электронной амбулаторной карты и истории болезни "
+  },
+  "2": {
+   "id": "9",
+   "struc_id": "29",
+   "order": "1",
+   "visible": "1",
+   "short_text": "Администрирование ",
+   "title": "АРМ «Администратор»",
+   "text": "<ul>\r\n    <li>ведение нормативно-справочной информации;</li>\r\n    <li> ведение системы аутентификаци"
+  }
+ }
+}

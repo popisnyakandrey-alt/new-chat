@@ -1,0 +1,17 @@
+{
+  "host": "bsl.by",
+  "finding": "F-13",
+  "severity": "CRITICAL",
+  "oracleTrue": 798,
+  "oracleFalse": 9,
+  "endpoint": "POST /index.php",
+  "parameter": "id",
+  "handler": "get_one_news",
+  "database": "bslby_edoctor",
+  "dbUser": "bslby_edoctor@localhost",
+  "server": "nginx/1.14.0",
+  "php": "5.6.40",
+  "mysql": "5.7.44-log",
+  "tables": 58,
+  "capturedAt": "2025-12-19"
+}
