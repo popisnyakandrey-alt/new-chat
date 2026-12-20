@@ -1,0 +1,8 @@
+{"table": "ks_poll_answer", "offset": 4, "window": 1, "rows": [{"id": "8", "answer": "111", "order": "0", "hit": "0", "poll_id": "3"}], "empty": false, "truncated": false, "bytes": 12}
+{"table": "ks_poll_answer", "offset": 6, "window": 1, "rows": [{"id": "10", "answer": "333", "order": "0", "hit": "1", "poll_id": "3"}], "empty": false, "truncated": false, "bytes": 13}
+{"table": "ks_poll_answer", "offset": 5, "window": 1, "rows": [{"id": "9", "answer": "2222", "order": "0", "hit": "1", "poll_id": "3"}], "empty": false, "truncated": false, "bytes": 13}
+{"table": "ks_poll_answer", "offset": 7, "window": 1, "rows": [{"id": "11", "answer": "444", "order": "0", "hit": "0", "poll_id": "3"}], "empty": false, "truncated": false, "bytes": 13}
+{"table": "ks_poll_answer", "offset": 0, "window": 1, "rows": [{"id": "1", "answer": "Я сам оплачиваю", "order": "1", "hit": "1", "poll_id": "1"}], "empty": false, "truncated": false, "bytes": 24}
+{"table": "ks_poll_answer", "offset": 3, "window": 1, "rows": [{"id": "4", "answer": "Я вообще не плачу", "order": "4", "hit": "2", "poll_id": "1"}], "empty": false, "truncated": false, "bytes": 26}
+{"table": "ks_poll_answer", "offset": 2, "window": 1, "rows": [{"id": "3", "answer": "Все оплачивает мой муж!", "order": "3", "hit": "2", "poll_id": "1"}], "empty": false, "truncated": false, "bytes": 32}
+{"table": "ks_poll_answer", "offset": 1, "window": 1, "rows": [{"id": "2", "answer": "Мама с папой платят за меня", "order": "2", "hit": "0", "poll_id": "1"}], "empty": false, "truncated": false, "bytes": 36}

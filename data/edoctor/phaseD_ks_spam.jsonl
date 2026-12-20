@@ -1,0 +1,32 @@
+{"table": "ks_spam", "offset": 7, "window": 1, "rows": [{"id": "18", "email": "amir@bsl.by", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 19}
+{"table": "ks_spam", "offset": 0, "window": 1, "rows": [{"id": "11", "email": "oid...p@list.ru", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 23}
+{"table": "ks_spam", "offset": 4, "window": 1, "rows": [{"id": "15", "email": "director@bsf.by", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 23}
+{"table": "ks_spam", "offset": 2, "window": 1, "rows": [{"id": "13", "email": "kuirig@rambler.ru", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 25}
+{"table": "ks_spam", "offset": 6, "window": 1, "rows": [{"id": "17", "email": "bukrey1995@bk.ru", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 24}
+{"table": "ks_spam", "offset": 3, "window": 1, "rows": [{"id": "14", "email": "liskos@gmail.com", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 24}
+{"table": "ks_spam", "offset": 1, "window": 1, "rows": [{"id": "12", "email": "vitalik_vg@mail.ru", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 26}
+{"table": "ks_spam", "offset": 9, "window": 1, "rows": [{"id": "20", "email": "audit'q@example.com", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 27}
+{"table": "ks_spam", "offset": 5, "window": 1, "rows": [{"id": "16", "email": "sashagrodno@mail.ru", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 27}
+{"table": "ks_spam", "offset": 19, "window": 1, "rows": [{"id": "32", "email": "%", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 9}
+{"table": "ks_spam", "offset": 8, "window": 1, "rows": [{"id": "19", "email": "audit-test-9182@example.com", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 35}
+{"table": "ks_spam", "offset": 20, "window": 1, "rows": [{"id": "33", "email": "a", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 9}
+{"table": "ks_spam", "offset": 21, "window": 1, "rows": [{"id": "34", "email": "e", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 9}
+{"table": "ks_spam", "offset": 22, "window": 1, "rows": [{"id": "35", "email": "@", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 9}
+{"table": "ks_spam", "offset": 13, "window": 1, "rows": [{"id": "24", "email": "zzz-nonexistent-9182' AND '1'='1", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 40}
+{"table": "ks_spam", "offset": 14, "window": 1, "rows": [{"id": "25", "email": "' OR '1'='1", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 19}
+{"table": "ks_spam", "offset": 11, "window": 1, "rows": [{"id": "22", "email": "zzz-nonexistent-9182' OR '1'='1", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 39}
+{"table": "ks_spam", "offset": 12, "window": 1, "rows": [{"id": "23", "email": "zzz-nonexistent-9182' AND '1'='2", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 40}
+{"table": "ks_spam", "offset": 10, "window": 1, "rows": [{"id": "21", "email": "zzz-nonexistent-9182@example.com", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 40}
+{"table": "ks_spam", "offset": 15, "window": 1, "rows": [{"id": "26", "email": "' OR 1=1-- -", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 20}
+{"table": "ks_spam", "offset": 16, "window": 1, "rows": [{"id": "27", "email": "' OR 1=2-- -", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 20}
+{"table": "ks_spam", "offset": 24, "window": 1, "rows": [{"id": "37", "email": "com", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 11}
+{"table": "ks_spam", "offset": 23, "window": 1, "rows": [{"id": "36", "email": "example", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 15}
+{"table": "ks_spam", "offset": 30, "window": 1, "rows": [{"id": "43", "email": "_", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 9}
+{"table": "ks_spam", "offset": 27, "window": 1, "rows": [{"id": "40", "email": "a%", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 10}
+{"table": "ks_spam", "offset": 25, "window": 1, "rows": [{"id": "38", "email": "case", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 12}
+{"table": "ks_spam", "offset": 28, "window": 1, "rows": [{"id": "41", "email": "%@%", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 11}
+{"table": "ks_spam", "offset": 29, "window": 1, "rows": [{"id": "42", "email": "case%", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 13}
+{"table": "ks_spam", "offset": 26, "window": 1, "rows": [{"id": "39", "email": "case-test", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 17}
+{"table": "ks_spam", "offset": 17, "window": 1, "rows": [{"id": "28", "email": "zzz-flag-1@example.com", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 30}
+{"table": "ks_spam", "offset": 18, "window": 1, "rows": [{"id": "29", "email": "zzz-flag-1 OR 1=1@example.com", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 37}
+{"table": "ks_spam", "offset": 31, "window": 1, "rows": [{"id": "44", "email": "case-test-9182@example.com", "status": "1", "struc_id": "0"}], "empty": false, "truncated": false, "bytes": 34}

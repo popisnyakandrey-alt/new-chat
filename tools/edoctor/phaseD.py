@@ -75,6 +75,17 @@ def load_schema():
         return json.load(fh)
 
 
+def order_cols(cols):
+    """Columns to sort a window by.
+
+    Most tables carry an `id`, but a few link tables (ks_fe_groups2permissions,
+    ks_be_permissions) have none.  Sorting by `id` there is a SQL error, and
+    the failed query looks exactly like an empty table, so those tables fall
+    back to sorting by every column they have.
+    """
+    return ['id'] if 'id' in cols else list(cols)
+
+
 def pack_expr(table, cols, window, offset, where=None):
     """SQL expression producing the packed blob for one row window.
 
@@ -85,10 +96,11 @@ def pack_expr(table, cols, window, offset, where=None):
     sel = ','.join('`%s`' % c for c in cols)
     parts = ','.join('IFNULL(`%s`,CONCAT(0x1d))' % c for c in cols)
     cond = ('WHERE ' + where) if where else ''
+    order = ','.join('`%s`' % c for c in order_cols(cols))
     return (
-        "SELECT CONCAT(GROUP_CONCAT(CONCAT_WS(0x1f,{parts}) ORDER BY `id` SEPARATOR 0x1e),0x1e) "
-        "FROM (SELECT {sel} FROM `{table}` {cond} ORDER BY `id` LIMIT {w} OFFSET {o}) x"
-    ).format(parts=parts, sel=sel, table=table, cond=cond, w=window, o=offset)
+        "SELECT CONCAT(GROUP_CONCAT(CONCAT_WS(0x1f,{parts}) ORDER BY {order} SEPARATOR 0x1e),0x1e) "
+        "FROM (SELECT {sel} FROM `{table}` {cond} ORDER BY {order} LIMIT {w} OFFSET {o}) x"
+    ).format(parts=parts, sel=sel, table=table, cond=cond, order=order, w=window, o=offset)
 
 
 def pack_len_expr(table, cols, window, offset):
@@ -96,10 +108,11 @@ def pack_len_expr(table, cols, window, offset):
     group_concat_max_len cut-off."""
     sel = ','.join('`%s`' % c for c in cols)
     parts = ','.join('IFNULL(`%s`,CONCAT(0x1d))' % c for c in cols)
+    order = ','.join('`%s`' % c for c in order_cols(cols))
     return (
-        "SELECT LENGTH(GROUP_CONCAT(CONCAT_WS(0x1f,{parts}) ORDER BY `id` SEPARATOR 0x1e)) "
-        "FROM (SELECT {sel} FROM `{table}` ORDER BY `id` LIMIT {w} OFFSET {o}) x"
-    ).format(parts=parts, sel=sel, table=table, w=window, o=offset)
+        "SELECT LENGTH(GROUP_CONCAT(CONCAT_WS(0x1f,{parts}) ORDER BY {order} SEPARATOR 0x1e)) "
+        "FROM (SELECT {sel} FROM `{table}` ORDER BY {order} LIMIT {w} OFFSET {o}) x"
+    ).format(parts=parts, sel=sel, table=table, order=order, w=window, o=offset)
 
 
 def split_rows(blob):
@@ -278,8 +291,11 @@ def main():
         except Exception as e:
             print('  FAIL %s: %s' % (t, e), flush=True)
             continue
-        got = sum(1 for _ in open(path))
+        got = sum(1 for _ in open(path)) if os.path.exists(path) else 0
         print('  %s -> %s  окон=%d  %.0fs' % (t, os.path.basename(path), got, time.time() - t0), flush=True)
+        if got == 0 and meta['rows']:
+            print('  ВНИМАНИЕ %s: в схеме %d строк, извлечено 0 — проверьте запрос'
+                  % (t, meta['rows']), flush=True)
 
 
 if __name__ == '__main__':

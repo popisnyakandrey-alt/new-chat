@@ -1,0 +1,2 @@
+{"table": "ks_poll", "offset": 1, "window": 1, "rows": [{"id": "3", "question": "ккккккккккк ккккк?", "archive": "0", "visible": "1", "date": "1200439400"}], "empty": false, "truncated": false, "bytes": 36}
+{"table": "ks_poll", "offset": 0, "window": 1, "rows": [{"id": "1", "question": "Кто оплачивает Ваши разговоры по мобильному телефону?", "archive": "1", "visible": "1", "date": "1200437590"}], "empty": false, "truncated": false, "bytes": 71}

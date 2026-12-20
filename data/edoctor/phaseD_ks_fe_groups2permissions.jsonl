@@ -1,0 +1,5 @@
+{"table": "ks_fe_groups2permissions", "offset": 3, "window": 1, "rows": [{"group_id": "3", "permission_id": "3"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_fe_groups2permissions", "offset": 0, "window": 1, "rows": [{"group_id": "1", "permission_id": "1"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_fe_groups2permissions", "offset": 2, "window": 1, "rows": [{"group_id": "3", "permission_id": "2"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_fe_groups2permissions", "offset": 4, "window": 1, "rows": [{"group_id": "3", "permission_id": "4"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_fe_groups2permissions", "offset": 1, "window": 1, "rows": [{"group_id": "3", "permission_id": "1"}], "empty": false, "truncated": false, "bytes": 4}

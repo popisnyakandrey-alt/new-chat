@@ -1,0 +1,4 @@
+{"table": "ks_fe_permissions", "offset": 0, "window": 1, "rows": [{"id": "1", "rule": "add", "display": "Создавать записи"}], "empty": false, "truncated": false, "bytes": 23}
+{"table": "ks_fe_permissions", "offset": 3, "window": 1, "rows": [{"id": "4", "rule": "comment", "display": "Чистить каменты"}], "empty": false, "truncated": false, "bytes": 26}
+{"table": "ks_fe_permissions", "offset": 2, "window": 1, "rows": [{"id": "3", "rule": "delete_all", "display": "Удалять записи"}], "empty": false, "truncated": false, "bytes": 28}
+{"table": "ks_fe_permissions", "offset": 1, "window": 1, "rows": [{"id": "2", "rule": "edit_all", "display": "Редактировать записи"}], "empty": false, "truncated": false, "bytes": 32}

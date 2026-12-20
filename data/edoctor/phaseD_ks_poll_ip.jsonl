@@ -1,0 +1,1 @@
+{"table": "ks_poll_ip", "offset": 0, "window": 1, "rows": [{"id": "2", "ip": "127.0.0.1", "date": "1200507422", "poll_id": "0", "answer_id": "9"}], "empty": false, "truncated": false, "bytes": 27}

@@ -1,0 +1,13 @@
+{"table": "ks_be_permissions", "offset": 1, "window": 1, "rows": [{"gid": "1", "node": "2"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_be_permissions", "offset": 11, "window": 1, "rows": [{"gid": "6", "node": "2"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_be_permissions", "offset": 2, "window": 1, "rows": [{"gid": "1", "node": "3"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_be_permissions", "offset": 5, "window": 1, "rows": [{"gid": "1", "node": "7"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_be_permissions", "offset": 4, "window": 1, "rows": [{"gid": "1", "node": "6"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_be_permissions", "offset": 0, "window": 1, "rows": [{"gid": "1", "node": "1"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_be_permissions", "offset": 3, "window": 1, "rows": [{"gid": "1", "node": "4"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_be_permissions", "offset": 12, "window": 1, "rows": [{"gid": "6", "node": "3"}], "empty": false, "truncated": false, "bytes": 4}
+{"table": "ks_be_permissions", "offset": 9, "window": 1, "rows": [{"gid": "1", "node": "17"}], "empty": false, "truncated": false, "bytes": 5}
+{"table": "ks_be_permissions", "offset": 8, "window": 1, "rows": [{"gid": "1", "node": "12"}], "empty": false, "truncated": false, "bytes": 5}
+{"table": "ks_be_permissions", "offset": 6, "window": 1, "rows": [{"gid": "1", "node": "10"}], "empty": false, "truncated": false, "bytes": 5}
+{"table": "ks_be_permissions", "offset": 7, "window": 1, "rows": [{"gid": "1", "node": "11"}], "empty": false, "truncated": false, "bytes": 5}
+{"table": "ks_be_permissions", "offset": 10, "window": 1, "rows": [{"gid": "5", "node": "17"}], "empty": false, "truncated": false, "bytes": 5}

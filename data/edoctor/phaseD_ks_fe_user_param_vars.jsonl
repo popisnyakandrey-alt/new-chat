@@ -1,0 +1,3 @@
+{"table": "ks_fe_user_param_vars", "offset": 2, "window": 1, "rows": [{"id": "3", "var": "phone", "title_ru": "Телефон", "required": "1", "form": "input", "visible": "1", "order": "3"}], "empty": false, "truncated": false, "bytes": 28}
+{"table": "ks_fe_user_param_vars", "offset": 0, "window": 1, "rows": [{"id": "1", "var": "first_name", "title_ru": "Имя", "required": "1", "form": "input", "visible": "1", "order": "1"}], "empty": false, "truncated": false, "bytes": 29}
+{"table": "ks_fe_user_param_vars", "offset": 1, "window": 1, "rows": [{"id": "2", "var": "last_name", "title_ru": "Фамилия", "required": "1", "form": "input", "visible": "1", "order": "2"}], "empty": false, "truncated": false, "bytes": 32}

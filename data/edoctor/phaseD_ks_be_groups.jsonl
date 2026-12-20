@@ -1,0 +1,3 @@
+{"table": "ks_be_groups", "offset": 1, "window": 1, "rows": [{"id": "5", "name": "managers", "status": "1"}], "empty": false, "truncated": false, "bytes": 13}
+{"table": "ks_be_groups", "offset": 0, "window": 1, "rows": [{"id": "1", "name": "supervisors", "status": "1"}], "empty": false, "truncated": false, "bytes": 16}
+{"table": "ks_be_groups", "offset": 2, "window": 1, "rows": [{"id": "6", "name": "content managers", "status": "1"}], "empty": false, "truncated": false, "bytes": 21}

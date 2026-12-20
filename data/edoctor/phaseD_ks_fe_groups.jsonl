@@ -1,0 +1,3 @@
+{"table": "ks_fe_groups", "offset": 2, "window": 1, "rows": [{"id": "3", "title": "moderator", "text": ""}], "empty": false, "truncated": false, "bytes": 13}
+{"table": "ks_fe_groups", "offset": 1, "window": 1, "rows": [{"id": "2", "title": "registered", "text": ""}], "empty": false, "truncated": false, "bytes": 14}
+{"table": "ks_fe_groups", "offset": 0, "window": 1, "rows": [{"id": "1", "title": "unregistered", "text": ""}], "empty": false, "truncated": false, "bytes": 16}
