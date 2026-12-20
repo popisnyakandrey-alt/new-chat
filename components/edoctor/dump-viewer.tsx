@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Database, FileWarning, Table2, Rows3, Waypoints, Users, KeyRound, Shield } from 'lucide-react'
+import { Database, FileWarning, Table2, Rows3, Waypoints, Users, KeyRound, Shield, Activity } from 'lucide-react'
 import { target, schema, sampleRows, tablesWithRows, tablesWithSamples } from '@/lib/edoctor'
 import { TableIndex } from './table-index'
 import { SchemaPanel } from './schema-panel'
@@ -13,11 +13,13 @@ import { AccessPanel } from './access-panel'
 import { AdminPanelView } from './admin-panel'
 import { OracleStrip } from './oracle-strip'
 import { ExportButton } from './export-button'
+import { StatusPanel } from './status-panel'
 
-type Tab = 'finding' | 'access' | 'admin' | 'people' | 'schema' | 'rows' | 'method'
+type Tab = 'finding' | 'status' | 'access' | 'admin' | 'people' | 'schema' | 'rows' | 'method'
 
 const TABS: Array<{ id: Tab; label: string; icon: typeof Database }> = [
   { id: 'finding', label: 'Находка', icon: FileWarning },
+  { id: 'status', label: 'Статус', icon: Activity },
   { id: 'access', label: 'Доступ', icon: KeyRound },
   { id: 'admin', label: 'Админка', icon: Shield },
   { id: 'people', label: 'Люди', icon: Users },
@@ -141,6 +143,8 @@ export function DumpViewer() {
               <FindingPanel />
             </div>
           )}
+
+          {tab === 'status' && <StatusPanel />}
 
           {tab === 'access' && <AccessPanel />}
 

@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-12-20T07:19:10Z",
+  "checkedAtLabel": "20.12.2026, 07:19–07:40 UTC",
+  "host": "edoctor.by",
+  "serverIp": "87.232.64.116",
+  "note": "bsl.by и edoctor.by — один сервер, два vhost; вектор F-13 работает только на портале edoctor.by",
+  "liveness": [
+    { "label": "Сайт отвечает", "value": "HTTP 200, тело 6.7 KB", "state": "ok" },
+    { "label": "Слепой оракул", "value": "1 AND (1=1) → 798 B; 1 AND (1=2) → 9 B", "state": "critical" },
+    { "label": "Подзапросы", "value": "SELECT / IF / information_schema проходят", "state": "critical" },
+    { "label": "Сервер БД", "value": "MySQL 5.7.44-cll-lve, PHP 5.6.40, nginx 1.14.0", "state": "warn" },
+    { "label": "База", "value": "bslby_edoctor @ bslby_edoctor@localhost", "state": "warn" },
+    { "label": "WAF", "value": "JS-челлендж wssplashchk, решается автоматически (1 за сессию)", "state": "warn" },
+    { "label": "Вход в админку", "value": "root (пароль из дампа) → 302, доступ подтверждён", "state": "critical" },
+    { "label": "Исправление", "value": "не внесено — вектор открыт на момент проверки", "state": "critical" }
+  ],
+  "freshness": [
+    { "label": "Последний вход администратора", "value": "2026-12-20 07:20 UTC" },
+    { "label": "Последний визит в портал", "value": "2026-12-20 09:46 (UTC+3)" },
+    { "label": "Последняя регистрация учётки", "value": "2026-12-19 19:25 (UTC+3)" },
+    { "label": "max(id) ks_fe_users", "value": "468 при 436 строках — были удаления" },
+    { "label": "max(id) ks_be_sessions", "value": "126 при 104 строках в дампе" },
+    { "label": "Последняя новость", "value": "2018-08-05 — контент сайта не обновлялся" }
+  ],
+  "drift": {
+    "tablesDump": 58,
+    "tablesLive": 59,
+    "rowsDump": 1121,
+    "rowsLive": 1153,
+    "newTables": [{ "name": "ks_word_value", "rows": 10, "note": "значения справочника слов" }],
+    "changed": [{ "table": "ks_be_sessions", "dump": 104, "live": 126, "delta": 22 }],
+    "unchanged": 57,
+    "method": "live COUNT(*) по всем 58 таблицам дампа, 14 соединений, 1450 запросов за 58 с"
+  },
+  "scope": {
+    "schemasVisible": ["bslby_edoctor", "information_schema"],
+    "otherSchemas": "нет — права пользователя ограничены одной базой",
+    "patientLikeTables": [],
+    "largestTable": { "name": "ks_fe_users", "rows": 436, "what": "учётные записи клиник и врачей портала" },
+    "humanTables": [
+      { "name": "ks_fe_users", "rows": 436, "what": "клиники и врачи портала (B2B), не пациенты" },
+      { "name": "ks_client", "rows": 72, "what": "медицинские организации" },
+      { "name": "ks_be_users", "rows": 9, "what": "администраторы CMS" },
+      { "name": "ks_be_sessions", "rows": 126, "what": "журнал входов администраторов" }
+    ],
+    "conclusion": "Пациентских данных в этой базе нет: нет ни записей на приём, ни медкарт, ни личных кабинетов. 436 записей — полный объём, а не срез."
+  },
+  "capacity": {
+    "blind": {
+      "title": "Слепой канал (F-13)",
+      "rate": "25 запросов/с на 14 соединениях, ~2.7 запроса на байт",
+      "throughput": "≈ 9 Б/с",
+      "million": "1 млн строк × 200 Б = 200 МБ → ≈ 250 дней",
+      "verdict": "Для миллиона строк непригоден"
+    },
+    "admin": {
+      "title": "Канал админки (load_data)",
+      "rate": "element_on_page=300 отдаёт до 300 строк целиком за один GET, ~0.5 с/запрос",
+      "throughput": "≈ 200 строк/с на соединение (≈ 2 400 строк/с на 12)",
+      "million": "1 млн строк = 3 334 запроса → ≈ 28 мин на одном соединении, ≈ 3 мин на 12",
+      "verdict": "Миллион строк берётся за минуты — узкое место не канал, а наличие данных"
+    },
+    "pagination": "curent_page инъецируется арифметически (2-1 → 1-я страница, 3-1 → 2-я), IF() на этом эндпоинте режется фильтром",
+    "remaining": [
+      "ks_fe_users — извлечено 84 из 436 (остальное дозабрать)",
+      "ks_be_sessions — дозабрать 22 новые сессии",
+      "ks_word_value — новая таблица, 10 строк"
+    ]
+  }
+}
