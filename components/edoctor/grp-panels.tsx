@@ -1,4 +1,5 @@
-import { finding, matrix, matrixMismatches, probeBodies } from '@/lib/grp'
+import { useState } from 'react'
+import { finding, matrix, matrixMismatches, people, probeBodies, speed } from '@/lib/grp'
 
 function Section({
   title,
@@ -433,7 +434,264 @@ export function GrpMethodPanel() {
           <li className="text-foreground">tools/grp/bodies.py — сырые ответы сервиса на характерные пробы</li>
           <li className="text-foreground">tools/grp/unp_probe.py — таблицы с колонкой UNP и счётчики по ним</li>
           <li className="text-foreground">tools/grp/search_table.py — поиск таблицы поиска по колонке FULL_NAME</li>
+          <li className="text-foreground">tools/grp/harvest.py — конвейер выгрузки: поиск УНП и чтение ФИО одновременно</li>
+          <li className="text-foreground">tools/grp/bench_mix.py — пропускная способность сервиса при разном числе соединений</li>
+          <li className="text-foreground">tools/grp/channel_probe.py — сколько бит несёт один ответ</li>
+          <li className="text-foreground">tools/grp/validate_fast.py — сверка быстрого чтения с уже собранными записями</li>
         </ul>
+      </Section>
+    </div>
+  )
+}
+
+export function GrpPeoplePanel() {
+  const [query, setQuery] = useState('')
+  const run = people.run
+  const rows = people.rows
+  const needle = query.trim().toLowerCase()
+  const visible = needle
+    ? rows.filter(
+        (row) =>
+          row.full_name.toLowerCase().includes(needle) || row.unp.includes(needle)
+      )
+    : rows
+  return (
+    <div className="max-w-4xl space-y-4 font-sans text-[13px] leading-relaxed text-muted-foreground">
+      <Section title="Выгрузка реестра">
+        <p>
+          Через слепой канал собрано{' '}
+          <span className="font-mono text-foreground">{people.total}</span> записей реестра
+          физических лиц: УНП и ФИО. Ни одна строка не оборвана —{' '}
+          <span className="font-mono text-foreground">
+            {people.complete ? 'проверка полноты пройдена' : 'есть обрывы'}
+          </span>
+          . Длина ФИО — от {people.lengthMin} до {people.lengthMax} знаков, в среднем{' '}
+          {people.lengthAvg}.
+        </p>
+        {run && run.recordsPerMinute ? (
+          <dl className="mt-3 grid gap-x-4 gap-y-1 font-mono text-[12px] sm:grid-cols-[13rem_1fr]">
+            <dt className="text-muted-foreground">темп</dt>
+            <dd className="text-foreground">
+              {run.recordsPerMinute} записей/мин, {run.requestsPerSecond} запросов/с
+            </dd>
+            <dt className="text-muted-foreground">цена записи</dt>
+            <dd className="text-foreground">
+              {run.requestsPerRecord} запросов — поиск {run.searchPerRecord}, чтение{' '}
+              {run.readPerRecord}
+            </dd>
+            <dt className="text-muted-foreground">конфигурация</dt>
+            <dd className="text-foreground">
+              потоков чтения {run.config?.workers ?? '—'}, читателей{' '}
+              {run.config?.readers ?? '—'}, цепочек {run.config?.chains ?? '—'}, лимит{' '}
+              {run.config?.rate ?? '—'} запросов/с
+            </dd>
+          </dl>
+        ) : null}
+      </Section>
+
+      {people.commonParts.length > 0 ? (
+        <Section title="Частые части ФИО">
+          <ul className="space-y-1 font-mono text-[12px]">
+            {people.commonParts.map((part) => (
+              <li key={part.name} className="flex items-center gap-2">
+                <span className="w-40 truncate text-foreground">{part.name}</span>
+                <span className="h-1 flex-1 overflow-hidden rounded-full bg-border">
+                  <span
+                    className="block h-full bg-ok/70"
+                    style={{
+                      width: `${Math.max(
+                        4,
+                        Math.round((part.count / people.commonParts[0].count) * 100)
+                      )}%`,
+                    }}
+                  />
+                </span>
+                <span className="w-8 shrink-0 text-right tabular-nums text-muted-foreground">
+                  {part.count}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
+      <Section title="Записи">
+        <div className="mb-2 flex flex-wrap items-center gap-3">
+          <label className="sr-only" htmlFor="grp-people-filter">
+            Фильтр по ФИО или УНП
+          </label>
+          <input
+            id="grp-people-filter"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Фильтр по ФИО или УНП"
+            className="w-full max-w-xs rounded-md border border-border bg-background px-3 py-1.5 font-mono text-[12px] text-foreground outline-none placeholder:text-muted-foreground focus:border-accent"
+          />
+          <span className="font-mono text-[11px] text-muted-foreground">
+            {visible.length} из {rows.length}
+          </span>
+        </div>
+        <div className="max-h-[60vh] overflow-auto rounded-md border border-border">
+          <table className="w-full border-collapse font-mono text-[12px]">
+            <thead className="sticky top-0 z-10">
+              <tr className="bg-secondary/95 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase backdrop-blur">
+                <th scope="col" className="px-3 py-2 font-normal">
+                  УНП
+                </th>
+                <th scope="col" className="px-3 py-2 font-normal">
+                  ФИО
+                </th>
+                <th scope="col" className="px-3 py-2 font-normal">
+                  снято
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map((row) => (
+                <tr key={row.unp} className="border-t border-border/70 hover:bg-accent/40">
+                  <td className="px-3 py-1.5 whitespace-nowrap tabular-nums text-muted-foreground">
+                    {row.unp}
+                  </td>
+                  <td className="px-3 py-1.5 text-foreground">{row.full_name}</td>
+                  <td className="px-3 py-1.5 whitespace-nowrap tabular-nums text-muted-foreground">
+                    {row.at?.slice(0, 19).replace('T', ' ') ?? '—'}
+                  </td>
+                </tr>
+              ))}
+              {visible.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={3}
+                    className="px-3 py-4 text-center text-muted-foreground"
+                  >
+                    Ничего не найдено
+                  </td>
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+    </div>
+  )
+}
+
+export function GrpSpeedPanel() {
+  const maxRps = Math.max(...speed.capacity.points.map((p) => p.rps))
+  return (
+    <div className="max-w-4xl space-y-4 font-sans text-[13px] leading-relaxed text-muted-foreground">
+      <Section title="Предел канала">
+        <p>{speed.channel.summary}</p>
+        <div className="mt-3 overflow-hidden rounded-md border border-border">
+          <table className="w-full border-collapse font-mono text-[12px]">
+            <thead>
+              <tr className="bg-secondary/95 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                <th scope="col" className="px-3 py-2 font-normal">
+                  проба
+                </th>
+                <th scope="col" className="px-3 py-2 font-normal">
+                  байт
+                </th>
+                <th scope="col" className="px-3 py-2 font-normal">
+                  вывод
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {speed.channel.probes.map((probe) => (
+                <tr key={probe.case} className="border-t border-border/70">
+                  <td className="px-3 py-1.5 whitespace-nowrap text-foreground">{probe.case}</td>
+                  <td className="px-3 py-1.5 tabular-nums text-muted-foreground">
+                    {probe.bytes}
+                  </td>
+                  <td className="px-3 py-1.5 text-muted-foreground">{probe.verdict}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section title="Ёмкость сервиса">
+        <p>{speed.capacity.summary}</p>
+        <ul className="mt-3 space-y-1.5 font-mono text-[12px]">
+          {speed.capacity.points.map((point) => (
+            <li key={point.workers} className="flex items-center gap-2">
+              <span className="w-24 shrink-0 tabular-nums text-muted-foreground">
+                {point.workers} соединений
+              </span>
+              <span className="h-2 flex-1 overflow-hidden rounded-full bg-border">
+                <span
+                  className="block h-full bg-accent"
+                  style={{ width: `${Math.max(4, Math.round((point.rps / maxRps) * 100))}%` }}
+                />
+              </span>
+              <span className="w-20 shrink-0 text-right tabular-nums whitespace-nowrap text-foreground">
+                {point.rps} зап/с
+              </span>
+              <span className="w-14 shrink-0 text-right tabular-nums whitespace-nowrap text-muted-foreground">
+                {point.p50} с
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Было — стало">
+        <ul className="space-y-2 font-mono text-[12px]">
+          {speed.stages.map((stage) => (
+            <li key={stage.id} className="border-t border-border/70 pt-2">
+              <div className="flex flex-wrap items-baseline gap-x-3">
+                <span className="rounded-sm bg-accent px-1.5 py-0.5 text-[11px] text-ok">
+                  {stage.id}
+                </span>
+                <span className="text-foreground">{stage.name}</span>
+                <span className="tabular-nums text-muted-foreground">
+                  {stage.recordsPerMinute} записей/мин · {stage.requestsPerRecord} запросов на
+                  запись · {stage.requestsPerSecond} запросов/с
+                </span>
+              </div>
+              <p className="mt-1 font-sans text-muted-foreground">{stage.note}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Бюджет запросов на запись">
+        <dl className="grid gap-x-4 gap-y-1 font-mono text-[12px] sm:grid-cols-[13rem_1fr]">
+          <dt className="text-muted-foreground">{speed.budget.search.title}</dt>
+          <dd className="text-foreground">
+            {speed.budget.search.requests} запросов — {speed.budget.search.detail}
+          </dd>
+          <dt className="text-muted-foreground">{speed.budget.read.title}</dt>
+          <dd className="text-foreground">
+            {speed.budget.read.requests} запросов — {speed.budget.read.detail}
+          </dd>
+          <dt className="text-muted-foreground">{speed.budget.floor.title}</dt>
+          <dd className="text-foreground">
+            {speed.budget.floor.requests} запросов — {speed.budget.floor.detail}
+          </dd>
+        </dl>
+      </Section>
+
+      <Section title="Конвейер">
+        <p>{speed.pipeline.summary}</p>
+        <ol className="mt-3 space-y-1.5 font-mono text-[12px]">
+          {speed.pipeline.steps.map((step, index) => (
+            <li key={step.title} className="flex gap-3">
+              <span className="shrink-0 text-muted-foreground">{index + 1}</span>
+              <span>
+                <span className="text-foreground">{step.title}</span>{' '}
+                <span className="text-muted-foreground">— {step.detail}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 font-mono text-[12px] text-muted-foreground">
+          раздельные бюджеты темпа: поиск {speed.pipeline.budgetSplit.search}%, чтение{' '}
+          {speed.pipeline.budgetSplit.read}%
+        </p>
       </Section>
     </div>
   )

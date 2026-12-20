@@ -1,6 +1,8 @@
 import findpersonRaw from '@/data/grp/findperson.json'
 import matrixRaw from '@/data/grp/matrix.json'
 import bodiesRaw from '@/data/grp/probe_bodies.json'
+import peopleRaw from '@/data/grp/people.json'
+import speedRaw from '@/data/grp/speed.json'
 
 export type GrpVector = {
   dto: string
@@ -100,9 +102,87 @@ export type ProbeBodiesDoc = {
   rows: ProbeBodyRow[]
 }
 
+export type GrpPersonRow = {
+  unp: string
+  full_name: string
+  at: string
+}
+
+export type GrpRunStats = {
+  generatedAt: string
+  seconds: number
+  records: number
+  requests: number
+  searchRequests: number
+  readRequests: number
+  searches: number
+  requestsPerRecord: number
+  searchPerRecord: number
+  readPerRecord: number
+  requestsPerSecond: number
+  latencySeconds: number
+  concurrency: number
+  recordsPerMinute: number
+  config: {
+    workers: number
+    readers: number
+    chains: number
+    rate: number
+    finderShare: number
+  }
+}
+
+export type GrpPeopleDoc = {
+  generatedAt: string
+  source: string
+  total: number
+  complete: boolean
+  lengthMin: number
+  lengthMax: number
+  lengthAvg: number
+  uniqueUnp: number
+  commonParts: Array<{ name: string; count: number }>
+  rows: GrpPersonRow[]
+  run: Partial<GrpRunStats>
+}
+
+export type GrpSpeedDoc = {
+  generatedAt: string
+  title: string
+  channel: {
+    summary: string
+    probes: Array<{ case: string; status: number; bytes: number; verdict: string }>
+  }
+  capacity: {
+    summary: string
+    points: Array<{ workers: number; rps: number; p50: number }>
+    plateau: number
+  }
+  stages: Array<{
+    id: string
+    name: string
+    recordsPerMinute: number
+    requestsPerRecord: number
+    requestsPerSecond: number
+    note: string
+  }>
+  budget: {
+    search: { title: string; requests: number; detail: string }
+    read: { title: string; requests: number; detail: string }
+    floor: { title: string; requests: number; detail: string }
+  }
+  pipeline: {
+    summary: string
+    steps: Array<{ title: string; detail: string }>
+    budgetSplit: { search: number; read: number }
+  }
+}
+
 export const finding = findpersonRaw as GrpFinding
 export const matrix = matrixRaw as MatrixDoc
 export const probeBodies = bodiesRaw as ProbeBodiesDoc
+export const people = peopleRaw as GrpPeopleDoc
+export const speed = speedRaw as GrpSpeedDoc
 
 export function matrixMismatches(rows: MatrixRow[]): MatrixRow[] {
   return rows.filter((row) => row.expected !== 'ошибка' && row.expected !== row.observed)

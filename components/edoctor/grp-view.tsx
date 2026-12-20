@@ -3,11 +3,13 @@
 import { useState } from 'react'
 import {
   FileWarning,
+  Gauge,
   GitCompareArrows,
   ListChecks,
   ScrollText,
   Table2,
   Radar,
+  Users,
   Waypoints,
 } from 'lucide-react'
 import { finding } from '@/lib/grp'
@@ -18,10 +20,21 @@ import {
   GrpMatrixPanel,
   GrpMethodPanel,
   GrpOraclePanel,
+  GrpPeoplePanel,
   GrpSchemaPanel,
+  GrpSpeedPanel,
 } from './grp-panels'
 
-type Tab = 'finding' | 'oracle' | 'matrix' | 'bodies' | 'schema' | 'contour' | 'method'
+type Tab =
+  | 'finding'
+  | 'oracle'
+  | 'matrix'
+  | 'bodies'
+  | 'schema'
+  | 'contour'
+  | 'people'
+  | 'speed'
+  | 'method'
 
 const TABS: Array<{ id: Tab; label: string; icon: typeof Table2 }> = [
   { id: 'finding', label: 'Находка', icon: FileWarning },
@@ -30,6 +43,8 @@ const TABS: Array<{ id: Tab; label: string; icon: typeof Table2 }> = [
   { id: 'bodies', label: 'Ответы', icon: ScrollText },
   { id: 'schema', label: 'Схема', icon: Table2 },
   { id: 'contour', label: 'Контур', icon: Radar },
+  { id: 'people', label: 'Выгрузка', icon: Users },
+  { id: 'speed', label: 'Темп', icon: Gauge },
   { id: 'method', label: 'Метод', icon: Waypoints },
 ]
 
@@ -68,6 +83,8 @@ export function GrpView() {
       {tab === 'bodies' && <GrpBodiesPanel />}
       {tab === 'schema' && <GrpSchemaPanel />}
       {tab === 'contour' && <GrpContourPanel />}
+      {tab === 'people' && <GrpPeoplePanel />}
+      {tab === 'speed' && <GrpSpeedPanel />}
       {tab === 'method' && <GrpMethodPanel />}
 
       <p className="mt-6 border-t border-border pt-3 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">

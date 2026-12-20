@@ -28,6 +28,8 @@ next-env.d.ts
 # extraction artifacts
 __pycache__/
 *.pyc
+# состояние цепочек выгрузки — рабочий файл, восстанавливается прогоном
+data/grp/*.state.json
 data/edoctor/phaseD.log
 data/edoctor/phaseD.old.log
 tools/edoctor/chal.html
