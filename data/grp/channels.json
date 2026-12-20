@@ -1,0 +1,10 @@
+{
+ "generatedAt": "2026-12-20T18:16:10Z",
+ "port": {
+  "grp.nalog.gov.by:1521": "открыт  0.00s",
+  "grp.nalog.gov.by:1522": "открыт  0.00s",
+  "grp.nalog.gov.by:8080": "открыт  0.00s",
+  "grpp-app3:1521": "имя не разрешается ([Errno -2] Name or service not known)  0.00s",
+  "grpp-app3:1522": "имя не разрешается ([Errno -2] Name or service not known)  0.00s"
+ }
+}

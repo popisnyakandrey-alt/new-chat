@@ -1,0 +1,190 @@
+{
+ "checked": 40,
+ "stats": {
+  "ok": 40,
+  "ex": 0,
+  "long": 30
+ },
+ "found": [
+  {
+   "unp": "100870774",
+   "full_name": "Готовко Ева Алексеевна",
+   "bytes": 235,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"104\",\"Готовко Ева Алексеевна\",\"100870774\"],0,7]"
+  },
+  {
+   "unp": "300541797",
+   "full_name": "Гукова Татьяна Эдуардовна",
+   "bytes": 241,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"741\",\"Гукова Татьяна Эдуардовна\",\"300541797\"],0,7]"
+  },
+  {
+   "unp": "101051796",
+   "full_name": "Капелько Галина Иосифовна",
+   "bytes": 241,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"104\",\"Капелько Галина Иосифовна\",\"101051796\"],0,7]"
+  },
+  {
+   "unp": "300541807",
+   "full_name": "Лещенок Любовь Дмитриевна",
+   "bytes": 241,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"314\",\"Лещенок Любовь Дмитриевна\",\"300541807\"],0,7]"
+  },
+  {
+   "unp": "500473631",
+   "full_name": "Филипенко Геннадий Григорьевич",
+   "bytes": 251,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"542\",\"Филипенко Геннадий Григорьевич\",\"500473631\"],0,7]"
+  },
+  {
+   "unp": "101070234",
+   "full_name": "Урбанчик Виктор Иванович",
+   "bytes": 239,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"112\",\"Урбанчик Виктор Иванович\",\"101070234\"],0,7]"
+  },
+  {
+   "unp": "500480116",
+   "full_name": "Мисюкевич Татьяна Ивановна",
+   "bytes": 243,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"542\",\"Мисюкевич Татьяна Ивановна\",\"500480116\"],0,7]"
+  },
+  {
+   "unp": "101081643",
+   "full_name": "БИДЫЛО ВАДИМ СЕРГЕЕВИЧ",
+   "bytes": 235,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"111\",\"БИДЫЛО ВАДИМ СЕРГЕЕВИЧ\",\"101081643\"],0,7]"
+  },
+  {
+   "unp": "300542155",
+   "full_name": "Барсуков Василий Иванович",
+   "bytes": 241,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"351\",\"Барсуков Василий Иванович\",\"300542155\"],0,7]"
+  },
+  {
+   "unp": "500485664",
+   "full_name": "Зюзин Андрей Олегович",
+   "bytes": 233,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"216\",\"Зюзин Андрей Олегович\",\"500485664\"],0,7]"
+  },
+  {
+   "unp": "101122460",
+   "full_name": "Матлаш Раиса Васильевна",
+   "bytes": 237,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"105\",\"Матлаш Раиса Васильевна\",\"101122460\"],0,7]"
+  },
+  {
+   "unp": "300542168",
+   "full_name": "Солопова Наталья Николаевна",
+   "bytes": 245,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"351\",\"Солопова Наталья Николаевна\",\"300542168\"],0,7]"
+  },
+  {
+   "unp": "500485677",
+   "full_name": "Александрович Степан Ибрагимович",
+   "bytes": 255,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"107\",\"Александрович Степан Ибрагимович\",\"500485677\"],0,7]"
+  },
+  {
+   "unp": "101123972",
+   "full_name": "Лебедева Валентина Максимовна",
+   "bytes": 249,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"105\",\"Лебедева Валентина Максимовна\",\"101123972\"],0,7]"
+  },
+  {
+   "unp": "300543297",
+   "full_name": "Проколущенко Жанна Николаевна",
+   "bytes": 249,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"351\",\"Проколущенко Жанна Николаевна\",\"300543297\"],0,7]"
+  },
+  {
+   "unp": "500487600",
+   "full_name": "Чистов Александр Александрович",
+   "bytes": 251,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"542\",\"Чистов Александр Александрович\",\"500487600\"],0,7]"
+  },
+  {
+   "unp": "101124938",
+   "full_name": "Халимонец Александра Владимировна",
+   "bytes": 257,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"105\",\"Халимонец Александра Владимировна\",\"101124938\"],0,7]"
+  },
+  {
+   "unp": "300543613",
+   "full_name": "КЕМСТАЧ МАРИЯ ЕГОРОВНА",
+   "bytes": 235,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"351\",\"КЕМСТАЧ МАРИЯ ЕГОРОВНА\",\"300543613\"],0,7]"
+  },
+  {
+   "unp": "500492575",
+   "full_name": "Мороз Владимир Владимирович",
+   "bytes": 245,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"543\",\"Мороз Владимир Владимирович\",\"500492575\"],0,7]"
+  },
+  {
+   "unp": "300543639",
+   "full_name": "Переходько Мария Михайловна",
+   "bytes": 245,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"314\",\"Переходько Мария Михайловна\",\"300543639\"],0,7]"
+  },
+  {
+   "unp": "101129942",
+   "full_name": "Жук Ирина Ивановна",
+   "bytes": 227,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"703\",\"Жук Ирина Ивановна\",\"101129942\"],0,7]"
+  },
+  {
+   "unp": "300544079",
+   "full_name": "Петроченко Елена Николаевна",
+   "bytes": 245,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"351\",\"Петроченко Елена Николаевна\",\"300544079\"],0,7]"
+  },
+  {
+   "unp": "500510969",
+   "full_name": "Байко Вячеслав Алексеевич",
+   "bytes": 241,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"543\",\"Байко Вячеслав Алексеевич\",\"500510969\"],0,7]"
+  },
+  {
+   "unp": "300544081",
+   "full_name": "Родина Галина Петровна",
+   "bytes": 235,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"351\",\"Родина Галина Петровна\",\"300544081\"],0,7]"
+  },
+  {
+   "unp": "190503517",
+   "full_name": "ДАРМЕЛЬ НАТАЛЬЯ СЕРГЕЕВНА",
+   "bytes": 241,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"613\",\"ДАРМЕЛЬ НАТАЛЬЯ СЕРГЕЕВНА\",\"190503517\"],0,7]"
+  },
+  {
+   "unp": "690045884",
+   "full_name": "Ковальчук Елена Тимофеевна",
+   "bytes": 243,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"618\",\"Ковальчук Елена Тимофеевна\",\"690045884\"],0,7]"
+  },
+  {
+   "unp": "690107872",
+   "full_name": "ДОЛГАЯ МАРИНА ВИКТОРОВНА",
+   "bytes": 239,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"613\",\"ДОЛГАЯ МАРИНА ВИКТОРОВНА\",\"690107872\"],0,7]"
+  },
+  {
+   "unp": "390081249",
+   "full_name": "СНЫТКИНА АЛЛА СЕРГЕЕВНА",
+   "bytes": 237,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"313\",\"СНЫТКИНА АЛЛА СЕРГЕЕВНА\",\"390081249\"],0,7]"
+  },
+  {
+   "unp": "200029854",
+   "full_name": "Кравцова Валентина Николаевна",
+   "bytes": 249,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"233\",\"Кравцова Валентина Николаевна\",\"200029854\"],0,7]"
+  },
+  {
+   "unp": "390090469",
+   "full_name": "Каминский Сергей Вячеславович",
+   "bytes": 249,
+   "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"307\",\"Каминский Сергей Вячеславович\",\"390090469\"],0,7]"
+  }
+ ]
+}

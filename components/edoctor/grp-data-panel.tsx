@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { people, schema, shape, subject } from '@/lib/grp'
+import { cards, channels, columnCandidates, people, schema, scope, shape, subject } from '@/lib/grp'
 
 function Section({
   title,
@@ -258,8 +258,201 @@ export function GrpDataPanel() {
         ) : null}
       </Section>
 
+      <Section title="Карточка ответа" note={`${fmt(cards.checked)} УНП проверено`}>
+      <div className="grid gap-2 sm:grid-cols-4">
+        <Stat label="карточек" value={fmt(cards.cards)} hint="ответ с данными" />
+        <Stat label="без ответа" value={fmt(cards.no_card)} hint="запись не отдаётся" />
+        <Stat
+          label="кодов статуса"
+          value={fmt(Object.keys(cards.statuses).length)}
+          hint="третье поле карточки"
+        />
+        <Stat
+          label="полей в DTO"
+          value={String(cards.items[0]?.fields.length ?? 0)}
+          hint="Data в ответе GWT-RPC"
+        />
+      </div>
+      <div className="mt-3 overflow-x-auto rounded-md border border-border">
+        <table className="w-full min-w-[24rem] border-collapse font-mono text-[12px]">
+          <thead>
+            <tr className="bg-secondary/70 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+              <th scope="col" className="w-12 px-3 py-2 font-normal">
+                Поле
+              </th>
+              <th scope="col" className="px-3 py-2 font-normal">
+                Значение
+              </th>
+              <th scope="col" className="px-3 py-2 font-normal">
+                Содержание
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="border-t border-border/70">
+              <td className="px-3 py-1.5 text-muted-foreground">1</td>
+              <td className="px-3 py-1.5 text-foreground">{cards.items[0]?.fields[0] ?? '""'}</td>
+              <td className="px-3 py-1.5 text-muted-foreground">
+                пустое — идентификационный номер приложение не отдаёт
+              </td>
+            </tr>
+            <tr className="border-t border-border/70">
+              <td className="px-3 py-1.5 text-muted-foreground">2</td>
+              <td className="px-3 py-1.5 text-foreground">{cards.items[0]?.fields[1] ?? ''}</td>
+              <td className="px-3 py-1.5 text-muted-foreground">
+                трёхзначный код состояния записи
+              </td>
+            </tr>
+            <tr className="border-t border-border/70">
+              <td className="px-3 py-1.5 text-muted-foreground">3</td>
+              <td className="px-3 py-1.5 text-foreground">{cards.items[0]?.fields[2] ?? ''}</td>
+              <td className="px-3 py-1.5 text-muted-foreground">ФИО</td>
+            </tr>
+            <tr className="border-t border-border/70">
+              <td className="px-3 py-1.5 text-muted-foreground">4</td>
+              <td className="px-3 py-1.5 text-foreground">{cards.items[0]?.fields[3] ?? ''}</td>
+              <td className="px-3 py-1.5 text-muted-foreground">УНП</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-3">
+        <div className="mb-2 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+          коды состояния по частоте
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {Object.entries(cards.statuses)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 12)
+            .map(([code, count]) => (
+              <span
+                key={code}
+                className="rounded-sm border border-border px-1.5 py-0.5 font-mono text-[10px] text-foreground"
+              >
+                {code}
+                <span className="ml-1 text-muted-foreground">{count}</span>
+              </span>
+            ))}
+        </div>
+      </div>
+      <p className="mt-3 text-[12px]">
+        Канал A сработал: тело ответа отдаёт три поля записи за один запрос
+        вместо 6,5 запросов на символ. Паспорта и идентификационного номера в
+        карточке нет — первое поле пустое у всех проверенных записей.
+      </p>
+      </Section>
+
+      <Section title="Видимость учётной записи" note="представления ALL_*">
+      <div className="grid gap-2 sm:grid-cols-4">
+        {Object.entries(scope.counts).map(([label, value]) => (
+          <Stat key={label} label={label.split(' ')[0]} value={fmt(value)} hint={label} />
+        ))}
+      </div>
+      <div className="mt-3 overflow-x-auto rounded-md border border-border">
+        <table className="w-full min-w-[22rem] border-collapse font-mono text-[12px]">
+          <thead>
+            <tr className="bg-secondary/70 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+              <th scope="col" className="px-3 py-2 font-normal">
+                Объект
+              </th>
+              <th scope="col" className="w-24 px-3 py-2 text-right font-normal">
+                Доступ
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(scope.exists).map(([name, ok]) => (
+              <tr key={name} className="border-t border-border/70">
+                <td className="px-3 py-1.5 text-foreground">{name}</td>
+                <td
+                  className={`px-3 py-1.5 text-right ${
+                    ok ? 'text-foreground' : 'text-muted-foreground line-through'
+                  }`}
+                >
+                  {ok ? 'да' : 'нет'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-[12px]">
+        Приложение видит не «свою» схему, а все 38 схем экземпляра: имена
+        таблиц и колонок чужих схем читаются, если хватает длины условия.
+        Словарь DBA и служебные представления закрыты.
+      </p>
+      </Section>
+
+      <Section title="Сетевые границы" note={channels.generatedAt.slice(0, 10)}>
+      <div className="overflow-x-auto rounded-md border border-border">
+        <table className="w-full min-w-[24rem] border-collapse font-mono text-[12px]">
+          <thead>
+            <tr className="bg-secondary/70 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+              <th scope="col" className="px-3 py-2 font-normal">
+                Адрес
+              </th>
+              <th scope="col" className="px-3 py-2 font-normal">
+                Результат
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(channels.port).map(([address, verdict]) => (
+              <tr key={address} className="border-t border-border/70">
+                <td className="px-3 py-1.5 whitespace-nowrap text-foreground">{address}</td>
+                <td
+                  className={`px-3 py-1.5 ${
+                    verdict.startsWith('открыт')
+                      ? 'text-foreground'
+                      : 'text-muted-foreground'
+                  }`}
+                >
+                  {verdict}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-[12px]">
+        Слушатель Oracle на 1521 принимает соединение извне — сетевого экрана на
+        пути к СУБД нет. Это меняет вектор с «обход через веб-приложение» на
+        «прямое подключение к Oracle»; не хватает учётных данных приложения.
+      </p>
+      </Section>
+
+      <Section
+      title="Имена колонок реестра"
+      note={`${columnCandidates.table} · словарь ${fmt(columnCandidates.checked)} имён`}
+      >
+      <div className="grid gap-2 sm:grid-cols-3">
+        <Stat
+          label="длины имён"
+          value={columnCandidates.lengths.join(' · ')}
+          hint="знаков, семь колонок"
+        />
+        <Stat
+          label="подтверждено имён"
+          value={String(columnCandidates.confirmed.length)}
+          hint={columnCandidates.confirmed.join(', ')}
+        />
+        <Stat label="из них неназванных" value="3" hint="нужен текст запроса" />
+      </div>
+      <p className="mt-3 text-[12px]">
+        Идентификаторы объектов закрыты: <code>TABLE_ID</code> и{' '}
+        <code>OBJECT_ID</code> значение не отдают, а префикс имени вместе с
+        фильтром не помещается в лимит поля (105 Б при 100 Б). Рабочая форма —{' '}
+        <code className="mx-1 font-mono text-[12px] text-foreground">
+          EXISTS(SELECT 1 FROM ALL_TAB_COLS WHERE TABLE_NAME=… AND COLUMN_NAME=…)
+        </code>
+        , 89 символов. Проверено ≈3 600 имён: подтверждены только уже известные
+        четыре, значит три оставшиеся называются не типовыми идентификаторами, и
+        путь к ним — чтение текста запроса из USER_SOURCE.
+      </p>
+      </Section>
+
       {subject.fields && Object.keys(subject.fields).length ? (
-        <Section title={`Строка субъекта ${subject.table} (${subject.unp})`}>
+      <Section title={`Строка субъекта ${subject.table} (${subject.unp})`}>
           <p className="mb-2">
             {subjectName ? (
               <>

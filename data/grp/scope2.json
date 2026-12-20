@@ -1,0 +1,20 @@
+{
+ "exists": {
+  "своя схема: USER_TABLES": true,
+  "все схемы: ALL_TABLES": true,
+  "все пользователи: ALL_USERS": true,
+  "все объекты: ALL_OBJECTS": true,
+  "все исходники: ALL_SOURCE": true,
+  "словарь DBA_TABLES": false,
+  "словарь V$DATABASE": false,
+  "чужая схема: SYS.DUAL": true,
+  "чужая схема: SYS.AUDIT$": false,
+  "чужая схема: SYSTEM.": false
+ },
+ "counts": {
+  "ALL_USERS (схемы)": 38,
+  "ALL_TABLES (таблицы всех схем)": 2958,
+  "ALL_TAB_COLUMNS (колонки всех схем)": 95322,
+  "ALL_OBJECTS (объекты всех схем)": 79215
+ }
+}

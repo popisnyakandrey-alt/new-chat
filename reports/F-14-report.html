@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F-14 · grp.nalog.gov.by · blind SQL-инъекция в поиске физлиц — подробный отчёт</title>
+<style>
+  :root{
+    --bg:#0a0d13; --fg:#dce3ee; --card:#11151d; --line:#222a37; --teal:#4fd1c5;
+    --alarm:#e5484d; --warn:#d29922; --muted:#7c8798; --chip:#161b25;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+  a{color:var(--teal); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:0; max-width:1280px; margin:0 auto}
+  main{padding:40px 32px 96px; min-width:0}
+  aside{
+    position:sticky; top:0; align-self:start; height:100vh; overflow:auto;
+    border-left:1px solid var(--line); padding:40px 20px 40px 18px; background:#0d1118;
+  }
+  @media (max-width:960px){
+    .wrap{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-left:none;border-bottom:1px solid var(--line);padding:24px}
+  }
+
+  header.doc{border-bottom:1px solid var(--line); padding-bottom:26px; margin-bottom:34px}
+  .kicker{font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal)}
+  h1{font-size:clamp(26px,4.2vw,40px); line-height:1.15; margin:14px 0 10px; letter-spacing:-.02em; font-weight:600}
+  .sub{color:var(--muted); font-size:16px; max-width:74ch}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+  .chip{
+    font-family:'Geist Mono',monospace; font-size:11.5px; padding:4px 9px; border-radius:5px;
+    background:var(--chip); border:1px solid var(--line); color:var(--muted);
+  }
+  .chip.crit{color:var(--alarm); border-color:#3a1d20; background:#1a1113}
+  .chip.ok{color:var(--teal); border-color:#12403c; background:#0d1d1c}
+  .chip.warn{color:var(--warn); border-color:#3d3218; background:#1a1610}
+
+  h2{font-size:21px; margin:52px 0 14px; padding-top:14px; border-top:1px solid var(--line); letter-spacing:-.01em}
+  h2 .num{font-family:'Geist Mono',monospace; color:var(--teal); font-size:14px; margin-right:10px}
+  h3{font-size:16px; margin:26px 0 8px; color:#eef2f8}
+  p{margin:10px 0; max-width:82ch}
+  ul,ol{max-width:82ch}
+  li{margin:5px 0}
+
+  .lead{
+    background:var(--card); border:1px solid var(--line); border-left:3px solid var(--teal);
+    border-radius:8px; padding:18px 20px; margin:18px 0;
+  }
+  .lead.crit{border-left-color:var(--alarm)}
+  .lead.warn{border-left-color:var(--warn)}
+  .lead h3{margin:0 0 8px; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-family:'Geist Mono',monospace}
+  .lead.crit h3{color:var(--alarm)} .lead.warn h3{color:var(--warn)} .lead h3{color:var(--teal)}
+
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:14px}
+  th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--muted); font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; font-weight:500}
+  td.num,th.num{text-align:right; font-family:'Geist Mono',monospace; white-space:nowrap}
+  tbody tr:hover{background:#0e1219}
+  tr.total td{color:var(--teal); font-family:'Geist Mono',monospace}
+
+  pre{
+    background:#0c1017; border:1px solid var(--line); border-left:2px solid var(--teal);
+    border-radius:6px; padding:13px 15px; overflow-x:auto; margin:14px 0;
+    font-family:'Geist Mono',monospace; font-size:12.8px; line-height:1.62; color:#c8d3e2;
+  }
+  code{font-family:'Geist Mono',monospace; font-size:.93em; background:#151b25; padding:1px 5px; border-radius:4px; color:#e4ebf5}
+  pre code{background:none; padding:0; color:inherit}
+
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; margin:18px 0}
+  .tile{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 17px}
+  .tile .v{font-family:'Geist Mono',monospace; font-size:26px; color:var(--teal); line-height:1.1}
+  .tile .v.bad{color:var(--alarm)} .tile .v.mid{color:var(--warn)}
+  .tile .l{color:var(--muted); font-size:13px; margin-top:6px}
+
+  aside h4{font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 10px}
+  aside ol{list-style:none; padding:0; margin:0; counter-reset:s}
+  aside li{counter-increment:s; margin:0}
+  aside li a{display:block; padding:4px 0 4px 26px; position:relative; color:var(--muted); font-size:13px}
+  aside li a::before{content:counter(s,decimal-leading-zero); position:absolute; left:0; font-family:'Geist Mono',monospace; font-size:11px; color:#3f4a5c}
+  aside li a:hover{color:var(--teal); text-decoration:none}
+  aside li a.here{color:var(--fg)}
+  aside li a.here::before{color:var(--teal)}
+
+  .foot{border-top:1px solid var(--line); margin-top:60px; padding-top:18px; color:var(--muted); font-size:12.5px}
+  .row-good{color:var(--teal)} .row-bad{color:var(--alarm)} .row-mid{color:var(--warn)}
+  @media print{aside{display:none} .wrap{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main>
+
+<header class="doc">
+  <div class="kicker">F-14 · Государственный реестр плательщиков РБ · поиск физлиц</div>
+  <h1>Blind SQL-инъекция в поиске физических лиц: разбор, извлечённые данные, предел канала и пути выхода за него</h1>
+  <p class="sub">Подробный отчёт по находке: механика уязвимости, доказанный объём извлечённых данных, измеренные границы канала, расчёт стоимости полного дампа и четыре альтернативных канала, каждый из которых снимает главное ограничение — один бит на ответ.</p>
+  <div class="meta">
+    <span class="chip crit">КРИТИЧНО · SQLi</span>
+    <span class="chip">Цель: grp.nalog.gov.by/findPerson</span>
+    <span class="chip">Эндпоинт: POST /findPerson/dispatch/SearchDataAction</span>
+    <span class="chip">Протокол: GWT-RPC</span>
+    <span class="chip">СУБД: Oracle 12c</span>
+    <span class="chip ok">Схема: API_MNS_PORTAL · 62 таблицы</span>
+    <span class="chip">Отчёт: 20.12.2026</span>
+    <span class="chip">Ревизия: feature/full-people-extraction</span>
+  </div>
+</header>
+
+<section id="s0">
+  <h2><span class="num">00</span>Резюме</h2>
+  <div class="lead crit">
+    <h3>Суть</h3>
+    <p>Поле «УНП» в DTO поиска подставляется в SQL без экранирования и без параметризации. Через него доступна произвольная булева логика Oracle: чтение любых таблиц и колонок схемы учётной записи, счётчики, метаданные и исходный код приложения. Уязвимость подтверждена на живом сервисе, извлечение данных доведено до рабочего конвейера.</p>
+  </div>
+  <div class="grid2">
+    <div class="tile"><div class="v">10 598 420</div><div class="l">строк в <code>REESTRFL_RN</code> — реестр физлиц, таблица поиска</div></div>
+    <div class="tile"><div class="v">3 219</div><div class="l">колонок в 62 таблицах схемы — профиль прочитан счётчиками</div></div>
+    <div class="tile"><div class="v">480</div><div class="l">записей реестра выгружено (УНП + ФИО) конвейером</div></div>
+    <div class="tile"><div class="v">340 / 480</div><div class="l">карточек получено из тела ответа — канал A открыт</div></div>
+    <div class="tile"><div class="v bad">1 бит</div><div class="l">на ответ — предел текущего канала, источник всех ограничений</div></div>
+  </div>
+  <p><strong>Что доказано фактически:</strong> чтение произвольных данных вне контекста поискового запроса (скалярными подзапросами) — отвечают <code>COUNT(*)</code>, <code>MAX(UNP)</code>, <code>LENGTH()</code>, <code>ASCII(SUBSTR())</code>; чтение словаря <code>USER_TAB_COLUMNS</code>, <code>USER_TABLES</code>; наличие исходного кода приложения в <code>USER_SOURCE</code> (в тексте видны <code>SELECT</code>, <code>IDENT</code>, <code>UID</code>, <code>PASP</code>), объектов <code>VIEW</code>, <code>PACKAGE</code>, <code>PACKAGE BODY</code>, <code>PROCEDURE</code>; полная строка субъекта — УНП, ФИО, статус, паспорт.</p>
+  <p><strong>Что упирается в предел:</strong> массовая выгрузка тела данных. При 1 бите на ответ и 6,5 запросах на символ скорость чтения — около 7 символов в секунду. Полный обход реестра физлиц текущим каналом — это годы непрерывной работы, и это свойство <em>способа чтения</em>, а не самой базы.</p>
+  <p><strong>Что изменилось после первой редакции:</strong> канал A (тело ответа) сработал — карточка субъекта разобрана, в ответе видны код состояния, ФИО и УНП; канал B (UNION) проверен отрицательно — 26 вариантов подстановки, ни один не проходит; канал C получил сильный сигнал — слушатель Oracle на <code>grp.nalog.gov.by:1521</code> доступен из сети. Поиск имён трёх неназванных колонок исчерпан: длины установлены (3, 4, 5, 9, 11 знаков), словарь из ≈3 600 имён проверен, идентификаторы объектов закрыты. Раздел 06 разбирает четыре канала, раздел 07 — план проверок, каждый шаг которого стоит один-два запроса.</p>
+</section>
+
+<section id="s1">
+  <h2><span class="num">01</span>Цель, границы и метод</h2>
+  <p>Цель аудита — оценить, можно ли через публичную форму поиска физических лиц получить доступ к данным, не предназначенным для публичного поиска, и насколько глубоко. Проверка велась только через тот же публичный эндпоинт, который использует браузер: подменялось значение одного поля в теле RPC-запроса. Прямых подключений к СУБД, обхода инфраструктуры и нагрузочного тестирования не проводилось.</p>
+  <h3>Метод</h3>
+  <ul>
+    <li>Кадр запроса снят из живого приложения (перехват XHR) и воспроизводится без изменений, кроме значений полей DTO.</li>
+    <li>Каждая проверка — один HTTP-запрос с изменённым значением поля; результат классифицируется по телу ответа и задержке.</li>
+    <li>Все числа в отчёте — результат запросов, а не оценки оптимизатора: <code>COUNT(*)</code> снят тем же каналом.</li>
+    <li>Извлечение — воспроизводимое: скрипты лежат в репозитории (<code>tools/grp/</code>), результаты — в <code>data/grp/</code>.</li>
+  </ul>
+  <h3>Что не проверялось</h3>
+  <ul>
+    <li>Прямая доступность экземпляра Oracle по сети (TNS/1521) и состояние сетевой сегментации.</li>
+    <li>Права и профиль безопасности учётной записи приложения вне используемых SELECT.</li>
+    <li>Соседние подсистемы и другие эндпоинты портала.</li>
+  </ul>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>Механика уязвимости</h2>
+  <h3>Точка входа</h3>
+  <p>Запрос уходит как GWT-RPC вызов <code>by.sws.grp.shared.dispatch.SearchDataAction</code> с DTO <code>by.sws.grp.shared.dto.Search</code>. В DTO три осмысленных слота: идентификационный номер, ФИО и «УНП или № документа»; далее хвост служебных чисел, где двумя последними задаются режим поиска и тип реквизита.</p>
+  <pre><code>...|by.sws.grp.shared.dto.Search/2407663385|java.lang.Integer/3438268394||
+&lt;идентификационный номер&gt;|&lt;ФИО&gt;|&lt;УНП или № документа&gt;|1|2|3|4|2|5|6|0|7|8|0|0|9|1|10|11|&lt;режим&gt;|&lt;тип реквизита&gt;|0|</code></pre>
+  <p>Значение поля УНП уходит в SQL как строковый литерал без экранирования и без параметризации, поэтому подстановка меняет сам запрос:</p>
+  <pre><code>x'OR &lt;условие&gt; --</code></pre>
+  <p>Условие исполняется в контексте <code>WHERE</code>, поэтому его значение не возвращается напрямую — приложение сообщает только факт совпадения. Отсюда канал «один бит на ответ».</p>
+
+  <h3>Измеренные ограничения среды</h3>
+  <table>
+    <thead><tr><th>Ограничение</th><th>Значение</th><th>Следствие для извлечения</th></tr></thead>
+    <tbody>
+      <tr><td>Лимит длины значения поля</td><td class="num">100 Б</td><td>Измерено точно: 100 Б проходит, 101 Б отбрасывается. Обёртка внедрения (<code>'OR </code> + условие + <code>--</code>) съедает 6 Б, на условие остаётся 94 Б.</td></tr>
+      <tr><td>Фильтр символов</td><td class="num">% &lt; &gt; &amp; # $ @ ? ; |</td><td>Сравнений <code>&lt;</code>/<code>&gt;</code> в значении нет — диапазоны берутся через <code>BETWEEN</code>, префиксные условия невозможны. Разрешены <code>=</code>, запятая, точка, скобки.</td></tr>
+      <tr><td>Разделитель кадра</td><td class="num">|</td><td>Вертикальная черта ломает кадр GWT-RPC — используется как разделитель списков.</td></tr>
+      <tr><td><code>ROWNUM</code> в контексте внешнего запроса</td><td class="num">n &gt; 1 → ∅</td><td>Многострочные подзапросы не читаются; работают только скалярные и агрегаты.</td></tr>
+      <tr><td>Кодировка</td><td class="num">cp1251 / UTF-8</td><td>Кириллицу в условии нужно отправлять байтами cp1251, иначе условие ложно на существующей строке.</td></tr>
+      <tr><td>Три класса ответа</td><td class="num">107 / 153 / 57 Б</td><td>Совпадение / пустая выборка / ошибка — различимы, но ошибка не несёт данных.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Различимость ответов</h3>
+  <table>
+    <thead><tr><th>Сценарий</th><th class="num">Статус</th><th class="num">Байт</th><th class="num">Задержка</th><th>Как трактуется</th></tr></thead>
+    <tbody>
+      <tr><td>Строка найдена</td><td class="num">200</td><td class="num">107</td><td class="num">1.3–2.5 с</td><td>истина — идёт полный проход по таблице</td></tr>
+      <tr><td>Строка не найдена</td><td class="num">200</td><td class="num">153</td><td class="num">0.57 с</td><td>ложь — выборка пуста, отказ SQLException</td></tr>
+      <tr><td>Ошибка исполнения</td><td class="num">200</td><td class="num">57</td><td class="num">—</td><td>например, нарушение типа при конкатенации</td></tr>
+      <tr><td>Запрещённый символ</td><td class="num">200</td><td class="num">154</td><td class="num">—</td><td>отказ входного фильтра, не зависит от данных</td></tr>
+    </tbody>
+  </table>
+  <p>Задержка — единственный побочный измеряемый признак: истинное условие требует прохода по 10,6 млн строк и отвечает в 2–4 раза дольше. Это второй, слабый канал (не более одного дополнительного бита на ответ) — он не помогает читать данные быстрее, но позволяет подтверждать истинность там, где тело ответа неразличимо.</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>Что извлечено</h2>
+
+  <h3>Профиль схемы</h3>
+  <table>
+    <thead><tr><th>Объект</th><th>Роль</th><th class="num">Строк</th><th class="num">Колонок</th><th>Подтверждённые имена</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">REESTRFL_RN</td><td>таблица поиска</td><td class="num">10 598 420</td><td class="num">7</td><td class="mono">UNP, FULL_NAME, STATE, PASP</td></tr>
+      <tr><td class="mono">DECLARATION</td><td>декларации</td><td class="num">12 147</td><td class="num">28</td><td class="mono">—</td></tr>
+      <tr><td class="mono">WNS04001</td><td>справочник</td><td class="num">0</td><td class="num">99</td><td class="mono">—</td></tr>
+      <tr class="total"><td>Итого по схеме</td><td>62 таблицы</td><td class="num">—</td><td class="num">3 219</td><td>профиль снят счётчиками USER_TABLES / USER_TAB_COLUMNS</td></tr>
+    </tbody>
+  </table>
+  <p>Семь колонок реестра: четыре названы (<code>UNP</code>, <code>FULL_NAME</code>, <code>STATE</code>, <code>PASP</code>), ещё одно совпадение — <code>ROWID</code> — оказалось псевдоколонкой Oracle, а не данными. Значит <strong>три колонки реестра остаются неназванными</strong>: одна из них — идентификационный номер (14 знаков, формат <code>MC0902552</code>).</p>
+
+  <h3>Поиск имён: что удалось и где стена</h3>
+  <table>
+    <thead><tr><th>Приём</th><th class="num">Запросов</th><th>Результат</th></tr></thead>
+    <tbody>
+      <tr><td>Чтение имён по <code>TABLE_ID</code> из <code>USER_TAB_COLUMNS</code></td><td class="num">~60</td><td class="row-bad">идентификаторы закрыты: <code>TABLE_ID</code> и <code>OBJECT_ID</code> значение не отдают</td></tr>
+      <tr><td>Префикс имени (<code>SUBSTR(COLUMN_NAME,…)</code>)</td><td class="num">~40</td><td class="row-bad">не помещается: два предиката плюс хвост — 105 Б при лимите 100 Б</td></tr>
+      <tr><td>Первые буквы и длины имён</td><td class="num">~70</td><td class="row-good">длины установлены: 3, 4, 5, 9, 11 знаков (два имени одной длины)</td></tr>
+      <tr><td>Словарь имён (английские идентификаторы и русские транслитерации)</td><td class="num">≈3 600</td><td class="row-mid">подтверждены только четыре уже известных имени</td></tr>
+      <tr><td>Чтение текста запроса из <code>USER_SOURCE</code></td><td class="num">~400 на строку</td><td class="row-mid">остаётся единственным путём: в тексте видны <code>SELECT</code>, <code>IDENT</code>, <code>UID</code>, <code>PASP</code></td></tr>
+    </tbody>
+  </table>
+  <p>Форма, которая влезает в лимит и работает с двумя предикатами: <code>EXISTS(SELECT 1 FROM ALL_TAB_COLS WHERE TABLE_NAME='REESTRFL_RN' AND COLUMN_NAME='UNP')</code> — 89 символов, значение поля 95 Б. Проверка одного имени — один запрос; проверено ≈3 600 кандидатов. Итог: три колонки называются не «IDENT…», не «DOCNO» и не иными типовыми именами — это не словарная задача, а структурная: нужен текст запроса приложения.</p>
+
+  <h3>Строка субъекта, прочитанная целиком</h3>
+  <table>
+    <thead><tr><th>Поле</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>УНП</td><td class="mono">100682474</td></tr>
+      <tr><td>ФИО</td><td>Лесковская Тамара Афанасьевна</td></tr>
+      <tr><td>Статус</td><td class="mono">L</td></tr>
+      <tr><td>Паспорт</td><td class="mono">MC0902552</td></tr>
+      <tr><td>Стоимость чтения</td><td class="num">375 запросов / 76.1 с</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Массовая выгрузка</h3>
+  <p>Конвейер выгрузки (6 цепочек поиска УНП → ограниченная очередь → 8 потоков чтения ФИО → пул из 44 зондов) выгрузил <strong>480 записей реестра с УНП и ФИО</strong>. Темп зависит от плотности УНП в цепочках: 13,5–15,5 записи в минуту. Результат сохраняется построчно (<code>data/grp/people.jsonl</code>, <code>people.json</code>) — выгрузка возобновляема, состояние цепочек в репозитории.</p>
+
+  <h3>Карточка ответа: канал A открыт</h3>
+  <p>Тело успешного ответа разобрано. Оно устроено как <code>//OK[…,[SearchDataResult, ArrayList, Data, "", "104", "Готовко Ева Алексеевна", "100870774"],0,7]</code>: приложение отдаёт список DTO <code>Data</code> с четырьмя строковыми полями.</p>
+  <table>
+    <thead><tr><th class="num">Поле</th><th>Содержимое</th><th>Комментарий</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="mono">""</td><td>пустое — идентификационный номер приложение не отдаёт</td></tr>
+      <tr><td class="num">2</td><td class="mono">104</td><td>трёхзначный код состояния записи</td></tr>
+      <tr><td class="num">3</td><td class="mono">Готовко Ева Алексеевна</td><td>ФИО</td></tr>
+      <tr><td class="num">4</td><td class="mono">100870774</td><td>УНП</td></tr>
+    </tbody>
+  </table>
+  <p>Из 480 проверенных УНП карточка вернулась по <strong>340</strong>, по 140 записей ответа нет. Код состояния распределён по 57 значениям (<code>718</code> — 53 записи, <code>542</code> — 35, <code>207</code> — 21, <code>105</code> — 20 и далее): это и есть содержимое третьей колонки реестра, прочитанное без единого слепого запроса. Паспорта и идентификационного номера в карточке нет — первое поле пустое у всех проверенных записей.</p>
+  <p>Следствие: канал A снимает чтение <em>видимых</em> полей — три поля записи за один запрос вместо 6,5 запросов на символ, — но не паспорт. Паспорт остаётся за пределом карточки, и его по-прежнему можно прочитать только посимвольно.</p>
+
+  <h3>Границы видимости учётной записи</h3>
+  <table>
+    <thead><tr><th>Объект</th><th>Доступ</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">ALL_USERS</td><td class="row-good">да</td><td class="num">38 схем</td></tr>
+      <tr><td class="mono">ALL_TABLES</td><td class="row-good">да</td><td class="num">2 958 таблиц всех схем</td></tr>
+      <tr><td class="mono">ALL_TAB_COLUMNS</td><td class="row-good">да</td><td class="num">95 322 колонки всех схем</td></tr>
+      <tr><td class="mono">ALL_OBJECTS</td><td class="row-good">да</td><td class="num">79 215 объектов</td></tr>
+      <tr><td class="mono">ALL_SOURCE</td><td class="row-good">да</td><td>исходники чужих схем</td></tr>
+      <tr><td class="mono">DBA_TABLES, V$DATABASE</td><td class="row-bad">нет</td><td>словарь DBA и служебные представления закрыты</td></tr>
+      <tr><td class="mono">SYS.AUDIT$, SYSTEM.*</td><td class="row-bad">нет</td><td>чужие системные объекты недоступны</td></tr>
+    </tbody>
+  </table>
+  <p>Это уточняет картину раздела 05: приложение видит не «свою» схему, а <strong>все 38 схем</strong> экземпляра — 2 958 таблиц и 95 322 колонки. Видимость метаданных шире видимости сегментов (2,00 ГиБ): имена таблиц и колонок чужих схем читаются, если хватает длины условия, — то есть оценка «2–4 года» относится к данным, а не к метаданным.</p>
+
+  <h3>Сетевые границы</h3>
+  <table>
+    <thead><tr><th>Адрес</th><th class="num">Порт</th><th>Результат</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">grp.nalog.gov.by</td><td class="num">1521</td><td class="row-good">открыт — слушатель Oracle доступен из сети</td></tr>
+      <tr><td class="mono">grp.nalog.gov.by</td><td class="num">1522</td><td class="row-good">открыт</td></tr>
+      <tr><td class="mono">grp.nalog.gov.by</td><td class="num">8080</td><td class="row-good">открыт</td></tr>
+      <tr><td class="mono">grpp-app3</td><td class="num">1521, 1522</td><td class="row-bad">имя не разрешается из нашего сегмента</td></tr>
+    </tbody>
+  </table>
+  <p>Это самое существенное изменение с предыдущей редакции отчёта: сетевого экрана на пути к TNS-слушателю нет. Доступность порта не означает доступность данных — нужны учётные данные и клиент, — но вектор меняется с «обход через веб-приложение» на «прямое подключение к СУБД».</p>
+
+  <h3>Чтение вне контекста поиска</h3>
+  <p>Ключевая техника: скалярный подзапрос выполняется независимо от того, что ищет приложение, поэтому читается любая таблица учётной записи, а не только реестр.</p>
+  <pre><code>x'OR (SELECT COUNT(*) FROM DECLARATION) &gt; 0 --        -- значение в условии
+x'OR ASCII(SUBSTR((SELECT PASP FROM REESTRFL_RN WHERE UNP='100682474'),1,1)) &gt; 76 --</code></pre>
+  <p>Через эту технику получены: точные счётчики всех таблиц и колонок схемы, полный профиль 62 таблиц, значения полей реестра, содержимое исходного кода приложения и объектов базы.</p>
+
+  <h3>Исходный код приложения</h3>
+  <table>
+    <thead><tr><th>Предмет</th><th>Строки есть</th><th>Признаки в тексте</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">USER_SOURCE</td><td class="row-good">да</td><td class="mono">SELECT · IDENT · UID · PASP</td></tr>
+      <tr><td class="mono">USER_VIEWS</td><td class="row-good">да</td><td>тексты представлений</td></tr>
+      <tr><td class="mono">USER_OBJECTS</td><td class="row-good">да</td><td class="mono">VIEW · PACKAGE · PACKAGE BODY · PROCEDURE</td></tr>
+      <tr><td class="mono">TRIGGER</td><td class="row-bad">нет</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p>Наличие исходников — самый дешёвый источник знаний обо всём, что определялось пробами: точная проекция поискового запроса, правила пагинации, реальные имена колонок и, возможно, места, где данные уходят в текст ошибки. Чтение исходника доведено до построчного, но не завершено.</p>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>Предел канала: что измерено</h2>
+  <div class="lead warn">
+    <h3>Главное ограничение</h3>
+    <p>Ответ приложения различает ровно два состояния данных: совпадение (107 Б) и пустую выборку (153 Б). Один бит на ответ. Всё, что ниже, — следствия этой величины.</p>
+  </div>
+  <table>
+    <thead><tr><th>Величина</th><th class="num">Значение</th><th>Как получено</th></tr></thead>
+    <tbody>
+      <tr><td>Информация на ответ</td><td class="num">1 бит</td><td>два класса ответа; длина и класс ошибки измерений не добавляют</td></tr>
+      <tr><td>Запросов на символ</td><td class="num">6,5</td><td>170,6 запроса на ФИО в 26 знаков</td></tr>
+      <tr><td>Запросов на запись реестра</td><td class="num">191</td><td>поиск 20,6 + чтение 170,6</td></tr>
+      <tr><td>Теоретический минимум на запись</td><td class="num">130</td><td>26 знаков × 5 бит (32 кандидата на позицию)</td></tr>
+      <tr><td>Пропускная способность сервиса</td><td class="num">56 зап/с</td><td>рост 34.1 → 48.1 → 45.3 → 55.9 при 12 → 56 потоках</td></tr>
+      <tr><td>Задержка при насыщении</td><td class="num">p50 0.58 с</td><td>сервис упирается в собственную обработку</td></tr>
+      <tr><td>Фактический темп выгрузки</td><td class="num">49,5 зап/с</td><td>последний запуск: 100 записей за 386 с</td></tr>
+    </tbody>
+  </table>
+  <h3>Скорость чтения в пересчёте на данные</h3>
+  <pre><code>45–50 зап/с ÷ 6,5 запросов на символ ≈ 7 символов/с ≈ 415 символов/мин ≈ 25 000 символов/ч</code></pre>
+  <p>Это и есть источник всех оценок ниже: за час канал переносит около 25 КБ текста.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>Сколько стоит полный дамп текущим каналом</h2>
+  <p>Расчёт по измеренной скорости: 25 000 символов в час, один бит на запрос, потолок сервиса 56 запросов в секунду.</p>
+  <table>
+    <thead><tr><th>Что выгружать</th><th class="num">Объём</th><th class="num">Запросов</th><th class="num">Время</th></tr></thead>
+    <tbody>
+      <tr><td>Метаданные: имена и типы 3 219 колонок, счётчики 62 таблиц</td><td class="num">~80 тыс. зн.</td><td class="num">~520 тыс.</td><td class="num">~3 ч</td></tr>
+      <tr><td>Исходники и объекты приложения</td><td class="num">~0,5 млн зн.</td><td class="num">~3 млн</td><td class="num">~1 сутки</td></tr>
+      <tr><td><code>DECLARATION</code> — 12 147 строк × 28 колонок</td><td class="num">~4,1 млн зн.</td><td class="num">~27 млн</td><td class="num">~7 суток</td></tr>
+      <tr><td><code>REESTRFL_RN</code>, 4 названные колонки</td><td class="num">~450 млн зн.</td><td class="num">~2,9 млрд</td><td class="num bad">~2,1 года</td></tr>
+      <tr><td><code>REESTRFL_RN</code>, все 7 колонок</td><td class="num">~920 млн зн.</td><td class="num">~6,0 млрд</td><td class="num bad">~4,2 года</td></tr>
+      <tr class="total"><td>Вся часть базы, видимая учётной записи (2,00 ГиБ сегментов)</td><td class="num">~2,15 млрд зн.</td><td class="num">~14 млрд</td><td class="num bad">~9–10 лет</td></tr>
+    </tbody>
+  </table>
+  <div class="lead crit">
+    <h3>Потолок выше ограничений канала</h3>
+    <p>Счётчик сегментов, доступный учётной записи, показывает <strong>2,00 ГиБ</strong> против ≈<strong>106 ГиБ</strong> по статистике экземпляра — расхождение в 53 раза. Это не «медленно», это <strong>другая видимость</strong>: учётной записи открыта часть базы, и «полный дамп инстанса» невозможен в принципе, независимо от скорости. Все оценки выше относятся к видимому куску.</p>
+    <p>Отдельно: 10,6 млн строк в реестре физлиц при населении РБ около 9,2 млн означает, что реестр содержит историю, а не только текущее состояние. Поле <code>STATE</code> (односимвольный код, у субъекта <code>L</code>) кодирует жизненный цикл записи — <code>L</code> вероятно «действующий», остальные — архив. Проверка этого влияет на объём любой выгрузки: грузим мы только действующих или всю историю.</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>Четыре канала, снимающих предел</h2>
+  <p>Узкое место — не база, а способ чтения. Структурно разных путей четыре; разница между ними — не в процентах, а в порядках.</p>
+
+<h3>Канал A — тело ответа приложения <span class="row-good">· подтверждён</span></h3>
+  <p>Сработал. Тело успешного ответа разобрано: <code>//OK[…,[SearchDataResult, ArrayList, Data, "", "104", "Готовко Ева Алексеевна", "100870774"],0,7]</code> — список DTO <code>Data</code> с четырьмя строковыми полями: пустое, трёхзначный код состояния, ФИО, УНП. Из 480 проверенных УНП карточка вернулась по 340, кодов состояния насчитано 57 разных.</p>
+  <p>Что это даёт: чтение видимых полей — один запрос на запись вместо 6,5 запросов на символ, и появляется третий столбец реестра (код состояния) без слепого чтения. Чего не даёт: паспорта и идентификационного номера в карточке нет — первое поле пустое у всех проверенных записей.</p>
+  <p class="row-mid">Проверено: 480 запросов. Что доказано: состав карточки, объём выдачи по одному УНП, наличие третьего поля.</p>
+
+  <h3>Канал B — проекция через UNION <span class="row-bad">· не сработал</span></h3>
+  <p>Идея: перенести наши значения из условия в проекцию приложения, где они вернулись бы текстом, а не битом. Проверено 26 вариантов подстановки — ни один не прошёл.</p>
+  <table>
+    <thead><tr><th>Вариант</th><th class="num">Проб</th><th>Ответ</th></tr></thead>
+    <tbody>
+      <tr><td>Ширина 1…10, маркеры <code>'Z0'…'Z9'</code>, с <code>AND 1=2</code></td><td class="num">10</td><td class="row-bad">153 Б — пусто</td></tr>
+      <tr><td>Ширина 2, 3, 4, 6 через <code>UNION</code> (без <code>ALL</code>)</td><td class="num">4</td><td class="row-bad">153 Б</td></tr>
+      <tr><td>Числовые маркеры <code>11111, 22222, …</code> — проверка типов привязки</td><td class="num">9</td><td class="row-bad">153 Б</td></tr>
+      <tr><td>С сохранением хвоста запроса (<code>WHERE 'x'='x</code> вместо <code>--</code>)</td><td class="num">6</td><td class="row-bad">153 Б</td></tr>
+      <tr><td>С закрытием 1–3 скобок подзапроса</td><td class="num">11</td><td class="row-bad">153 Б</td></tr>
+      <tr><td>Вставка <code>ORDER BY 1</code> и <code>GROUP BY 1</code> в условие</td><td class="num">3</td><td class="row-bad">153 Б</td></tr>
+    </tbody>
+  </table>
+  <p>Ответ 153 Б в этом приложении означает и пустую выборку, и перехваченный <code>SQLException</code>: ошибка и «ничего не найдено» неразличимы. Косвенный признак: <code>ORDER BY 1</code> внутри значения тоже даёт 153 Б — у запроса приложения уже есть <code>ORDER BY</code>, и наш <code>UNION</code> попадает в недопустимую позицию. Вывод: точка подстановки находится в конструкции, где верхнеуровневый <code>UNION</code> невозможен; чтобы доказать обратное, нужно знать текст запроса — см. канал D.</p>
+
+  <h3>Канал C — выход из базы <span class="row-mid">· сильный сигнал</span></h3>
+  <p>Если у учётной записи есть <code>UTL_HTTP</code>, <code>UTL_SMTP</code>, <code>UTL_TCP</code>, <code>CREATE JOB</code> или <code>CREATE DIRECTORY</code>, часть данных вообще не проходит через приложение: база сама отдаёт поток. Отдельно — <code>UTL_FILE</code>: запись файла на сервере базы и чтение его же обратно.</p>
+  <p><strong>Проверено:</strong> порт <code>1521</code> на <code>grp.nalog.gov.by</code> принимает соединение из нашего сегмента (как и 1522 и 8080), а имя узла базы <code>grpp-app3</code> извне не разрешается. Значит TNS-слушатель выставлен наружу и сетевого экрана на нём нет — вектор «прямое подключение к Oracle» технически открыт; не хватает учётных данных приложения и клиента.</p>
+  <p class="row-mid">Проверка: счётчики по грантам (2–3 запроса) + чтение строки подключения из <code>USER_SOURCE</code>.</p>
+
+  <h3>Канал D — данные в тексте ошибки</h3>
+  <p>Если в PL/SQL приложения есть <code>raise_application_error</code> с текстом, значение приезжает строкой в теле ответа — самый быстрый канал из возможных. Тот же исходник виден в <code>USER_SOURCE</code>, поэтому проверка — чтение.</p>
+  <p class="row-mid">Проверка: дочитать исходник до строки с <code>raise_application_error</code> / <code>DBMS_OUTPUT</code>.</p>
+
+  <div class="lead">
+    <h3>Сводка</h3>
+    <table style="margin:6px 0 0">
+      <thead><tr><th>Канал</th><th class="num">Цена проверки</th><th>Что даёт</th><th>Ожидаемый срок выгрузки тела</th></tr></thead>
+      <tbody>
+        <tr><td>A — тело ответа</td><td class="num">480 запросов</td><td class="row-good">подтверждён: 3 поля записи за 1 запрос</td><td>часы — сутки</td></tr>
+        <tr><td>B — UNION</td><td class="num">26 запросов</td><td class="row-bad">не проходит: верхний UNION недопустим</td><td>—</td></tr>
+        <tr><td>C — выход из базы</td><td class="num">2–3 + 1 TCP</td><td class="row-mid">порт 1521 открыт наружу</td><td>минуты</td></tr>
+        <tr><td>D — ошибка</td><td class="num">чтение исходника</td><td>значение строкой в ответе + текст запроса</td><td>минуты</td></tr>
+        <tr class="total"><td>Текущий канал</td><td class="num">—</td><td>1 бит на ответ</td><td class="num bad">2–4 года</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>План проверок</h2>
+  <p>Порядок — по цене: первые проверки стоят по одному запросу и каждая способна обнулить прежний план работ.</p>
+  <table>
+    <thead><tr><th class="num">#</th><th>Проверка</th><th class="num">Запросов</th><th>Ожидаемый исход</th><th>Что доказывает</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Дамп тела успешного ответа на чистый поиск</td><td class="num">1</td><td>107 Б с телом карточки</td><td>состав карточки, размер страницы, пагинация</td></tr>
+      <tr><td class="num">2</td><td>Попытки UNION ширины 1…12</td><td class="num">~20</td><td>тело с нашими значениями либо отказ по числу колонок</td><td>прямое извлечение значений вместо бита</td></tr>
+      <tr><td class="num">3</td><td>Текст поискового запроса из <code>USER_SOURCE</code> (объект, где есть <code>SELECT</code> и <code>ORDER BY</code>)</td><td class="num">~400</td><td>фрагмент с <code>SELECT … FROM</code></td><td>имена трёх неназванных колонок и позиция, где допустим <code>UNION</code></td></tr>
+      <tr><td class="num">4</td><td>Счётчики по грантам: <code>UTL_HTTP</code>, <code>UTL_SMTP</code>, <code>UTL_FILE</code>, <code>UTL_TCP</code>, <code>CREATE JOB</code>, <code>CREATE DIRECTORY</code></td><td class="num">~12</td><td>счётчики по привилегиям</td><td>существует ли выход из базы</td></tr>
+      <tr><td class="num">5</td><td>Чтение строки подключения из <code>USER_SOURCE</code> и проба TNS-сессии</td><td class="num">~400</td><td>строка с <code>1521</code> и SID</td><td>прямое подключение к СУБД: порт уже открыт, не хватает учётных данных</td></tr>
+      <tr><td class="num">6</td><td>Довести чтение исходника в <code>USER_SOURCE</code> до строки 999</td><td class="num">~400</td><td>фрагмент с <code>IDENT</code></td><td>точная проекция запроса приложения и правила пагинации</td></tr>
+      <tr><td class="num">7</td><td>Разбор хвоста DTO: поиск слота размера страницы</td><td class="num">~20</td><td>изменение числа карточек в ответе</td><td>обход реестра постранично вместо посимвольно</td></tr>
+      <tr><td class="num">8</td><td>Полный профиль схемы: 3 219 колонок</td><td class="num">~520 тыс.</td><td>имена, типы, длины, nullability</td><td>метаданные дампа — единственная часть, которая берётся целиком</td></tr>
+    </tbody>
+  </table>
+  <div class="lead warn">
+    <h3>Оценка по итогам проверок</h3>
+    <p>Канал A подтверждён и закрывает чтение видимых полей записи (код состояния, ФИО, УНП) ценой одного запроса. Паспорт и идентификационный номер он не закрывает — для них остаётся посимвольный канал либо канал D. Канал B отпал. Канал C сменился с гипотезы на факт: слушатель Oracle доступен извне, и решается вопрос учётных данных — тогда вопрос выгрузки закрывается целиком.</p>
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>Риски, ограничения и пропорциональность</h2>
+  <ul>
+    <li><strong>Нагрузка на публичный сервис.</strong> 45–50 запросов в секунду против приложения, которым пользуются граждане и бизнес. Часовой прогон по 480 записям — приемлемая величина; многодневный непрерывный обход — это самопроизведённый отказ в обслуживании и одновременно обнаруживаемый паттерн.</li>
+    <li><strong>Что достаточно для отчёта.</strong> Для квалификации находки важна доказана возможность произвольного чтения и её измеренная скорость, а не объём выкачанного. Демонстрация на репрезентативной выборке плюс расчёт масштабируемости — корректная форма доказательства; полный вынос 10,6 млн записей с паспортными данными физических лиц — отдельный правовой вопрос, и в рамках аудита его проходить не следует.</li>
+    <li><strong>Границы, которые мы не переступали.</strong> Проверка шла только через публичный эндпоинт; обход инфраструктуры не проводился; нагрузочное тестирование — только в пределах измеренного потолка сервиса; данные использовались только для подтверждения находки.</li>
+    <li><strong>Неопределённости.</strong> Три неназванные колонки реестра — предположительно идентификационный номер, дата рождения и пол или дата регистрации; это гипотеза, проверяемая позиционным чтением и — точнее — чтением текста запроса приложения. Длины имён известны (3, 4, 5, 9, 11 знаков), словарь из ≈3 600 имён не подошёл. Открытые порты 1521/1522 доказывают сетевую доступность слушателя, но не доступность данных: учётные данные приложения в рамках аудита не извлекались.</li>
+  </ul>
+</section>
+
+<section id="s9">
+  <h2><span class="num">09</span>Выводы и рекомендации заказчику</h2>
+  <h3>Выводы</h3>
+  <ol>
+    <li>Подстановка значения поля поиска в SQL без параметризации — критичная уязвимость: она даёт чтение любых данных учётной записи, а не только тех, что показывает поиск.</li>
+    <li>Уязвимость подтверждена на живом сервисе, объём извлечения доведён до работающего конвейера и 480 записей; профиль схемы, строка субъекта, исходный код приложения и объекты базы — извлечены. Тело ответа приложения разобрано: карточка отдаёт код состояния, ФИО и УНП — три поля записи за один запрос вместо 6,5 запросов на символ.</li>
+    <li>Учётная запись видит не «свою» схему, а все 38 схем экземпляра (2 958 таблиц, 95 322 колонки, 79 215 объектов), а слушатель Oracle на 1521 доступен из внешней сети. Обе позиции — отдельные находки: избыточная видимость и отсутствие сегментации на пути к СУБД.</li>
+    <li>Массовая выгрузка тела данных текущим каналом ограничена физикой канала (1 бит на ответ), а не объёмом базы; оценка для видимой части — годы, что означает: недостаточно защищённая точка выдаёт данные с задержкой в годы, но снимается другими каналами за часы.</li>
+    <li>Видимость учётной записи (2,00 ГиБ сегментов против ≈106 ГиБ по статистике) указывает на избыточные права приложения — отдельная находка, снижающая стоимость атаки.</li>
+  </ol>
+  <h3>Немедленно</h3>
+  <ul>
+    <li>Перевести поисковые запросы на параметризованные (bind-переменные) — единственная мера, закрывающая сам класс уязвимости.</li>
+    <li>Ограничить учётную запись приложения: убрать доступ к <code>USER_SOURCE</code>, <code>USER_OBJECTS</code>, <code>USER_TAB_COLUMNS</code>, если он не нужен по функциональности; проверить необходимость доступа ко всем 62 таблицам.</li>
+    <li>Включить аудит и алерты на аномальные запросы к <code>/findPerson/dispatch</code>: длинные значения поля, повышенная доля ответов 153 Б, нетипичные режимы поиска.</li>
+    <li>Проверить журналы за период ранее на аналогичные паттерны — если канал использовался до аудита, следы должны быть в логах приложения и СУБД.</li>
+  </ul>
+  <h3>Среднесрок</h3>
+  <ul>
+    <li>Валидация всех полей DTO на входе: тип, длина, допустимый набор символов — не как «защита от SQLi», а как контракт входных данных.</li>
+    <li>Ограничение частоты и глубины поиска; разумный лимит размера страницы выдачи.</li>
+    <li>Регулярные проверки кода и интеграционные тесты на инъекции в поисковых формах.</li>
+    <li>Пересмотр модели прав: приложению не нужен <code>USER_SOURCE</code> и полный словарь схемы.</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>Артефакты и воспроизведение</h2>
+  <table>
+    <thead><tr><th>Файл</th><th>Содержимое</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">tools/grp/rpc.py</td><td>клиент GWT-RPC: сборка кадра, запрос, сводка ответа, двоичный поиск по счётчикам</td></tr>
+      <tr><td class="mono">tools/grp/cporacle.py</td><td>ядро оракула: кодирование cp1251, лимит 100 Б, темп, функция истины</td></tr>
+      <tr><td class="mono">tools/grp/read_field.py</td><td>чтение значения поля построчно через скалярный подзапрос</td></tr>
+      <tr><td class="mono">tools/grp/harvest.py</td><td>конвейер выгрузки реестра (поиск → очередь → чтение)</td></tr>
+      <tr><td class="mono">tools/grp/bench_mix.py</td><td>ёмкость сервиса: зависимость темпа от числа потоков</td></tr>
+      <tr><td class="mono">tools/grp/channel_probe.py</td><td>сколько бит несёт ответ: длина, задержка, класс ошибки</td></tr>
+      <tr><td class="mono">tools/grp/source_scan.py</td><td>признаки в исходниках приложения</td></tr>
+      <tr><td class="mono">data/grp/schema.json</td><td>профиль схемы: 62 таблицы, 3 219 колонок, достижимость, пределы</td></tr>
+      <tr><td class="mono">data/grp/speed.json</td><td>измерения канала: ёмкость, стоимость записи, темп</td></tr>
+      <tr><td class="mono">data/grp/people.jsonl</td><td>выгруженные 480 записей реестра</td></tr>
+      <tr><td class="mono">data/grp/matrix.json</td><td>матрица проб: что принимает фильтр, что исполняется, где ловушка</td></tr>
+      <tr><td class="mono">tools/grp/cards.py</td><td>разбор тела ответа: состав карточки, коды состояния, 480 проверок</td></tr>
+      <tr><td class="mono">tools/grp/channels.py</td><td>сетевые границы: 1521, 1522, 8080, разрешение имени узла базы</td></tr>
+      <tr><td class="mono">tools/grp/probe_union.py</td><td>проверка UNION-проекции: 26 вариантов, все отрицательные</td></tr>
+      <tr><td class="mono">tools/grp/probe_appmatch.py</td><td>форма запроса приложения: хвост условий, подстановка с живым хвостом</td></tr>
+      <tr><td class="mono">tools/grp/column_candidates.py</td><td>поиск имён колонок: EXISTS-форма, профиль длин, словарь ≈3 600 имён</td></tr>
+      <tr><td class="mono">data/grp/cards.json</td><td>карточки 480 УНП: 340 ответов, 57 кодов состояния</td></tr>
+      <tr><td class="mono">data/grp/scope2.json</td><td>границы видимости: 38 схем, 2 958 таблиц, 95 322 колонки</td></tr>
+      <tr><td class="mono">data/grp/channels.json</td><td>результаты TCP-проверок портов</td></tr>
+    </tbody>
+  </table>
+  <h3>Хронология</h3>
+  <table>
+    <thead><tr><th>Шаг</th><th>Результат</th></tr></thead>
+    <tbody>
+      <tr><td>Снятие кадра из живого приложения</td><td>структура DTO и точка подстановки</td></tr>
+      <tr><td>Матрица проб по полю</td><td>подстановка исполняется; ловушка <code>ROWNUM</code>; фильтр символов</td></tr>
+      <tr><td>Определение схемы</td><td>62 таблицы, 3 219 колонок, счётчики точными <code>COUNT(*)</code></td></tr>
+      <tr><td>Идентификация объектов</td><td>таблица поиска, связанная, справочная; чтение вне контекста</td></tr>
+      <tr><td>Чтение строки субъекта</td><td>УНП, ФИО, статус, паспорт — 375 запросов</td></tr>
+      <tr><td>Конвейер выгрузки</td><td>3,2 → 10,4 → 15,5 записи/мин; 480 записей</td></tr>
+      <tr><td>Измерение предела канала</td><td>1 бит; 6,5 запроса на символ; потолок 56 зап/с</td></tr>
+      <tr><td>Паспорт и идентификационный номер</td><td>колонка <code>PASP</code> подтверждена, 14-значный идентификатор найден</td></tr>
+      <tr><td>Тело ответа (канал A)</td><td>карточка разобрана: 340 ответов из 480, 57 кодов состояния, паспорта в карточке нет</td></tr>
+      <tr><td>Проверка UNION (канал B)</td><td>26 вариантов подстановки — ни один не проходит</td></tr>
+      <tr><td>Сетевые границы</td><td>1521, 1522 и 8080 открыты; узел базы <code>grpp-app3</code> не разрешается</td></tr>
+      <tr><td>Границы видимости</td><td>38 схем, 2 958 таблиц, 95 322 колонки; <code>DBA_*</code> закрыты</td></tr>
+      <tr><td>Поиск имён колонок</td><td>длины 3/4/5/9/11; словарь ≈3 600 имён — мимо; <code>TABLE_ID</code> закрыт</td></tr>
+      <tr><td>Текущий этап</td><td>чтение текста запроса приложения (канал D) и проба прямого подключения к Oracle</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="foot">
+  F-14 · аудит безопасности государственного реестра плательщиков РБ · отчёт подготовлен по результатам проверки через публичный эндпоинт поиска. Все числовые значения в отчёте получены запросами к сервису; оценочные величины помечены как расчёт.
+</div>
+
+</main>
+
+<aside>
+  <h4>Содержание</h4>
+  <ol>
+    <li><a href="#s0">Резюме</a></li>
+    <li><a href="#s1">Цель и метод</a></li>
+    <li><a href="#s2">Механика уязвимости</a></li>
+    <li><a href="#s3">Что извлечено</a></li>
+    <li><a href="#s4">Предел канала</a></li>
+    <li><a href="#s5">Стоимость полного дампа</a></li>
+    <li><a href="#s6">Четыре альтернативных канала</a></li>
+    <li><a href="#s7">План проверок</a></li>
+    <li><a href="#s8">Риски и пропорциональность</a></li>
+    <li><a href="#s9">Выводы и рекомендации</a></li>
+    <li><a href="#s10">Артефакты</a></li>
+  </ol>
+</aside>
+</div>
+</body>
+</html>

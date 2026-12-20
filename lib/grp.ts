@@ -7,6 +7,10 @@ import inventoryRaw from '@/data/grp/inventory.json'
 import subjectRaw from '@/data/grp/subject.json'
 import schemaRaw from '@/data/grp/schema.json'
 import shapeRaw from '@/data/grp/shape.json'
+import cardsRaw from '@/data/grp/cards.json'
+import scopeRaw from '@/data/grp/scope2.json'
+import channelsRaw from '@/data/grp/channels.json'
+import columnsRaw from '@/data/grp/column_candidates.json'
 
 export type GrpVector = {
   dto: string
@@ -254,6 +258,38 @@ export type GrpShapeDoc = {
   seconds: number
 }
 
+export type GrpCardItem = {
+  unp: string
+  full_name: string
+  bytes: number
+  fields: string[]
+}
+
+export type GrpCardsDoc = {
+  checked: number
+  cards: number
+  no_card: number
+  statuses: Record<string, number>
+  items: GrpCardItem[]
+}
+
+export type GrpScopeDoc = {
+  exists: Record<string, boolean>
+  counts: Record<string, number>
+}
+
+export type GrpChannelsDoc = {
+  generatedAt: string
+  port: Record<string, string>
+}
+
+export type GrpColumnCandidatesDoc = {
+  table: string
+  checked: number
+  lengths: number[]
+  confirmed: string[]
+}
+
 export const finding = findpersonRaw as GrpFinding
 export const matrix = matrixRaw as MatrixDoc
 export const probeBodies = bodiesRaw as ProbeBodiesDoc
@@ -263,6 +299,10 @@ export const inventory = inventoryRaw as GrpInventoryDoc
 export const subject = subjectRaw as GrpSubjectDoc
 export const schema = schemaRaw as GrpSchemaDoc
 export const shape = shapeRaw as GrpShapeDoc
+export const cards = cardsRaw as GrpCardsDoc
+export const scope = scopeRaw as GrpScopeDoc
+export const channels = channelsRaw as GrpChannelsDoc
+export const columnCandidates = columnsRaw as GrpColumnCandidatesDoc
 
 export function inventoryRows(): Array<{
   name: string
