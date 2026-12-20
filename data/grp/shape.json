@@ -1,0 +1,345 @@
+{
+ "generatedAt": "2026-12-20T14:29:37Z",
+ "symbols": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+  "N",
+  "O",
+  "P",
+  "Q",
+  "R",
+  "S",
+  "T",
+  "U",
+  "V",
+  "W",
+  "X",
+  "Y",
+  "Z",
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "_"
+ ],
+ "distribution": {
+  "tables": [
+   {
+    "symbol": "A",
+    "count": 0
+   },
+   {
+    "symbol": "B",
+    "count": 0
+   },
+   {
+    "symbol": "C",
+    "count": 0
+   },
+   {
+    "symbol": "D",
+    "count": 10
+   },
+   {
+    "symbol": "E",
+    "count": 1
+   },
+   {
+    "symbol": "F",
+    "count": 0
+   },
+   {
+    "symbol": "G",
+    "count": 0
+   },
+   {
+    "symbol": "H",
+    "count": 0
+   },
+   {
+    "symbol": "I",
+    "count": 0
+   },
+   {
+    "symbol": "J",
+    "count": 1
+   },
+   {
+    "symbol": "K",
+    "count": 0
+   },
+   {
+    "symbol": "L",
+    "count": 3
+   },
+   {
+    "symbol": "M",
+    "count": 10
+   },
+   {
+    "symbol": "N",
+    "count": 3
+   },
+   {
+    "symbol": "O",
+    "count": 2
+   },
+   {
+    "symbol": "P",
+    "count": 1
+   },
+   {
+    "symbol": "Q",
+    "count": 1
+   },
+   {
+    "symbol": "R",
+    "count": 3
+   },
+   {
+    "symbol": "S",
+    "count": 0
+   },
+   {
+    "symbol": "T",
+    "count": 24
+   },
+   {
+    "symbol": "U",
+    "count": 0
+   },
+   {
+    "symbol": "V",
+    "count": 0
+   },
+   {
+    "symbol": "W",
+    "count": 3
+   },
+   {
+    "symbol": "X",
+    "count": 0
+   },
+   {
+    "symbol": "Y",
+    "count": 0
+   },
+   {
+    "symbol": "Z",
+    "count": 0
+   },
+   {
+    "symbol": "0",
+    "count": 0
+   },
+   {
+    "symbol": "1",
+    "count": 0
+   },
+   {
+    "symbol": "2",
+    "count": 0
+   },
+   {
+    "symbol": "3",
+    "count": 0
+   },
+   {
+    "symbol": "4",
+    "count": 0
+   },
+   {
+    "symbol": "5",
+    "count": 0
+   },
+   {
+    "symbol": "6",
+    "count": 0
+   },
+   {
+    "symbol": "7",
+    "count": 0
+   },
+   {
+    "symbol": "8",
+    "count": 0
+   },
+   {
+    "symbol": "9",
+    "count": 0
+   },
+   {
+    "symbol": "_",
+    "count": 0
+   }
+  ],
+  "columns": [
+   {
+    "symbol": "A",
+    "count": 10
+   },
+   {
+    "symbol": "B",
+    "count": 12
+   },
+   {
+    "symbol": "C",
+    "count": 465
+   },
+   {
+    "symbol": "D",
+    "count": 522
+   },
+   {
+    "symbol": "E",
+    "count": 9
+   },
+   {
+    "symbol": "F",
+    "count": 128
+   },
+   {
+    "symbol": "G",
+    "count": 121
+   },
+   {
+    "symbol": "H",
+    "count": 0
+   },
+   {
+    "symbol": "I",
+    "count": 29
+   },
+   {
+    "symbol": "J",
+    "count": 3
+   },
+   {
+    "symbol": "K",
+    "count": 32
+   },
+   {
+    "symbol": "L",
+    "count": 6
+   },
+   {
+    "symbol": "M",
+    "count": 10
+   },
+   {
+    "symbol": "N",
+    "count": 689
+   },
+   {
+    "symbol": "O",
+    "count": 54
+   },
+   {
+    "symbol": "P",
+    "count": 163
+   },
+   {
+    "symbol": "Q",
+    "count": 5
+   },
+   {
+    "symbol": "R",
+    "count": 9
+   },
+   {
+    "symbol": "S",
+    "count": 37
+   },
+   {
+    "symbol": "T",
+    "count": 35
+   },
+   {
+    "symbol": "U",
+    "count": 156
+   },
+   {
+    "symbol": "V",
+    "count": 642
+   },
+   {
+    "symbol": "W",
+    "count": 3
+   },
+   {
+    "symbol": "X",
+    "count": 74
+   },
+   {
+    "symbol": "Y",
+    "count": 3
+   },
+   {
+    "symbol": "Z",
+    "count": 0
+   },
+   {
+    "symbol": "0",
+    "count": 0
+   },
+   {
+    "symbol": "1",
+    "count": 0
+   },
+   {
+    "symbol": "2",
+    "count": 0
+   },
+   {
+    "symbol": "3",
+    "count": 0
+   },
+   {
+    "symbol": "4",
+    "count": 0
+   },
+   {
+    "symbol": "5",
+    "count": 0
+   },
+   {
+    "symbol": "6",
+    "count": 0
+   },
+   {
+    "symbol": "7",
+    "count": 0
+   },
+   {
+    "symbol": "8",
+    "count": 0
+   },
+   {
+    "symbol": "9",
+    "count": 0
+   },
+   {
+    "symbol": "_",
+    "count": 0
+   }
+  ]
+ },
+ "seconds": 113.1
+}

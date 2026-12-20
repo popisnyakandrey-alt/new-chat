@@ -1,0 +1,28 @@
+{
+ "generatedAt": "2026-12-20T14:29:37Z",
+ "tableTotal": 62,
+ "tables": {
+  "REESTRFL_RN": {
+   "rows": 10598420,
+   "cols": 7
+  },
+  "DECLARATION": {
+   "rows": 12147,
+   "cols": 28
+  },
+  "WNS04001": {
+   "rows": 0,
+   "cols": 99
+  }
+ },
+ "scope": {
+  "REESTRFL_RN": true,
+  "DECLARATION": true,
+  "WNS04001": true
+ },
+ "tableOrder": [
+  "WNS04001",
+  "REESTRFL_RN",
+  "DECLARATION"
+ ]
+}

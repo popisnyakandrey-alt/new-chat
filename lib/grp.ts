@@ -3,6 +3,10 @@ import matrixRaw from '@/data/grp/matrix.json'
 import bodiesRaw from '@/data/grp/probe_bodies.json'
 import peopleRaw from '@/data/grp/people.json'
 import speedRaw from '@/data/grp/speed.json'
+import inventoryRaw from '@/data/grp/inventory.json'
+import subjectRaw from '@/data/grp/subject.json'
+import schemaRaw from '@/data/grp/schema.json'
+import shapeRaw from '@/data/grp/shape.json'
 
 export type GrpVector = {
   dto: string
@@ -178,11 +182,103 @@ export type GrpSpeedDoc = {
   }
 }
 
+export type GrpInventoryTable = {
+  rows?: number
+  cols?: number
+  columnNames?: string[]
+}
+
+export type GrpInventoryDoc = {
+  generatedAt?: string
+  tableTotal?: number
+  tables: Record<string, GrpInventoryTable>
+  tableOrder?: string[]
+  scope?: Record<string, boolean>
+}
+
+export type GrpSubjectField = {
+  column: string
+  value: string | number | null
+}
+
+export type GrpSubjectDoc = {
+  table: string
+  unp: string
+  name?: string
+  fields: Record<string, string | number | null>
+  aggregates?: Record<string, number>
+  requests?: number
+  seconds?: number
+}
+
+export type GrpSchemaTable = {
+  name: string
+  role: string
+  rows: number
+  cols: number
+  knownColumns: string[]
+  note: string
+}
+
+export type GrpSchemaReach = {
+  target: string
+  dictionary: boolean
+  readable: boolean
+  note: string
+}
+
+export type GrpSchemaDoc = {
+  generatedAt: string
+  engine: string
+  schema: { tables: number; columns: number; note: string }
+  tables: GrpSchemaTable[]
+  reach: GrpSchemaReach[]
+  limits: string[]
+  subject: {
+    unp: string
+    name: string
+    table: string
+    state: string
+    requests: number
+    seconds: number
+    note: string
+  }
+}
+
+export type GrpShapeRow = { symbol: string; count: number }
+
+export type GrpShapeDoc = {
+  generatedAt: string
+  symbols: string[]
+  distribution: { tables: GrpShapeRow[]; columns: GrpShapeRow[] }
+  seconds: number
+}
+
 export const finding = findpersonRaw as GrpFinding
 export const matrix = matrixRaw as MatrixDoc
 export const probeBodies = bodiesRaw as ProbeBodiesDoc
 export const people = peopleRaw as GrpPeopleDoc
 export const speed = speedRaw as GrpSpeedDoc
+export const inventory = inventoryRaw as GrpInventoryDoc
+export const subject = subjectRaw as GrpSubjectDoc
+export const schema = schemaRaw as GrpSchemaDoc
+export const shape = shapeRaw as GrpShapeDoc
+
+export function inventoryRows(): Array<{
+  name: string
+  rows: number | null
+  cols: number | null
+  inScope: boolean
+}> {
+  return Object.entries(inventory.tables)
+    .map(([name, entry]) => ({
+      name,
+      rows: entry.rows ?? null,
+      cols: entry.cols ?? null,
+      inScope: Boolean(inventory.scope?.[name]),
+    }))
+    .sort((a, b) => (b.rows ?? -1) - (a.rows ?? -1))
+}
 
 export function matrixMismatches(rows: MatrixRow[]): MatrixRow[] {
   return rows.filter((row) => row.expected !== 'ошибка' && row.expected !== row.observed)
