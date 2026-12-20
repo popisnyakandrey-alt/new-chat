@@ -138,7 +138,7 @@ class Client:
     def length(self, expr, hi_max=1 << 16):
         return self.count('LENGTH((%s))' % expr, hi_max)
 
-    def extract_bytes(self, expr, maxlen=200, label=''):
+    def extract_bytes(self, expr, maxlen=200, label='', progress_every=0):
         """Extract the raw bytes of expr, one byte at a time, via the boolean oracle.
 
         The scan is terminator driven: ASCII(SUBSTRING(x, pos, 1)) is 0 once pos
@@ -158,7 +158,9 @@ class Client:
             if lo == 0:
                 break
             out.append(lo)
-            if label:
+            if progress_every and pos % progress_every == 0:
+                print('  [%s] %d/%d bytes' % (label, pos, maxlen), flush=True)
+            if label and not progress_every:
                 print('  [%s] %3d: %s' % (label, pos, out.decode('windows-1251', 'replace')), flush=True)
         return bytes(out)
 

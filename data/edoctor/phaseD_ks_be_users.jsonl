@@ -1,0 +1,9 @@
+{"table": "ks_be_users", "offset": 0, "window": 1, "rows": [{"id": "1", "gid": "1", "login": "root", "password": "knoppix", "status": "1"}], "empty": false, "truncated": false, "bytes": 19}
+{"table": "ks_be_users", "offset": 1, "window": 1, "rows": [{"id": "9", "gid": "1", "login": "admin", "password": "qazwsx", "status": "1"}], "empty": false, "truncated": false, "bytes": 19}
+{"table": "ks_be_users", "offset": 2, "window": 1, "rows": [{"id": "17", "gid": "5", "login": "abul", "password": "abul", "status": "1"}], "empty": false, "truncated": false, "bytes": 17}
+{"table": "ks_be_users", "offset": 3, "window": 1, "rows": [{"id": "18", "gid": "5", "login": "sbar", "password": "sbar", "status": "1"}], "empty": false, "truncated": false, "bytes": 17}
+{"table": "ks_be_users", "offset": 4, "window": 1, "rows": [{"id": "19", "gid": "5", "login": "tlog", "password": "tlog", "status": "1"}], "empty": false, "truncated": false, "bytes": 17}
+{"table": "ks_be_users", "offset": 5, "window": 1, "rows": [{"id": "20", "gid": "5", "login": "alkuz", "password": "alkuz", "status": "1"}], "empty": false, "truncated": false, "bytes": 19}
+{"table": "ks_be_users", "offset": 6, "window": 1, "rows": [{"id": "21", "gid": "1", "login": "dmit", "password": "dmit", "status": "0"}], "empty": false, "truncated": false, "bytes": 17}
+{"table": "ks_be_users", "offset": 7, "window": 1, "rows": [{"id": "22", "gid": "5", "login": "mked", "password": "mked", "status": "0"}], "empty": false, "truncated": false, "bytes": 17}
+{"table": "ks_be_users", "offset": 8, "window": 1, "rows": [{"id": "23", "gid": "1", "login": "edoctor", "password": "bsl_user", "status": "1"}], "empty": false, "truncated": false, "bytes": 24}

@@ -20,6 +20,13 @@ const STEPS = [
       'Значения колонок читаются по одной через SELECT `col` FROM `tbl` LIMIT 1 OFFSET n. Двоичные и геометрические типы пропускаются, длина значения ограничивается 100 байтами. Выбрано по 3 строки из 23 таблиц с данными — 381 ячейка.',
     sql: 'SELECT `login` FROM `ks_be_users` LIMIT 1 OFFSET 0',
   },
+  {
+    phase: 'D',
+    title: 'Полные строки по людям',
+    detail:
+      'Выборки не хватает для отчёта, поэтому строки вытягиваются целиком. Строки пакуются на стороне сервера в одну строку через GROUP_CONCAT с разделителями 0x1f/0x1e, и она читается побайтно — так стоимость окна равна стоимости одной строки, а не её ячеек. Сервер режет GROUP_CONCAT на group_concat_max_len (1024 B), поэтому окно подбирается по размеру строки и проверяется на обрезку отдельным запросом LENGTH(...). NULL заменяется на 0x1d: CONCAT_WS пропускает NULL и сдвинул бы все последующие колонки. Окна идут параллельно, вытяжка возобновляемая.',
+    sql: "SELECT CONCAT(GROUP_CONCAT(CONCAT_WS(0x1f,IFNULL(`id`,CONCAT(0x1d)),…) ORDER BY `id` SEPARATOR 0x1e),0x1e) FROM (SELECT … FROM `ks_fe_users` ORDER BY `id` LIMIT 6 OFFSET 0) x",
+  },
 ]
 
 const ORACLE = [
@@ -66,6 +73,13 @@ export function MethodPanel() {
             </tbody>
           </table>
         </div>
+        <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
+          Пропускная способность ограничена сервером, а не сетью: статика отдаётся
+          на 44 req/s при 40 соединениях, а тот же обработчик на PHP упирается в{' '}
+          <span className="font-mono text-foreground">≈25 req/s</span> — дальше растёт
+          только задержка. Ошибки MySQL приложение глушит в generic 9 B, значение в
+          ответе не отражается, поэтому оракул честно даёт один бит на запрос.
+        </p>
       </section>
 
       {STEPS.map((step) => (
