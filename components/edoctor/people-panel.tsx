@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState, type ReactNode } from 'react'
-import { Building2, Download, Search, UserRound, Users } from 'lucide-react'
+import { Braces, Building2, Download, Search, UserRound, Users } from 'lucide-react'
 import peopleRaw from '@/data/edoctor/people.json'
 
 type PersonRow = Record<string, string | null>
@@ -233,6 +233,21 @@ export function PeoplePanel() {
     return acc
   }, [users])
 
+  const domains = useMemo(() => {
+    const acc: Record<string, number> = {}
+    for (const row of users?.rows ?? []) {
+      const email = (row.email ?? '').trim().toLowerCase()
+      const at = email.lastIndexOf('@')
+      if (at < 0) continue
+      const domain = email.slice(at + 1)
+      if (!domain) continue
+      acc[domain] = (acc[domain] ?? 0) + 1
+    }
+    return Object.entries(acc)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
+  }, [users])
+
   const extractedTotal = Object.values(people.tables).reduce(
     (n, t) => n + t.extracted,
     0
@@ -275,6 +290,34 @@ export function PeoplePanel() {
                   </div>
                 ))}
             </dl>
+          ) : null}
+          {domains.length > 0 ? (
+            <div className="mt-3 border-t border-border pt-3">
+              <div className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+                почты по доменам
+              </div>
+              <ul className="mt-1.5 space-y-1 font-mono text-[11px]">
+                {domains.map(([domain, n]) => (
+                  <li key={domain} className="flex items-center gap-2">
+                    <span className="w-44 truncate text-foreground">{domain}</span>
+                    <span className="h-1 flex-1 overflow-hidden rounded-full bg-border">
+                      <span
+                        className="block h-full bg-ok/70"
+                        style={{
+                          width: `${Math.max(
+                            4,
+                            Math.round((n / domains[0][1]) * 100)
+                          )}%`,
+                        }}
+                      />
+                    </span>
+                    <span className="w-8 shrink-0 text-right tabular-nums text-muted-foreground">
+                      {n}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : null}
         </div>
         <div className="rounded-md border border-border bg-card p-4">
@@ -363,6 +406,24 @@ export function PeoplePanel() {
           >
             <Download className="h-3 w-3" aria-hidden />
             CSV
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const blob = new Blob([JSON.stringify(people, null, 2)], {
+                type: 'application/json;charset=utf-8',
+              })
+              const url = URL.createObjectURL(blob)
+              const a = document.createElement('a')
+              a.href = url
+              a.download = 'edoctor-people.json'
+              a.click()
+              URL.revokeObjectURL(url)
+            }}
+            className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-ring hover:text-foreground"
+          >
+            <Braces className="h-3 w-3" aria-hidden />
+            Всё в JSON
           </button>
         </div>
 
