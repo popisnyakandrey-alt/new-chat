@@ -71,6 +71,55 @@ const GENERIC_MAILBOX = /^(info|admin|administrator|reception|office|mail|secret
 
 const PERSON_TOKEN = /^[А-ЯЁA-Z][а-яёa-z-]+$/
 
+/**
+ * The columns of one table are not all stored in the same charset: the
+ * `login` column of ks_fe_users holds UTF-8 bytes while `fio` holds cp1251.
+ * The dump was decoded as cp1251 on the way out, so a UTF-8 value comes out
+ * as mojibake ("Р’РћРљРћР”" instead of "ВОКОД").
+ *
+ * Only values that carry the signature of that artefact are touched: a
+ * "Р" followed by one of the characters UTF-8 continuation bytes turn into
+ * when read as cp1251.  Everything else is left exactly as the server sent
+ * it, so genuine cp1251 text never gets reinterpreted.
+ */
+const MOJIBAKE = /\u0420[\u00a0-\u04ff\u2010-\u2030]/
+
+// cp1251 is not a Latin-1 code page, so the bytes cannot be recovered with
+// Buffer.from(v, 'latin1'): U+0420 would become 0x20 instead of 0xD0.  The
+// reverse table is built from the decoder itself.
+const CP1251_BYTES = new Map()
+{
+  const decoder = new TextDecoder('windows-1251')
+  for (let b = 0; b < 256; b++) {
+    const ch = decoder.decode(Uint8Array.of(b))
+    if (!CP1251_BYTES.has(ch)) CP1251_BYTES.set(ch, b)
+  }
+}
+
+function cp1251Bytes(v) {
+  const out = Buffer.alloc(v.length)
+  for (let i = 0; i < v.length; i++) {
+    const b = CP1251_BYTES.get(v[i])
+    out[i] = b === undefined ? 0x3f : b
+  }
+  return out
+}
+
+function decodeValue(v) {
+  if (v === undefined || v === null || v === '') return v
+  if (!MOJIBAKE.test(v)) return v
+  const decoded = cp1251Bytes(v).toString('utf8')
+  return decoded.includes('\uFFFD') ? v : decoded
+}
+
+function normalizeCharset(rows, columns) {
+  for (const row of rows) {
+    for (const column of columns) {
+      if (typeof row[column] === 'string') row[column] = decodeValue(row[column])
+    }
+  }
+}
+
 function classify(row) {
   const fio = (row.fio ?? '').trim()
   const name = (row.name ?? '').trim()
@@ -114,6 +163,7 @@ for (const table of PEOPLE_TABLES) {
   }
   const rows = [...byId.values()].sort((a, b) => Number(a.id ?? 0) - Number(b.id ?? 0))
   const columns = [...meta.columns]
+  normalizeCharset(rows, columns)
   if (table === 'ks_fe_users') {
     for (const row of rows) row.kind = classify(row)
     columns.unshift('kind')

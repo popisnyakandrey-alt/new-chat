@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Building2, Download, Search, UserRound, Users } from 'lucide-react'
 import peopleRaw from '@/data/edoctor/people.json'
 
@@ -64,6 +64,107 @@ function toCsv(table: PeopleTable): string {
     lines.push(table.columns.map((c) => escape(row[c])).join(';'))
   }
   return lines.join('\n')
+}
+
+function Secret({
+  value,
+}: {
+  value: string | null | undefined
+}) {
+  const [open, setOpen] = useState(false)
+  if (!value) {
+    return <span className="text-muted-foreground/50">null</span>
+  }
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <span className="text-critical">
+        {open ? value : '•'.repeat(Math.min(value.length, 16))}
+      </span>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+      >
+        {open ? 'скрыть' : 'показать'}
+      </button>
+    </span>
+  )
+}
+
+function Field({
+  label,
+  children,
+}: {
+  label: string
+  children: ReactNode
+}) {
+  return (
+    <div className="min-w-0">
+      <dt className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+        {label}
+      </dt>
+      <dd className="mt-0.5 font-mono text-[12px] break-words text-foreground">
+        {children}
+      </dd>
+    </div>
+  )
+}
+
+function PersonCard({ row }: { row: PersonRow }) {
+  const fio = (row.fio ?? '').trim()
+  const name = (row.name ?? '').trim()
+  const title = fio || name || `учётная запись ${row.id ?? ''}`
+  const kind = row.kind ?? 'unknown'
+  const active = row.active === '1' || row.active === 'true'
+
+  return (
+    <article className="rounded-md border border-border bg-card p-3.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h3 className="font-mono text-[14px] leading-tight text-foreground">
+          {title}
+        </h3>
+        <span className={`font-mono text-[10px] tracking-[0.12em] uppercase ${KIND_TONE[kind] ?? 'text-muted-foreground'}`}>
+          {KIND_LABEL[kind] ?? kind}
+        </span>
+      </div>
+
+      <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+        <span className="tabular-nums">id {row.id ?? '—'}</span>
+        <span className="mx-1.5">·</span>
+        <span className={active ? 'text-ok' : 'text-muted-foreground'}>
+          {active ? 'активна' : 'не активна'}
+        </span>
+        {row.last_visit ? (
+          <>
+            <span className="mx-1.5">·</span>
+            <span>визит {row.last_visit}</span>
+          </>
+        ) : null}
+      </p>
+
+      <dl className="mt-3 grid gap-x-5 gap-y-2.5 border-t border-border pt-3 sm:grid-cols-2">
+        {row.login ? <Field label="логин">{row.login}</Field> : null}
+        {row.email ? <Field label="e-mail">{row.email}</Field> : null}
+        {row.phone ? <Field label="телефон">{row.phone}</Field> : null}
+        {row.name && row.name !== fio ? (
+          <Field label="название">{row.name}</Field>
+        ) : null}
+        {row.password ? (
+          <Field label="пароль">
+            <Secret value={row.password} />
+          </Field>
+        ) : null}
+        {row.add_data ? <Field label="доп. данные">{row.add_data}</Field> : null}
+        {row.ras_version || row.ras_news ? (
+          <Field label="версии">
+            {row.ras_version ? `ras ${row.ras_version}` : null}
+            {row.ras_version && row.ras_news ? ' · ' : null}
+            {row.ras_news ? `news ${row.ras_news}` : null}
+          </Field>
+        ) : null}
+      </dl>
+    </article>
+  )
 }
 
 function Stat({
@@ -342,6 +443,12 @@ export function PeoplePanel() {
           <p className="px-3 py-6 text-center font-mono text-[12px] text-muted-foreground">
             Ничего не найдено.
           </p>
+        ) : active === 'ks_fe_users' ? (
+          <div className="grid max-h-[60vh] gap-2.5 overflow-auto p-3 lg:grid-cols-2">
+            {filtered.map((row, index) => (
+              <PersonCard key={`${row.id ?? index}`} row={row} />
+            ))}
+          </div>
         ) : (
           <div className="max-h-[60vh] overflow-auto">
             <table className="w-full border-collapse font-mono text-[12px]">
