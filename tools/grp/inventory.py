@@ -179,9 +179,17 @@ def char_at(inner, pos):
 
 
 def extract_text(inner, maxlen=32, workers=WORKERS):
-    """Строка из скалярного подзапроса: позиции параллельно."""
+    """Строка из скалярного подзапроса: позиции параллельно.
+
+    Короткие выражения читаются по ASCII-коду (6–7 проб на символ). Длинные
+    (например, выборка из USER_TAB_COLUMNS) в лимит поля не помещаются —
+    для них условие короче на 8 байт, поэтому применяется кусочное сравнение.
+    """
+    reader = ascii_char_at
+    if not fits('ASCII(SUBSTR(%s,1)) BETWEEN 105 AND 113' % inner):
+        reader = char_at
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        chars = list(pool.map(lambda p: ascii_char_at(inner, p), range(1, maxlen + 1)))
+        chars = list(pool.map(lambda p: reader(inner, p), range(1, maxlen + 1)))
     out = []
     for ch in chars:
         if ch is None:
