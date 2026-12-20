@@ -50,6 +50,40 @@ const LABELS = {
   ks_fe_user_param_vals: 'Значения полей пользователей',
 }
 
+/**
+ * Splits the ks_fe_users accounts into living people and the clinics that
+ * were registered as an account.  The two share one table, which is exactly
+ * why "436 accounts" and "72 clients" are both true at the same time.
+ */
+const ORG_MARKERS = [
+  'больниц', 'клиник', 'поликлиник', 'поликлин', 'диспансер', 'медсанчасть',
+  'медцентр', 'медицинск', 'цгб', 'црб', 'цдк', 'бсмп', 'нсд', 'роддом',
+  'госпитал', 'санатор', 'аптека', 'лаборатор', 'диагност', 'приют',
+  'стоматолог', 'онколог', 'кардиолог', 'инфекцион', 'туберкулез',
+  'психиатр', 'психолог', 'консультаци', 'школ', 'детск', 'интернат',
+  'здравниц', 'реабилитац', 'учрежден', 'комплекс', 'объединен',
+  'стационар', 'хирург', 'физиотерап', 'центр', 'поликлиника', 'медпункт',
+  'больничный', 'служба', 'служб', 'санаторий', 'клиническ', 'фонд',
+  'общежити', 'пансионат', 'санаторий',
+]
+
+const GENERIC_MAILBOX = /^(info|admin|administrator|reception|office|mail|secretar|user|support|help|zakaz|zayavka|contact|helpdesk|admin|buh|buhgal|office|med|medsestra|glav|glavvrach|priem|registr|welcome|test|user1|user2)@/i
+
+const PERSON_TOKEN = /^[А-ЯЁA-Z][а-яёa-z-]+$/
+
+function classify(row) {
+  const fio = (row.fio ?? '').trim()
+  const name = (row.name ?? '').trim()
+  const email = (row.email ?? '').trim()
+  const text = `${fio} ${name}`.toLowerCase()
+  if (ORG_MARKERS.some((w) => text.includes(w))) return 'org'
+  if (GENERIC_MAILBOX.test(email)) return 'org'
+  const tokens = fio.split(/\s+/).filter(Boolean)
+  if (tokens.length >= 2 && tokens.every((t) => PERSON_TOKEN.test(t))) return 'person'
+  if (!fio && !name) return 'empty'
+  return 'unknown'
+}
+
 const schemaPath = join(DUMP, 'schema.json')
 if (!existsSync(schemaPath)) {
   console.error('нет %s — сначала завершите Фазу B', schemaPath)
@@ -79,9 +113,14 @@ for (const table of PEOPLE_TABLES) {
     }
   }
   const rows = [...byId.values()].sort((a, b) => Number(a.id ?? 0) - Number(b.id ?? 0))
+  const columns = [...meta.columns]
+  if (table === 'ks_fe_users') {
+    for (const row of rows) row.kind = classify(row)
+    columns.unshift('kind')
+  }
   tables[table] = {
     label: LABELS[table] ?? table,
-    columns: meta.columns,
+    columns,
     total: meta.rows ?? 0,
     extracted: rows.length,
     complete: rows.length >= (meta.rows ?? 0) && rows.length > 0,

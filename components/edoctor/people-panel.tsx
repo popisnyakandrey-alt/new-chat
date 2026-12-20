@@ -22,6 +22,20 @@ type PeopleDump = {
 
 const people = peopleRaw as PeopleDump
 
+const KIND_LABEL: Record<string, string> = {
+  person: 'человек',
+  org: 'клиника',
+  unknown: 'не определено',
+  empty: 'без ФИО',
+}
+
+const KIND_TONE: Record<string, string> = {
+  person: 'text-ok',
+  org: 'text-warn',
+  unknown: 'text-muted-foreground',
+  empty: 'text-muted-foreground',
+}
+
 const TABLE_ORDER = [
   'ks_fe_users',
   'ks_client',
@@ -91,21 +105,32 @@ export function PeoplePanel() {
   const available = TABLE_ORDER.filter((t) => people.tables[t])
   const [active, setActive] = useState<string>(() => available[0] ?? '')
   const [query, setQuery] = useState('')
+  const [kind, setKind] = useState<string>('all')
 
   const table = people.tables[active]
 
   const filtered = useMemo(() => {
     if (!table) return []
     const q = query.trim().toLowerCase()
-    if (!q) return table.rows
-    return table.rows.filter((row) =>
-      table.columns.some((c) => (row[c] ?? '').toLowerCase().includes(q))
-    )
-  }, [table, query])
+    return table.rows.filter((row) => {
+      if (kind !== 'all' && row.kind !== kind) return false
+      if (!q) return true
+      return table.columns.some((c) => (row[c] ?? '').toLowerCase().includes(q))
+    })
+  }, [table, query, kind])
 
   const users = people.tables.ks_fe_users
   const clients = people.tables.ks_client
   const admins = people.tables.ks_be_users
+
+  const breakdown = useMemo(() => {
+    const acc: Record<string, number> = {}
+    for (const row of users?.rows ?? []) {
+      const k = row.kind ?? 'unknown'
+      acc[k] = (acc[k] ?? 0) + 1
+    }
+    return acc
+  }, [users])
 
   const extractedTotal = Object.values(people.tables).reduce(
     (n, t) => n + t.extracted,
@@ -132,9 +157,24 @@ export function PeoplePanel() {
           <p className="mt-2 font-mono text-[12px] leading-relaxed text-foreground">
             <span className="text-ok">{users?.total ?? 0}</span> записей в{' '}
             <span className="text-foreground">ks_fe_users</span> — ФИО, e-mail, телефон, логин,
-            хеш пароля. Это <span className="text-foreground">человеческие учётные записи</span>{' '}
-            портала: врачи, пациенты и организации, заведённые как аккаунт.
+            хеш пароля. Это <span className="text-foreground">учётные записи</span> портала, и
+            среди них <span className="text-foreground">не только люди</span>: клиники тоже
+            заведены как аккаунт.
           </p>
+          {Object.keys(breakdown).length > 0 ? (
+            <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-border pt-3 font-mono text-[11px]">
+              {Object.entries(breakdown)
+                .sort((a, b) => b[1] - a[1])
+                .map(([k, n]) => (
+                  <div key={k} className="flex items-baseline gap-1.5">
+                    <dt className={KIND_TONE[k] ?? 'text-muted-foreground'}>
+                      {KIND_LABEL[k] ?? k}
+                    </dt>
+                    <dd className="tabular-nums text-foreground">{n}</dd>
+                  </div>
+                ))}
+            </dl>
+          ) : null}
         </div>
         <div className="rounded-md border border-border bg-card p-4">
           <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase">
@@ -146,6 +186,10 @@ export function PeoplePanel() {
             <span className="text-foreground">ks_client</span> — это{' '}
             <span className="text-foreground">клиники</span>: учреждения здравоохранения, которые
             являются клиентами системы. К людям они отношения не имеют.
+          </p>
+          <p className="mt-3 border-t border-border pt-3 font-mono text-[11px] leading-relaxed text-muted-foreground">
+            Оба числа правы: 72 — реестр клиник, 436 — все аккаунты, включая аккаунты клиник.
+            Пересечение объясняет, почему счёт выглядит противоречивым.
           </p>
         </div>
       </section>
@@ -246,6 +290,38 @@ export function PeoplePanel() {
           })}
         </nav>
 
+        {active === 'ks_fe_users' && Object.keys(breakdown).length > 0 ? (
+          <div className="flex flex-wrap items-center gap-1 border-b border-border px-3 py-2">
+            <span className="mr-1 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+              тип
+            </span>
+            {[
+              { id: 'all', label: 'все' },
+              { id: 'person', label: 'люди' },
+              { id: 'org', label: 'клиники' },
+            ].map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setKind(f.id)}
+                aria-pressed={kind === f.id}
+                className={`rounded-md px-2 py-1 font-mono text-[11px] transition-colors ${
+                  kind === f.id
+                    ? 'bg-accent text-foreground'
+                    : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground'
+                }`}
+              >
+                {f.label}
+                <span className="ml-1.5 tabular-nums opacity-60">
+                  {f.id === 'all'
+                    ? users?.rows.length ?? 0
+                    : breakdown[f.id] ?? 0}
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         {!table.complete ? (
           <div className="flex items-center gap-3 border-b border-border bg-critical-dim/40 px-3 py-2">
             <div className="h-1 w-32 overflow-hidden rounded-full bg-border">
@@ -290,6 +366,15 @@ export function PeoplePanel() {
                         column === 'password' ||
                         column === 'password_hash' ||
                         column === 'sid'
+                      if (column === 'kind') {
+                        return (
+                          <td key={column} className="px-3 py-1.5 whitespace-nowrap">
+                            <span className={KIND_TONE[value ?? 'unknown'] ?? 'text-muted-foreground'}>
+                              {KIND_LABEL[value ?? 'unknown'] ?? value}
+                            </span>
+                          </td>
+                        )
+                      }
                       return (
                         <td
                           key={column}

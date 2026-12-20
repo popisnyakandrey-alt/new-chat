@@ -38,25 +38,26 @@ SEP_COL = 0x1f
 NULL_MARK = 0x1d
 
 # people tables, in the order we want them extracted.
-# ks_fe_users holds the 436 human accounts and is by far the most expensive
-# table, so it goes first - a partial result there is still worth more than a
-# complete result on any of the small ones.
+# The small tables go first: together they take ~30 minutes and give complete
+# coverage of admins, clinics, sessions, spam and user parameters, so the
+# report has its supporting evidence early.  ks_fe_users - 436 human accounts
+# and by far the most expensive table - runs last and fills in over hours.
 ORDER = [
-    'ks_fe_users',
     'ks_be_users',
-    'ks_be_groups',
-    'ks_be_permissions',
-    'ks_fe_groups',
-    'ks_fe_permissions',
-    'ks_fe_groups2permissions',
-    'ks_fe_user_param_vars',
-    'ks_spam',
-    'ks_poll',
-    'ks_poll_answer',
-    'ks_poll_ip',
     'ks_client',
     'ks_be_sessions',
     'ks_fe_user_param_vals',
+    'ks_fe_user_param_vars',
+    'ks_spam',
+    'ks_poll_answer',
+    'ks_poll_ip',
+    'ks_poll',
+    'ks_fe_groups',
+    'ks_fe_permissions',
+    'ks_fe_groups2permissions',
+    'ks_be_groups',
+    'ks_be_permissions',
+    'ks_fe_users',
 ]
 
 # tables whose rows are not people but belong in the same report

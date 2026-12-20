@@ -25,3 +25,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# extraction artifacts
+__pycache__/
+*.pyc
+data/edoctor/phaseD.log
+tools/edoctor/chal.html
