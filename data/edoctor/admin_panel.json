@@ -1,0 +1,984 @@
+{
+  "generatedAt": "2026-12-20T07:09:03Z",
+  "base": "https://edoctor.by",
+  "source": {
+    "credentialsFrom": "data/edoctor/phaseD_ks_be_users.jsonl → ks_be_users (login=root)",
+    "loginPage": "/ru/admin/login.html",
+    "postTo": "/ru/admin/index.html",
+    "fields": [
+      "login",
+      "pass",
+      "submit_auth"
+    ],
+    "sessionCookie": [
+      "PHPSESSID",
+      "cookie_sid"
+    ]
+  },
+  "sections": [
+    {
+      "label": "Главная",
+      "path": "/ru/admin/index.html",
+      "purpose": "Журнал входов администраторов",
+      "status": 200,
+      "bytes": 12945,
+      "contentText": "Время входа Группа Логин 11.11.2026 17:33:35 supervisors admin 20.12.791 16:20:00 supervisors admin 08.01.2020 14:27:06 supervisors admin 08.01.2020 10:00:12 supervisors admin 29.05.2019 12:15:44 supervisors admin 24.05.2019 10:47:22 supervisors admin 09.04.2019 11:03:23 supervisors admin 01.04.2019 11:14:56 supervisors admin 29.03.2019 17:39:36 supervisors admin 29.03.2019 13:35:51 supervisors admin 04.03.2019 15:37:58 supervisors admin 07.09.2018 09:41:01 supervisors admin 20.12.9574 15:34:48 supervisors admin 15.08.2018 11:08:33 supervisors admin 15.08.2018 10:12:20 supervisors admin 10.08.",
+      "subItems": [],
+      "formFields": [],
+      "buttons": []
+    },
+    {
+      "label": "Администраторы",
+      "path": "/ru/admin/users/",
+      "purpose": "Учётные записи и группы администраторов",
+      "status": 200,
+      "bytes": 13982,
+      "contentText": "Создать группу Название группы",
+      "subItems": [
+        {
+          "href": "list-1.html",
+          "label": "[ supervisors ]"
+        },
+        {
+          "href": "edit-1-9.html",
+          "label": "admin"
+        },
+        {
+          "href": "edit-1-21.html",
+          "label": "dmit"
+        },
+        {
+          "href": "edit-1-23.html",
+          "label": "edoctor"
+        },
+        {
+          "href": "list-5.html",
+          "label": "[ managers ]"
+        },
+        {
+          "href": "edit-5-18.html",
+          "label": "sbar"
+        },
+        {
+          "href": "edit-5-17.html",
+          "label": "abul"
+        },
+        {
+          "href": "edit-5-19.html",
+          "label": "tlog"
+        },
+        {
+          "href": "edit-5-20.html",
+          "label": "alkuz"
+        },
+        {
+          "href": "edit-5-22.html",
+          "label": "mked"
+        },
+        {
+          "href": "list-6.html",
+          "label": "[ content managers ]"
+        }
+      ],
+      "formFields": [
+        "FORM[name]",
+        "FORM[status]",
+        "action",
+        "module"
+      ],
+      "buttons": [
+        "1",
+        "add_group_form",
+        "be_Users",
+        "Добавить"
+      ]
+    },
+    {
+      "label": "Структура",
+      "path": "/ru/admin/structure/",
+      "purpose": "Дерево страниц сайта",
+      "status": 200,
+      "bytes": 19258,
+      "contentText": "Выберите элемент из меню слева",
+      "subItems": [
+        {
+          "href": "index-1.html",
+          "label": "eDoctor"
+        },
+        {
+          "href": "index-2.html",
+          "label": "Главная"
+        },
+        {
+          "href": "index-40.html",
+          "label": "Поддержка"
+        },
+        {
+          "href": "index-41.html",
+          "label": "Контроль ошибок"
+        },
+        {
+          "href": "index-42.html",
+          "label": "Описание версий"
+        },
+        {
+          "href": "index-43.html",
+          "label": "Документация"
+        },
+        {
+          "href": "index-44.html",
+          "label": "Скачать"
+        },
+        {
+          "href": "index-45.html",
+          "label": "Шаблоны"
+        },
+        {
+          "href": "index-20.html",
+          "label": "О системе"
+        },
+        {
+          "href": "index-21.html",
+          "label": "Описание"
+        },
+        {
+          "href": "index-22.html",
+          "label": "Характеристики"
+        },
+        {
+          "href": "index-23.html",
+          "label": "Клиенты"
+        },
+        {
+          "href": "index-24.html",
+          "label": "Партнёры"
+        },
+        {
+          "href": "index-25.html",
+          "label": "О разработчике"
+        },
+        {
+          "href": "index-26.html",
+          "label": "Функционал"
+        },
+        {
+          "href": "index-27.html",
+          "label": "Ядро"
+        },
+        {
+          "href": "index-28.html",
+          "label": "Модули"
+        },
+        {
+          "href": "index-29.html",
+          "label": "АРМы"
+        },
+        {
+          "href": "index-30.html",
+          "label": "Проекты"
+        },
+        {
+          "href": "index-31.html",
+          "label": "Новости"
+        },
+        {
+          "href": "index-32.html",
+          "label": "О программе"
+        },
+        {
+          "href": "index-33.html",
+          "label": "Текущие проекты"
+        },
+        {
+          "href": "index-34.html",
+          "label": "Подписка"
+        },
+        {
+          "href": "index-35.html",
+          "label": "Контакты"
+        },
+        {
+          "href": "index-36.html",
+          "label": "Адреса и телефоны"
+        },
+        {
+          "href": "index-37.html",
+          "label": "Карта проезда"
+        },
+        {
+          "href": "index-38.html",
+          "label": "Вопрос специалисту"
+        },
+        {
+          "href": "index-39.html",
+          "label": "Запись на ДЕМО"
+        },
+        {
+          "href": "index-46.html",
+          "label": "Личные данные"
+        },
+        {
+          "href": "index-47.html",
+          "label": "Настройки"
+        },
+        {
+          "href": "index-48.html",
+          "label": "Регистрация"
+        },
+        {
+          "href": "index-49.html",
+          "label": "Поиск"
+        }
+      ],
+      "formFields": [],
+      "buttons": []
+    },
+    {
+      "label": "Контент",
+      "path": "/ru/admin/content/",
+      "purpose": "Редактор содержимого страниц",
+      "status": 200,
+      "bytes": 19218,
+      "contentText": "Выберите элемент из меню слева",
+      "subItems": [
+        {
+          "href": "edit-1.html",
+          "label": "eDoctor"
+        },
+        {
+          "href": "edit-2.html",
+          "label": "Главная"
+        },
+        {
+          "href": "edit-40.html",
+          "label": "Поддержка"
+        },
+        {
+          "href": "edit-41.html",
+          "label": "Контроль ошибок"
+        },
+        {
+          "href": "edit-42.html",
+          "label": "Описание версий"
+        },
+        {
+          "href": "edit-43.html",
+          "label": "Документация"
+        },
+        {
+          "href": "edit-44.html",
+          "label": "Скачать"
+        },
+        {
+          "href": "edit-45.html",
+          "label": "Шаблоны"
+        },
+        {
+          "href": "edit-20.html",
+          "label": "О системе"
+        },
+        {
+          "href": "edit-21.html",
+          "label": "Описание"
+        },
+        {
+          "href": "edit-22.html",
+          "label": "Характеристики"
+        },
+        {
+          "href": "edit-23.html",
+          "label": "Клиенты"
+        },
+        {
+          "href": "edit-24.html",
+          "label": "Партнёры"
+        },
+        {
+          "href": "edit-25.html",
+          "label": "О разработчике"
+        },
+        {
+          "href": "edit-26.html",
+          "label": "Функционал"
+        },
+        {
+          "href": "edit-27.html",
+          "label": "Ядро"
+        },
+        {
+          "href": "edit-28.html",
+          "label": "Модули"
+        },
+        {
+          "href": "edit-29.html",
+          "label": "АРМы"
+        },
+        {
+          "href": "edit-30.html",
+          "label": "Проекты"
+        },
+        {
+          "href": "edit-31.html",
+          "label": "Новости"
+        },
+        {
+          "href": "edit-32.html",
+          "label": "О программе"
+        },
+        {
+          "href": "edit-33.html",
+          "label": "Текущие проекты"
+        },
+        {
+          "href": "edit-34.html",
+          "label": "Подписка"
+        },
+        {
+          "href": "edit-35.html",
+          "label": "Контакты"
+        },
+        {
+          "href": "edit-36.html",
+          "label": "Адреса и телефоны"
+        },
+        {
+          "href": "edit-37.html",
+          "label": "Карта проезда"
+        },
+        {
+          "href": "edit-38.html",
+          "label": "Вопрос специалисту"
+        },
+        {
+          "href": "edit-39.html",
+          "label": "Запись на ДЕМО"
+        },
+        {
+          "href": "edit-46.html",
+          "label": "Личные данные"
+        },
+        {
+          "href": "edit-47.html",
+          "label": "Настройки"
+        },
+        {
+          "href": "edit-48.html",
+          "label": "Регистрация"
+        },
+        {
+          "href": "edit-49.html",
+          "label": "Поиск"
+        }
+      ],
+      "formFields": [],
+      "buttons": []
+    },
+    {
+      "label": "Мета-теги",
+      "path": "/ru/admin/meta/",
+      "purpose": "Мета-теги страниц",
+      "status": 200,
+      "bytes": 19226,
+      "contentText": "Выберите элемент из меню слева",
+      "subItems": [
+        {
+          "href": "edit-1.html",
+          "label": "eDoctor"
+        },
+        {
+          "href": "edit-2.html",
+          "label": "Главная"
+        },
+        {
+          "href": "edit-40.html",
+          "label": "Поддержка"
+        },
+        {
+          "href": "edit-41.html",
+          "label": "Контроль ошибок"
+        },
+        {
+          "href": "edit-42.html",
+          "label": "Описание версий"
+        },
+        {
+          "href": "edit-43.html",
+          "label": "Документация"
+        },
+        {
+          "href": "edit-44.html",
+          "label": "Скачать"
+        },
+        {
+          "href": "edit-45.html",
+          "label": "Шаблоны"
+        },
+        {
+          "href": "edit-20.html",
+          "label": "О системе"
+        },
+        {
+          "href": "edit-21.html",
+          "label": "Описание"
+        },
+        {
+          "href": "edit-22.html",
+          "label": "Характеристики"
+        },
+        {
+          "href": "edit-23.html",
+          "label": "Клиенты"
+        },
+        {
+          "href": "edit-24.html",
+          "label": "Партнёры"
+        },
+        {
+          "href": "edit-25.html",
+          "label": "О разработчике"
+        },
+        {
+          "href": "edit-26.html",
+          "label": "Функционал"
+        },
+        {
+          "href": "edit-27.html",
+          "label": "Ядро"
+        },
+        {
+          "href": "edit-28.html",
+          "label": "Модули"
+        },
+        {
+          "href": "edit-29.html",
+          "label": "АРМы"
+        },
+        {
+          "href": "edit-30.html",
+          "label": "Проекты"
+        },
+        {
+          "href": "edit-31.html",
+          "label": "Новости"
+        },
+        {
+          "href": "edit-32.html",
+          "label": "О программе"
+        },
+        {
+          "href": "edit-33.html",
+          "label": "Текущие проекты"
+        },
+        {
+          "href": "edit-34.html",
+          "label": "Подписка"
+        },
+        {
+          "href": "edit-35.html",
+          "label": "Контакты"
+        },
+        {
+          "href": "edit-36.html",
+          "label": "Адреса и телефоны"
+        },
+        {
+          "href": "edit-37.html",
+          "label": "Карта проезда"
+        },
+        {
+          "href": "edit-38.html",
+          "label": "Вопрос специалисту"
+        },
+        {
+          "href": "edit-39.html",
+          "label": "Запись на ДЕМО"
+        },
+        {
+          "href": "edit-46.html",
+          "label": "Личные данные"
+        },
+        {
+          "href": "edit-47.html",
+          "label": "Настройки"
+        },
+        {
+          "href": "edit-48.html",
+          "label": "Регистрация"
+        },
+        {
+          "href": "edit-49.html",
+          "label": "Поиск"
+        }
+      ],
+      "formFields": [],
+      "buttons": []
+    },
+    {
+      "label": "Настройки",
+      "path": "/ru/admin/defines/",
+      "purpose": "Настройки сайта",
+      "status": 200,
+      "bytes": 12601,
+      "contentText": "Выберите элемент из меню слева",
+      "subItems": [
+        {
+          "href": "edit-1.html",
+          "label": "Количество записей на странице клиенты"
+        },
+        {
+          "href": "edit-11.html",
+          "label": "E-Mail для вопросов специалисту"
+        },
+        {
+          "href": "edit-12.html",
+          "label": "E-Mail для записис на Демо"
+        },
+        {
+          "href": "edit-13.html",
+          "label": "Количество свежих версий"
+        },
+        {
+          "href": "edit-14.html",
+          "label": "Количество новостей на главной"
+        },
+        {
+          "href": "edit-15.html",
+          "label": "Количество проектов на главной"
+        },
+        {
+          "href": "edit-17.html",
+          "label": "Телефон для главной"
+        },
+        {
+          "href": "edit-18.html",
+          "label": "Факс для главной"
+        },
+        {
+          "href": "edit-19.html",
+          "label": "Mail для главной"
+        }
+      ],
+      "formFields": [],
+      "buttons": []
+    },
+    {
+      "label": "Ротатор",
+      "path": "/ru/admin/rotator/",
+      "purpose": "Ротатор на главной",
+      "status": 200,
+      "bytes": 10616,
+      "contentText": "Выберите элемент из меню слева",
+      "subItems": [],
+      "formFields": [],
+      "buttons": []
+    },
+    {
+      "label": "Списки",
+      "path": "/ru/admin/lists/",
+      "purpose": "Справочники и списки",
+      "status": 200,
+      "bytes": 13439,
+      "contentText": "Выберите элемент из меню слева",
+      "subItems": [
+        {
+          "href": "edit-4.html",
+          "label": "Список модулей"
+        },
+        {
+          "href": "edit-2.html",
+          "label": "Список пользователей для контроля версий"
+        },
+        {
+          "href": "edit-3.html",
+          "label": "Тип операции"
+        },
+        {
+          "href": "edit-1.html",
+          "label": "Типы учреждений здравоохранения для клиентов"
+        }
+      ],
+      "formFields": [],
+      "buttons": []
+    },
+    {
+      "label": "Пользователи",
+      "path": "/ru/admin/fe_users/",
+      "purpose": "Пользователи портала",
+      "status": 200,
+      "bytes": 10980,
+      "contentText": "Список пользователей",
+      "subItems": [],
+      "formFields": [],
+      "buttons": [
+        "Заблокировать",
+        "Принять",
+        "Удалить"
+      ]
+    },
+    {
+      "label": "Рассылка",
+      "path": "/ru/admin/spam/",
+      "purpose": "База рассылки и письма",
+      "status": 200,
+      "bytes": 22059,
+      "contentText": "E-mail Действия 1 oid...p@list.ru 2 vitalik_vg@mail.ru 3 kuirig@rambler.ru 4 liskos@gmail.com 5 director@bsf.by 6 sashagrodno@mail.ru 7 bukrey1995@bk.ru 8 amir@bsl.by 9 audit-test-9182@example.com 10 audit'q@example.com 11 zzz-nonexistent-9182@example.com 12 zzz-nonexistent-9182' OR '1'='1 13 zzz-nonexistent-9182' AND '1'='2 14 zzz-nonexistent-9182' AND '1'='1 15 ' OR '1'='1 16 ' OR 1=1-- - 17 ' OR 1=2-- - 18 zzz-flag-1@example.com 19 zzz-flag-1 OR 1=1@example.com 20 % 21 a 22 e 23 @ 24 example 25 com 26 case 27 case-test 28 a% 29 %@% 30 case% 31 _ 32 case-test-9182@example.com",
+      "subItems": [],
+      "formFields": [
+        "action",
+        "module",
+        "param[0]"
+      ],
+      "buttons": [
+        "0",
+        "Spam",
+        "save"
+      ]
+    },
+    {
+      "label": "Версии",
+      "path": "/ru/admin/version/",
+      "purpose": "Версии и описание версий",
+      "status": 200,
+      "bytes": 10723,
+      "contentText": "Добавить версию Выберите версию слева.",
+      "subItems": [
+        {
+          "href": "add.html",
+          "label": "Добавить версию"
+        }
+      ],
+      "formFields": [],
+      "buttons": []
+    }
+  ],
+  "listEndpoints": [
+    {
+      "element": "#TableListUser",
+      "module": "fe_Users",
+      "action": "GetListUser",
+      "columns": [
+        "checkbox",
+        "login",
+        "mail",
+        "operation"
+      ],
+      "status": 200,
+      "countPage": "44",
+      "rowsOnPage": 10,
+      "sample": [
+        {
+          "checkbox": "",
+          "login": "ncgb",
+          "mail": "info@ncgb.by",
+          "operation": ""
+        },
+        {
+          "checkbox": "",
+          "login": "audit_test_9182",
+          "mail": "audit-reg-9182@example.com",
+          "operation": ""
+        },
+        {
+          "checkbox": "",
+          "login": "sita1970",
+          "mail": "sashagrodno@mail.ru",
+          "operation": ""
+        }
+      ]
+    },
+    {
+      "element": "#ListOption",
+      "module": "Content",
+      "action": "GetList",
+      "columns": [
+        "order",
+        "parametr",
+        "value",
+        "operation"
+      ],
+      "status": 200,
+      "countPage": "0",
+      "rowsOnPage": 1,
+      "sample": [
+        {
+          "count_page": "0"
+        }
+      ]
+    },
+    {
+      "element": "#ListClient",
+      "module": "Content",
+      "action": "GetClient",
+      "columns": [
+        "order",
+        "name",
+        "type",
+        "operation"
+      ],
+      "status": 200,
+      "countPage": "8",
+      "rowsOnPage": 10,
+      "sample": [
+        {
+          "order": "1",
+          "name": "УЗ «Барановичская детская городская больница»",
+          "type": "Больницы",
+          "operation": ""
+        },
+        {
+          "order": "1",
+          "name": "УЗ «Пинская детская больница»",
+          "type": "Больницы",
+          "operation": ""
+        },
+        {
+          "order": "1",
+          "name": "УЗ «Гродненская областная детская клиническая больница»",
+          "type": "Больницы",
+          "operation": ""
+        }
+      ]
+    },
+    {
+      "element": "#ListPartner",
+      "module": "Content",
+      "action": "GetPartner",
+      "columns": [
+        "order",
+        "name",
+        "operation"
+      ],
+      "status": 200,
+      "countPage": "1",
+      "rowsOnPage": 1,
+      "sample": [
+        {
+          "order": "1",
+          "name": "Махаон",
+          "operation": ""
+        }
+      ]
+    },
+    {
+      "element": "#ListTextPage",
+      "module": "Content",
+      "action": "GetTextPage",
+      "columns": [
+        "order",
+        "title",
+        "short_text",
+        "operation"
+      ],
+      "status": 200,
+      "countPage": "0",
+      "rowsOnPage": 1,
+      "sample": [
+        {
+          "count_page": "0"
+        }
+      ]
+    },
+    {
+      "element": "#ListProject",
+      "module": "Content",
+      "action": "GetProject",
+      "columns": [
+        "order",
+        "title",
+        "short_text",
+        "type",
+        "operation"
+      ],
+      "status": 200,
+      "countPage": "1",
+      "rowsOnPage": 5,
+      "sample": [
+        {
+          "order": "1",
+          "title": "Больницы",
+          "short_text": "УЗ \"Гродненская областная клиническая больница\" \r\nУЗ \"Пинская центральная городская больница\"",
+          "type": "Больницы",
+          "operation": ""
+        },
+        {
+          "order": "6",
+          "title": "Диспансер",
+          "short_text": "УЗ \"Пинский диспансер спортивной медицины\"\r\nУЗ \"Могилевский областной кожно-венерологический диспансер\"\r\nУЗ \"Брестский областной эндокринологический диспансер\"",
+          "type": "Диспансер",
+          "operation": ""
+        },
+        {
+          "order": "5",
+          "title": "Медсанчасти",
+          "short_text": "Медико-санитарная часть ОАО \"Минский автомобильный завод\" - управляющая компания холдинга \"БЕЛАВТОМАЗ\"\r\nМедико-санитарная часть - структурное подразделение ОАО «БМЗ – управляющая компания холдинга «БМК»\r\nМедико-санитарная часть ЗАО \"Атлант\"",
+          "type": "Медсанчасти",
+          "operation": ""
+        }
+      ]
+    },
+    {
+      "element": "#ListNews",
+      "module": "Content",
+      "action": "GetNews",
+      "columns": [
+        "order",
+        "title",
+        "short_text",
+        "operation"
+      ],
+      "status": 200,
+      "countPage": "0",
+      "rowsOnPage": 1,
+      "sample": [
+        {
+          "count_page": "0"
+        }
+      ]
+    },
+    {
+      "element": "#ListFiles",
+      "module": "Content",
+      "action": "GetFiles",
+      "columns": [
+        "order",
+        "logo",
+        "title",
+        "operation"
+      ],
+      "status": 200,
+      "countPage": "0",
+      "rowsOnPage": 1,
+      "sample": [
+        {
+          "count_page": "0"
+        }
+      ]
+    },
+    {
+      "element": "#ListVersionText",
+      "module": "Content",
+      "action": "GetVersionText",
+      "columns": [
+        "order",
+        "data",
+        "user_id",
+        "type_id",
+        "module_id",
+        "operation"
+      ],
+      "status": 200,
+      "countPage": "0",
+      "rowsOnPage": 1,
+      "sample": [
+        {
+          "count_page": "0"
+        }
+      ]
+    }
+  ],
+  "userEditForm": {
+    "listPath": "/ru/admin/fe_users/",
+    "editPath": "/ru/admin/fe_users/edit-35.html",
+    "status": 200,
+    "fields": [
+      "FORM[active]",
+      "FORM[email]",
+      "FORM[fio]",
+      "FORM[login]",
+      "FORM[password]",
+      "FORM[phone]",
+      "FORM[user_id]",
+      "action",
+      "module"
+    ],
+    "values": [
+      "fe_Users",
+      "EditUser",
+      "35",
+      "ncgb",
+      "info@ncgb.by",
+      "",
+      "Новополоцк ЦГБ",
+      "530550",
+      "Изменить"
+    ],
+    "submitLabels": [
+      "Изменить"
+    ]
+  },
+  "destructiveActions": [
+    {
+      "action": "block_user",
+      "endpoint": "step1.php",
+      "effect": "блокировка выбранных пользователей"
+    },
+    {
+      "action": "apply_user",
+      "endpoint": "step1.php",
+      "effect": "снятие блокировки"
+    },
+    {
+      "action": "delete_user",
+      "endpoint": "step1.php",
+      "effect": "удаление пользователей"
+    }
+  ],
+  "injection": [
+    {
+      "parameter": "curent_page",
+      "value": "1",
+      "status": 200,
+      "bytes": 2395,
+      "firstRow": "<font color=gray>ncgb</font>",
+      "note": "baseline: первая страница"
+    },
+    {
+      "parameter": "curent_page",
+      "value": "2-1",
+      "status": 200,
+      "bytes": 2395,
+      "firstRow": "<font color=gray>ncgb</font>",
+      "note": "арифметика: 2-1 = 1, ожидаем первую страницу"
+    },
+    {
+      "parameter": "curent_page",
+      "value": "3-1",
+      "status": 200,
+      "bytes": 2403,
+      "firstRow": "<font color=gray>sita1970</font>",
+      "note": "арифметика: 3-1 = 2, ожидаем вторую страницу"
+    },
+    {
+      "parameter": "curent_page",
+      "value": "1-1",
+      "status": 200,
+      "bytes": 25,
+      "firstRow": "",
+      "note": "арифметика: 1-1 = 0, ожидаем пустой список"
+    },
+    {
+      "parameter": "curent_page",
+      "value": "1 AND 1=1",
+      "status": 200,
+      "bytes": 0,
+      "firstRow": "",
+      "note": "SQL-оператор в числовом поле: запрос падает"
+    },
+    {
+      "parameter": "element_on_page",
+      "value": "10 AND SLEEP(3)",
+      "status": 403,
+      "bytes": 199,
+      "firstRow": "",
+      "note": "внешний фильтр: 403"
+    },
+    {
+      "parameter": "curent_page",
+      "value": "1 AND SLEEP(3)",
+      "status": 403,
+      "bytes": 199,
+      "firstRow": "",
+      "note": "внешний фильтр: 403"
+    }
+  ]
+}

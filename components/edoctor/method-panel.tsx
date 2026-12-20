@@ -37,6 +37,19 @@ const ORACLE = [
 export function MethodPanel() {
   return (
     <div className="max-w-4xl space-y-5">
+      <section className="border-t border-border pt-4">
+        <h3 className="mb-2 font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
+          Шаг E: проверка доступа в админку
+        </h3>
+        <p className="text-[13px] leading-relaxed text-muted-foreground">
+          Логин и пароль администратора берутся из дампа ks_be_users и подставляются в штатную
+          форму входа — подбора нет. Съём панели ({'tools/edoctor/admin_panel.py'}) выполняется
+          только GET-запросами плюс один POST на форму входа: разделы, эндпоинты списков,
+          форма смены пароля и поведение числовых параметров пагинации. Обработчики блокировки,
+          разблокировки и удаления найдены в клиентском JS и намеренно не вызывались.
+        </p>
+      </section>
+
       <section>
         <h3 className="mb-2 font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
           Как читается байт

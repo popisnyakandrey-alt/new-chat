@@ -2,6 +2,7 @@
 
 import { Download } from 'lucide-react'
 import { schema, sampleRows, target } from '@/lib/edoctor'
+import adminPanel from '@/data/edoctor/admin_panel.json'
 
 export function ExportButton() {
   const download = () => {
@@ -15,6 +16,7 @@ export function ExportButton() {
       },
       schema,
       rows: sampleRows,
+      adminPanel,
     }
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
