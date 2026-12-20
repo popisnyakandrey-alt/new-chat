@@ -47,7 +47,7 @@
       "OR / AND",
       "SUBSTR / ASCII / LENGTH",
       "COUNT(*)",
-      "dual, ROWNUM",
+      "dual, ROWNUM (только первая строка: ROWNUM=n при n>1 не возвращает строк)",
       "IS NOT NULL",
       "SYS_CONTEXT('USERENV','CURRENT_SCHEMA')",
       "USER_TABLES, USER_TAB_COLUMNS, ALL_TABLES, USER_OBJECTS, USER_SOURCE",
