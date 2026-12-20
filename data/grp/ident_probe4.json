@@ -1,0 +1,290 @@
+{
+ "generatedAt": "2026-12-20T16:47:43Z",
+ "candidates": {
+  "LICNO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "LIC_NO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "LICN": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "LIC_NUM": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "LICNUMBER": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "LICNNO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "UDL": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "UDLNO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "UDL_NO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "UDLSER": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASP_IDNO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PAS_IDNO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASPIDNO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASNO_ID": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASP_ID_NUM": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASP_NUMBER": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PAS_NUMBER": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "NPASP": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "N_PASP": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASP_SER": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASP_SERIES": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASSER": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PAS_DATE": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASP_DATE": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASDATE": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "DOC_IDNO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "DOCNUMB": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "DOCNUM_ID": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "DOC_ID_NUM": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "DOCIDENT": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "DOC_IDENT": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "NUMBER_ID": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "NUMBEROFPASP": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "IDENT_ID": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "IDENTITY_NO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "IDENTITYNUM": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "IDENTIFNUM": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASPID_N": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASP_IDN": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASP_IDENTNO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PASP_IDENT_NO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "GLICHID": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "LICHIDENTNO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "LICH_ID_NO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PERSON_ID": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PERSONID": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "SUBJECT_ID": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "SUBJID": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "IDN_ID": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "IDNNO": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "IDN_NUM": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "IDNO2": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "IDENTNO2": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "NUDL": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "N_UDL": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "UDL_IDENT": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  },
+  "PERSONAL_ID": {
+   "catalog": false,
+   "scope12": false,
+   "registry": false
+  }
+ }
+}

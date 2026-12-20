@@ -1,0 +1,26 @@
+{
+ "generatedAt": "2026-12-20T17:12:18Z",
+ "result": {
+  "user_source_rows": true,
+  "user_views_rows": true,
+  "user_objects_rows": true,
+  "view_with_reestr": false,
+  "view_with_full_name": false,
+  "source_with_reestr": false,
+  "source_with_full_name": false,
+  "source_with_select": true,
+  "source_with_ident": true,
+  "source_with_identno": false,
+  "source_with_uid": true,
+  "source_with_pasp": true,
+  "objects_view": true,
+  "objects_package": true,
+  "objects_body": true,
+  "objects_procedure": true,
+  "objects_trigger": false,
+  "min_name_VIEW": null,
+  "min_name_PACKAGE": null,
+  "min_name_PACKAGE BODY": null,
+  "min_name_PROCEDURE": null
+ }
+}

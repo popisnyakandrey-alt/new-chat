@@ -41,10 +41,29 @@ FRAME_TAIL = '|1|2|3|4|2|5|6|0|7|8|0|0|9|1|10|11|10|12|0|'
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36')
 
+# Раскладка значений DTO Search снята из живого приложения (перехват XHR):
+#   слот 1 — идентификационный номер, слот 2 — ФИО, слот 3 — УНП или № документа.
+# Режим поиска задаётся двумя числами в хвосте:
+#   mode=10 — поиск по УНП, mode=12 — поиск по ФИО + реквизиту документа;
+#   doctype=12 — реквизит «идентификационный номер», doctype=10 — «№ документа».
+FRAME_HEAD_V = FRAME_HEAD[:-1]
+FRAME_TAIL_V = '|1|2|3|4|2|5|6|0|7|8|0|0|9|1|10|11|%d|%d|0|'
+
 
 def build_frame(fio='', unp=''):
     """Кадр GWT-RPC с подставленными ФИО и УНП."""
     return FRAME_HEAD + fio + '|' + unp + FRAME_TAIL
+
+
+def build_frame_v(ident='', fio='', unp='', doc='', mode=10, doctype=12):
+    """Кадр с выбором варианта поиска.
+
+    mode=10, doctype=12 — УНП + ФИО (режим по умолчанию);
+    mode=12, doctype=12 — идентификационный номер + ФИО;
+    mode=12, doctype=10 — № документа + ФИО.
+    """
+    third = doc if doctype == 10 else unp
+    return FRAME_HEAD_V + ident + '|' + fio + '|' + third + FRAME_TAIL_V % (mode, doctype)
 
 
 def request(frame, timeout=60):
@@ -135,6 +154,18 @@ def main():
         expr = sys.argv[2]
         hi = int(sys.argv[3]) if len(sys.argv) > 3 else 1 << 24
         cmd_count(expr, hi)
+    elif cmd == 'v':
+        ident = sys.argv[2] if len(sys.argv) > 2 else ''
+        fio = sys.argv[3] if len(sys.argv) > 3 else 'Тест Тест Тест'
+        mode = int(sys.argv[4]) if len(sys.argv) > 4 else 12
+        doctype = int(sys.argv[5]) if len(sys.argv) > 5 else 12
+        frame = build_frame_v(ident=ident, fio=fio, mode=mode, doctype=doctype)
+        st, data, elapsed = request(frame)
+        text = decode(data)
+        print('режим=%d типреквизита=%d  длина_идентификатора=%d' % (mode, doctype, len(ident)))
+        print('статус=%s  %.2fs  байт=%d' % (st, elapsed, len(data)))
+        print('сводка:', json.dumps(summarise(text), ensure_ascii=False)[:600])
+        print('ответ:', text[:800])
     else:
         print(__doc__)
 

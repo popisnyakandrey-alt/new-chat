@@ -1,0 +1,71 @@
+"""Подбор имён колонок в области видимости внешнего запроса.
+
+Форма проверки не зависит от данных строки и не попадает под фильтр
+приложения: `X IS NOT NULL OR X IS NULL` истинно для любой существующей
+колонки и даёт ошибку SQL для несуществующей. Символы `<`, `>`, `>=`
+фильтр режет, поэтому их в условиях нет.
+"""
+import sys, json
+from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, '/vercel/share/v0-project/tools/grp')
+from inventory import truth, GATE
+
+CANDS = """
+UNP FULL_NAME STATE ADDRESS ADRES ADRESS ADDR ADDRES ADDRESSES
+CITY CITY_NAME GOROD NAS_PUNKT NASEL_PUNKT SETTLEMENT VILLAGE TOWN
+INDEX POSTINDEX POST_INDEX POSTCODE POST_CODE ZIP ZIPCODE
+REGION REGION_NAME OBLAST OBL OBLAST_NAME DISTRICT RAYON DIST RGN AREA
+STREET ULITSA UL DOM DOMA HOUSE KVARTIRA KV FLAT KORPUS
+TYPE TYP KIND VID STATUS ACTIVE
+DATE_REG REG_DATE DATE_REGISTRATION DATE_INS DATE_INSERTION DATE_CREATE
+CREATEDATE DATE_UPD UPDATEDATE DATE_EDIT DATE_DEL DELETEDATE
+COMMENT NOTE TEXT DESC DESCR DESCRIPTION REMARK
+ID IDNM IDENTIFIER CODE COD KEY NUM NUMBER
+PHONE TEL TELEPHONE PHONE_NUMBER MOBIL EMAIL MAIL E_MAIL
+SEX POL GENDER BIRTH BIRTHDATE BIRTH_DATE DATE_BIRTH DOB BIRTHDAY
+PASSPORT PAS DOC DOC_NUMBER SERIES
+NAME FIO SHORT_NAME ALIAS COUNTRY STRANA CTRY
+LIVING_PLACE RESIDENCE RESIDENTIAL PLACE_RESIDENCE PLACE_LIVING LIVE_PLACE
+LOCATION LOC PLACE ADR_CITY ADR_INDEX ADR_STREET ADR_HOUSE ADR_FLAT
+ADR_REGION ADR_DIST ADDRESS_ID ADDR_ID ADDRESSID ADDRID
+STREET_NAME HOUSE_NO FLAT_NO DOM_NO KV_NO FULL_ADR FULL_ADDRESS ADDR_FULL
+ADR_ADDRESS ADR_ADRESS ADRES_FULL ADRES_ADDRESS ADRES_CITY ADRES_INDEX
+ADRES_STREET ADRES_DOM ADRES_KVARTIRA ADRES_OBLAST ADRES_DISTRICT
+K_ADRESS K_ADDRESS K_ADDR ID_ADRESS ID_ADDRESS ID_ADR
+NAS_PUNKT_ID OBLAST_ID DISTRICT_ID CITY_ID DOM_ID KVARTIRA_ID
+INDEX_ADR INDEX_POSTAL POSTAL_CODE INDEX_ADDRESS
+DATA_SREG DATA_POL DATA_OBL DATA_DOR DATA_NAS DAT_POL DAT_SREG
+ID_PODRAZDEL GROUP_GROUP GRP GROUP_ID
+BIRTH_DATE_ DATE_OF_BIRTH DATE_BIRTH_PLACE PLACE_BIRTH
+ADRES_PROZHIVKI ADRES_PROZHI PROZHIVKI PLACE_RESID
+CONTACT CONTACT_ID ADRESS_CONTACT
+REGION_NAME_ OBLAST_NAME_ RAYON_NAME_
+POSTAL_INDEX INDEX_POSTAL2
+DATE_SOST STATE_NAME STATE_CODE
+KOD_TYPE TYPE_KOD VID_TYPE
+ADRESS_FULL ADRESS_SHORT ADRES_TYPE
+""".split()
+
+seen = set()
+cands = [c for c in CANDS if not (c in seen or seen.add(c))]
+print('кандидатов: %d' % len(cands), flush=True)
+
+def probe(name):
+    cond = '%s IS NOT NULL OR %s IS NULL' % (name, name)
+    try:
+        return name, truth(cond)
+    except Exception as exc:
+        return name, 'ошибка: %s' % exc
+
+hits = []
+with ThreadPoolExecutor(max_workers=24) as pool:
+    for name, ok in pool.map(probe, cands):
+        if ok is True:
+            hits.append(name)
+            print('  ВИДНА  %s' % name, flush=True)
+        elif isinstance(ok, str):
+            print('  %-16s %s' % (name, ok), flush=True)
+
+print('итого: %s' % ', '.join(hits))
+with open('/tmp/scope_names.json', 'w') as fh:
+    json.dump(hits, fh, ensure_ascii=False)

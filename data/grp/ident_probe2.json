@@ -1,0 +1,350 @@
+{
+ "generatedAt": "2026-12-20T16:41:07Z",
+ "candidates": {
+  "IDENTNO": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT_NO": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTNUM": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT_NUM": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTNUMBER": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT_NUMBER": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDN": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTF": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTIF": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTIFNO": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTIF_NO": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTIFICATION": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTIFIER": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTCODE": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT_CODE": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDCODE": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "ID_CODE": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASPID": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASP_ID": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASNO": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PAS_NO": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASP": {
+   "dictionary": true,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASSPORT": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PAS_ID": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASNUM": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PAS_NUM": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOCNO": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOC_NO": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOCNUM": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOC_NUM": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOC_ID": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOC": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOCUMENT": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "NUMBER": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "NUM": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "NUMMER": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "NOMER": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "N_DOC": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "SNILS": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "LICHIDENT": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "LICH_IDENT": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDLIC": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "ID_LIC": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTLIC": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT_LIC": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "GLICH": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "G_LICH": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "USL": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "USLNO": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "UID": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "UIDNO": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "TIN": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "INN": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTITY": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTPASP": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDPASP": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTNO_PAS": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASP_IDENT": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "UNP": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "FULL_NAME": {
+   "dictionary": true,
+   "scope12": false,
+   "scope10": false
+  },
+  "STATE": {
+   "dictionary": false,
+   "scope12": false,
+   "scope10": false
+  }
+ },
+ "fragments": {
+  "IDENT": false,
+  "IDNO": false,
+  "PAS": false,
+  "DOC": false,
+  "LICH": false,
+  "SNILS": false,
+  "NUM": false,
+  "NOM": false,
+  "ADR": false,
+  "ADRES": false,
+  "ADDRESS": true,
+  "DATE": false,
+  "BORN": false,
+  "BIRTH": false,
+  "POL": false,
+  "SEX": false,
+  "TEL": false,
+  "PHONE": true,
+  "MAIL": false,
+  "EMAIL": false,
+  "NOTE": false,
+  "TYPE": false,
+  "KIND": true,
+  "REG": false,
+  "VID": false,
+  "CODE": false,
+  "SER": false,
+  "NAME": false,
+  "FIO": false,
+  "STATE": false,
+  "UNP": false,
+  "PASS": false,
+  "BIO": false
+ }
+}

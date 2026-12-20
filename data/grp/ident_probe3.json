@@ -1,0 +1,356 @@
+{
+ "generatedAt": "2026-12-20T16:45:32Z",
+ "candidates": {
+  "IDENTNO": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT_NO": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTNUM": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT_NUM": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTNUMBER": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT_NUMBER": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDN": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTF": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTIF": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTIFNO": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTIF_NO": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTIFICATION": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTIFIER": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTCODE": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT_CODE": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDCODE": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "ID_CODE": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASPID": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASP_ID": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASNO": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PAS_NO": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASP": {
+   "catalog": true,
+   "scope12": true,
+   "scope10": true
+  },
+  "PASSPORT": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PAS_ID": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASNUM": {
+   "catalog": true,
+   "scope12": false,
+   "scope10": false
+  },
+  "PAS_NUM": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOCNO": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOC_NO": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOCNUM": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOC_NUM": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOC_ID": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOC": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "DOCUMENT": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "NUMBER": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "NUM": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "NUMMER": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "NOMER": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "N_DOC": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "SNILS": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "LICHIDENT": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "LICH_IDENT": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDLIC": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "ID_LIC": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTLIC": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENT_LIC": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "GLICH": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "G_LICH": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "USL": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "USLNO": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "UID": {
+   "catalog": false,
+   "scope12": true,
+   "scope10": true
+  },
+  "UIDNO": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "TIN": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "INN": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTITY": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTPASP": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDPASP": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "IDENTNO_PAS": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "PASP_IDENT": {
+   "catalog": false,
+   "scope12": false,
+   "scope10": false
+  },
+  "UNP": {
+   "catalog": true,
+   "scope12": true,
+   "scope10": true
+  },
+  "FULL_NAME": {
+   "catalog": true,
+   "scope12": true,
+   "scope10": true
+  },
+  "STATE": {
+   "catalog": true,
+   "scope12": true,
+   "scope10": true
+  }
+ },
+ "fragments": {
+  "IDENT": false,
+  "IDENTIF": false,
+  "IDNO": false,
+  "ID": true,
+  "PAS": true,
+  "DOC": true,
+  "LICH": false,
+  "SNILS": false,
+  "NUM": true,
+  "NOM": true,
+  "ADR": true,
+  "ADRES": true,
+  "ADDRESS": true,
+  "DATE": true,
+  "BORN": false,
+  "BIRTH": false,
+  "POL": true,
+  "SEX": false,
+  "TEL": true,
+  "PHONE": true,
+  "MAIL": true,
+  "EMAIL": true,
+  "NOTE": false,
+  "TYPE": true,
+  "KIND": true,
+  "REG": true,
+  "VID": true,
+  "CODE": true,
+  "SER": true,
+  "NAME": true,
+  "FIO": true,
+  "STATE": true,
+  "UNP": true,
+  "PASS": true,
+  "BIO": false,
+  "LIC": true,
+  "GRAD": false,
+  "GRAJ": true,
+  "TIP": true
+ }
+}

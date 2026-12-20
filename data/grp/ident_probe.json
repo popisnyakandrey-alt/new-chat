@@ -1,0 +1,432 @@
+{
+ "generatedAt": "2026-12-20T16:30:50Z",
+ "candidates": {
+  "IDENTNO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENT_NO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTNUM": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENT_NUM": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTNUMBER": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENT_NUMBER": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDNO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "ID_NO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDNUM": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "ID_NUM": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDNUMBER": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "ID_NUMBER": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDN": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENT": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTF": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTIF": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTIFNO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTIF_NO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTIFICATION": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTIFIER": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTCODE": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENT_CODE": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDCODE": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "ID_CODE": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "PASPID": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "PASP_ID": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "PASNO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "PAS_NO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "PASP": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": true,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "PASSPORT": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "DOCNO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "DOC_NO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "DOCNUM": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "DOC_NUM": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "DOC_ID": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "DOC": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "DOCUMENT": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "NUMBER": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "NUM": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "NUMMER": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "NOMER": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "SNILS": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "LICHIDENT": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "LICH_IDENT": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDLIC": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "ID_LIC": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTLIC": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENT_LIC": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "GLICH": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "G_LICH": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "USL": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "USLNO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "UID": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "UIDNO": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "TIN": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "INN": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTITY": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTPASP": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDPASP": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "IDENTNO_PAS": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  },
+  "PASP_IDENT": {
+   "dictionary": true,
+   "scope": false,
+   "REESTRFL_RN": false,
+   "DECLARATION": false,
+   "WNS04001": false
+  }
+ }
+}

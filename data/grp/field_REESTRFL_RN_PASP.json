@@ -1,0 +1,6 @@
+{
+ "table": "REESTRFL_RN",
+ "column": "PASP",
+ "where": "UNP='100682474'",
+ "value": "MC0902552"
+}

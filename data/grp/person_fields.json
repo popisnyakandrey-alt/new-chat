@@ -1,0 +1,41 @@
+{
+ "generatedAt": "2026-12-20T16:06:15Z",
+ "tables": {
+  "REESTRFL_RN": {
+   "profile": {}
+  }
+ },
+ "scopeQualified": {
+  "REESTRFL_RN": [
+   "STATE",
+   "FULL_NAME"
+  ]
+ },
+ "addressColumns": {
+  "ADDRESS": false,
+  "ADRES": false,
+  "CITY": false,
+  "OBLAST": false,
+  "DISTRICT": false,
+  "DOM": false,
+  "KVARTIRA": false,
+  "PHONE": false,
+  "TEL": false,
+  "EMAIL": false,
+  "ID": false
+ },
+ "addressOwners": {
+  "ADDRESS": "",
+  "ADRES": "",
+  "CITY": "",
+  "OBLAST": "",
+  "DISTRICT": "",
+  "DOM": "",
+  "KVARTIRA": "",
+  "PHONE": "",
+  "TEL": "",
+  "EMAIL": "",
+  "ID": ""
+ },
+ "addressTablesWithPerson": {}
+}
