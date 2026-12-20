@@ -11,6 +11,7 @@ import cardsRaw from '@/data/grp/cards.json'
 import scopeRaw from '@/data/grp/scope2.json'
 import channelsRaw from '@/data/grp/channels.json'
 import columnsRaw from '@/data/grp/column_candidates.json'
+import appSearchRaw from '@/data/grp/app_search.json'
 
 export type GrpVector = {
   dto: string
@@ -186,6 +187,37 @@ export type GrpSpeedDoc = {
   }
 }
 
+export type GrpAppSearchRow = {
+  case: string
+  request?: string
+  bytes: number
+  verdict: string
+}
+
+export type GrpAppSearchDoc = {
+  generatedAt: string
+  title: string
+  summary: string
+  card: {
+    title: string
+    detail: string
+    example: { unp: string; name: string; bytes: number; fields: string[] }
+  }
+  modes: { title: string; detail: string; rows: GrpAppSearchRow[] }
+  pair: { title: string; detail: string; rows: GrpAppSearchRow[] }
+  injection: { title: string; detail: string; rows: GrpAppSearchRow[] }
+  errors: { title: string; detail: string; rows: GrpAppSearchRow[] }
+  density: {
+    title: string
+    detail: string
+    records: number
+    clusters: number
+    span: number
+    blocks: Array<{ prefix: string; records: number; density: number }>
+    window: number
+  }
+}
+
 export type GrpInventoryTable = {
   rows?: number
   cols?: number
@@ -303,6 +335,7 @@ export const cards = cardsRaw as GrpCardsDoc
 export const scope = scopeRaw as GrpScopeDoc
 export const channels = channelsRaw as GrpChannelsDoc
 export const columnCandidates = columnsRaw as GrpColumnCandidatesDoc
+export const appSearch = appSearchRaw as GrpAppSearchDoc
 
 export function inventoryRows(): Array<{
   name: string

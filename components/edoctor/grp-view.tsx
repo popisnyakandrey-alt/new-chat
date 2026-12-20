@@ -9,6 +9,7 @@ import {
   ScrollText,
   Table2,
   Radar,
+  Search,
   Users,
   Waypoints,
   Database,
@@ -16,6 +17,7 @@ import {
 import { finding } from '@/lib/grp'
 import { GrpDataPanel } from './grp-data-panel'
 import {
+  GrpAppSearchPanel,
   GrpBodiesPanel,
   GrpContourPanel,
   GrpFindingPanel,
@@ -37,6 +39,7 @@ type Tab =
   | 'contour'
   | 'people'
   | 'speed'
+  | 'app'
   | 'method'
 
 const TABS: Array<{ id: Tab; label: string; icon: typeof Table2 }> = [
@@ -49,6 +52,7 @@ const TABS: Array<{ id: Tab; label: string; icon: typeof Table2 }> = [
   { id: 'contour', label: 'Контур', icon: Radar },
   { id: 'people', label: 'Выгрузка', icon: Users },
   { id: 'speed', label: 'Темп', icon: Gauge },
+  { id: 'app', label: 'Приложение', icon: Search },
   { id: 'method', label: 'Метод', icon: Waypoints },
 ]
 
@@ -90,6 +94,7 @@ export function GrpView() {
       {tab === 'contour' && <GrpContourPanel />}
       {tab === 'people' && <GrpPeoplePanel />}
       {tab === 'speed' && <GrpSpeedPanel />}
+      {tab === 'app' && <GrpAppSearchPanel />}
       {tab === 'method' && <GrpMethodPanel />}
 
       <p className="mt-6 border-t border-border pt-3 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">

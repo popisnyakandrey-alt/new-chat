@@ -44,31 +44,42 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 OUT_DEFAULT = os.path.join(ROOT, 'data', 'grp', 'people.jsonl')
 
 UNP_MAX = 999999999
-MIN_WINDOW = 65536
+MIN_WINDOW = 64
 
 
 class Rate:
-    """Ограничитель темпа: не больше limit запросов в секунду."""
+    """Ограничитель темпа: не больше limit запросов в секунду.
 
-    def __init__(self, limit, name=''):
+    Кредитный бакет с запасом на всплеск: прежний вариант выдавал каждому
+    запросу персональный слот и требовал sleep перед каждым обращением —
+    при сотнях потоков granularity планировщика съедала темп (фактически
+    оставалось ~70 запросов/с вместо заданных 900). Теперь всплеск
+    допускается целиком, а средняя частота держится по токенам.
+    """
+
+    def __init__(self, limit, name='', burst=0.05):
         self.limit = float(limit)
         self.name = name
+        self.burst = max(1.0, self.limit * burst)
         self.count = 0
         self._lock = threading.Lock()
-        self._next = 0.0
+        self._tokens = self.burst
+        self._last = time.time()
 
     def __call__(self):
         with self._lock:
             self.count += 1
-        if not self.limit:
-            return
-        with self._lock:
+            if not self.limit:
+                return
             now = time.time()
-            slot = max(now, self._next)
-            self._next = slot + 1.0 / self.limit
-        wait = slot - now
-        if wait > 0:
-            time.sleep(wait)
+            self._tokens = min(self.burst, self._tokens + (now - self._last) * self.limit)
+            self._last = now
+            if self._tokens >= 1.0:
+                self._tokens -= 1.0
+                return
+            wait = (1.0 - self._tokens) / self.limit
+            self._tokens = 0.0
+        time.sleep(wait)
 
 
 class Gate:

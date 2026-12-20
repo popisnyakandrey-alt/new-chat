@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { finding, matrix, matrixMismatches, people, probeBodies, speed } from '@/lib/grp'
+import { appSearch, finding, matrix, matrixMismatches, people, probeBodies, speed } from '@/lib/grp'
 
 function Section({
   title,
@@ -412,6 +412,11 @@ export function GrpMethodPanel() {
       'Оценка объёма',
       'Таблица поиска найдена по единственной колонке FULL_NAME: REESTRFL_RN, 10 598 420 строк и 7 колонок. Счётчики по таблицам реестра дают масштаб выборки; извлечение имён и колонок идёт тем же каналом и ограничено лимитом длины payload. Имена таблиц недостижимы (ROWNUM>1 строк не возвращает), поэтому форма схемы снята распределением по первой букве имени — сумма даёт все 62 таблицы.',
     ],
+    [
+      'G',
+      'Полное перечисление',
+      'Диапазон УНП разбит на 96 цепочек, каждая ищет следующее значение окном от последнего найденного. Когда цепочка доходит до конца своего участка, новых УНП не остаётся — перечисление полное. Собрано 1174 записи реестра; счётчики по самой таблице дают 10 598 420 строк, то есть приложение показывает лишь часть строк даже по точному УНП.',
+    ],
   ]
   return (
     <div className="max-w-4xl space-y-4">
@@ -443,7 +448,95 @@ export function GrpMethodPanel() {
           <li className="text-foreground">tools/grp/subject_row.py — строка субъекта целиком: адресация по УНП, побайтное чтение полей</li>
           <li className="text-foreground">tools/grp/shape.py — форма схемы: распределение таблиц и колонок по первой букве имени</li>
           <li className="text-foreground">tools/grp/inventory.py — оракул, счётчики, извлечение текста; count_of подтверждает результат точным условием</li>
+          <li className="text-foreground">tools/grp/bench_capacity.py — ёмкость сервиса: соединение на поток, первые запросы не считаются</li>
+          <li className="text-foreground">tools/grp/report_people.py — сборка данных раздела «Выгрузка» из выгрузки и итога прогона</li>
         </ul>
+      </Section>
+    </div>
+  )
+}
+
+export function GrpAppSearchPanel() {
+  const doc = appSearch
+  const fieldNames = ['поле 1', 'статус', 'ФИО', 'УНП']
+  const blocks = [doc.modes, doc.pair, doc.injection, doc.errors]
+  return (
+    <div className="max-w-4xl space-y-4 font-sans text-[13px] leading-relaxed text-muted-foreground">
+      <p>{doc.summary}</p>
+
+      <Section title={doc.card.title}>
+        <p>{doc.card.detail}</p>
+        <div className="mt-3 rounded-md border border-border bg-secondary/40 p-3 font-mono text-[12px]">
+          <div className="text-muted-foreground">
+            УНП {doc.card.example.unp} · {doc.card.example.name}
+          </div>
+          <dl className="mt-2 grid gap-1 sm:grid-cols-2">
+            {doc.card.example.fields.map((field, index) => (
+              <div key={fieldNames[index]} className="flex gap-2">
+                <dt className="w-16 shrink-0 text-muted-foreground">{fieldNames[index]}</dt>
+                <dd className="text-foreground">{field || '—'}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-2 text-muted-foreground">ответ {doc.card.example.bytes} байт</div>
+        </div>
+      </Section>
+
+      {blocks.map((block) => (
+        <Section key={block.title} title={block.title}>
+          <p>{block.detail}</p>
+          <div className="mt-3 overflow-hidden rounded-md border border-border">
+            <table className="w-full border-collapse font-mono text-[12px]">
+              <thead>
+                <tr className="bg-secondary/95 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                  <th scope="col" className="px-3 py-2 font-normal">
+                    проба
+                  </th>
+                  <th scope="col" className="px-3 py-2 font-normal">
+                    запрос
+                  </th>
+                  <th scope="col" className="px-3 py-2 font-normal">
+                    байт
+                  </th>
+                  <th scope="col" className="px-3 py-2 font-normal">
+                    вывод
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row) => (
+                  <tr key={row.case} className="border-t border-border/70">
+                    <td className="px-3 py-1.5 whitespace-nowrap text-foreground">{row.case}</td>
+                    <td className="px-3 py-1.5 text-muted-foreground">{row.request ?? '—'}</td>
+                    <td className="px-3 py-1.5 tabular-nums text-muted-foreground">{row.bytes}</td>
+                    <td className="px-3 py-1.5 text-muted-foreground">{row.verdict}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+      ))}
+
+      <Section title={doc.density.title}>
+        <p>{doc.density.detail}</p>
+        <ul className="mt-3 space-y-1 font-mono text-[12px]">
+          {doc.density.blocks.map((block) => (
+            <li key={block.prefix} className="flex items-baseline gap-3">
+              <span className="w-16 shrink-0 text-foreground">УНП {block.prefix}…</span>
+              <span className="w-28 shrink-0 tabular-nums text-muted-foreground">
+                {block.records} записей
+              </span>
+              <span className="tabular-nums text-muted-foreground">
+                {block.density} значений на запись
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 font-mono text-[12px] text-muted-foreground">
+          всего {doc.density.records} записей в {doc.density.clusters} кластерах, окно поиска не
+          меньше {doc.density.window} значений
+        </p>
       </Section>
     </div>
   )
@@ -471,7 +564,8 @@ export function GrpPeoplePanel() {
             {people.complete ? 'проверка полноты пройдена' : 'есть обрывы'}
           </span>
           . Длина ФИО — от {people.lengthMin} до {people.lengthMax} знаков, в среднем{' '}
-          {people.lengthAvg}.
+          {people.lengthAvg}. Перечисление полное: 96 цепочек покрыли диапазон УНП целиком и
+          дошли до его конца, поэтому новых записей в видимой приложению выборке больше нет.
         </p>
         {run && run.recordsPerMinute ? (
           <dl className="mt-3 grid gap-x-4 gap-y-1 font-mono text-[12px] sm:grid-cols-[13rem_1fr]">
@@ -486,7 +580,7 @@ export function GrpPeoplePanel() {
             </dd>
             <dt className="text-muted-foreground">конфигурация</dt>
             <dd className="text-foreground">
-              потоков чтения {run.config?.workers ?? '—'}, читателей{' '}
+              потоков зондов {run.config?.workers ?? '—'}, читателей{' '}
               {run.config?.readers ?? '—'}, цепочек {run.config?.chains ?? '—'}, лимит{' '}
               {run.config?.rate ?? '—'} запросов/с
             </dd>
