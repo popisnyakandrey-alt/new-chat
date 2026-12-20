@@ -69,8 +69,6 @@ const ORG_MARKERS = [
 
 const GENERIC_MAILBOX = /^(info|admin|administrator|reception|office|mail|secretar|user|support|help|zakaz|zayavka|contact|helpdesk|admin|buh|buhgal|office|med|medsestra|glav|glavvrach|priem|registr|welcome|test|user1|user2)@/i
 
-const PERSON_TOKEN = /^[А-ЯЁA-Z][а-яёa-z-]+$/
-
 /**
  * The columns of one table are not all stored in the same charset: the
  * `login` column of ks_fe_users holds UTF-8 bytes while `fio` holds cp1251.
@@ -120,6 +118,29 @@ function normalizeCharset(rows, columns) {
   }
 }
 
+/**
+ * Looks like a human name: words with a capital letter ("Иванов"), initials
+ * ("Н.Г", "MG"), or a ФИО typed in lower case ("павлюкевич максим
+ * викторович").  A single lower-case latin word is not a name — that is how
+ * the accounts of clinics name themselves ("ncgb", "edoctori").
+ */
+function looksLikeFio(tokens) {
+  if (tokens.length === 0) return false
+  const cleaned = tokens.map((t) => t.replace(/\./g, ''))
+  const words = cleaned.filter(
+    (t) => !(t.length <= 3 && t === t.toUpperCase() && /[А-ЯЁA-Z]/.test(t))
+  )
+  if (words.length === 0) return false
+  const named = words.every(
+    (w) =>
+      /^[А-ЯЁ][а-яё-]+$/.test(w) ||
+      /^[A-Z][a-z-]+$/.test(w) ||
+      (/^[а-яё-]+$/.test(w) && tokens.length > 1) ||
+      (/^[a-z-]+$/.test(w) && tokens.length > 1)
+  )
+  return named
+}
+
 function classify(row) {
   const fio = (row.fio ?? '').trim()
   const name = (row.name ?? '').trim()
@@ -128,7 +149,7 @@ function classify(row) {
   if (ORG_MARKERS.some((w) => text.includes(w))) return 'org'
   if (GENERIC_MAILBOX.test(email)) return 'org'
   const tokens = fio.split(/\s+/).filter(Boolean)
-  if (tokens.length >= 2 && tokens.every((t) => PERSON_TOKEN.test(t))) return 'person'
+  if (looksLikeFio(tokens)) return 'person'
   if (!fio && !name) return 'empty'
   return 'unknown'
 }
