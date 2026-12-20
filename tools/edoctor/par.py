@@ -12,8 +12,13 @@ from oracle import Client
 DUMP = os.environ.get('ED_DUMP', os.path.join(HERE, 'data'))
 
 
-def run_jobs(jobs, workers=6, outfile=None, label='', resume=True):
-    """jobs: list of (key, fn(client) -> value). Returns {key: value}."""
+def run_jobs(jobs, workers=6, outfile=None, label='', resume=True, on_done=None):
+    """jobs: list of (key, fn(client) -> value). Returns {key: value}.
+
+    on_done(key, value) is called under the pool lock as soon as a job
+    finishes, so a long run can write its results out as it goes instead of
+    only at the end.
+    """
     q = queue.Queue()
     results = {}
     lock = threading.Lock()
@@ -52,6 +57,11 @@ def run_jobs(jobs, workers=6, outfile=None, label='', resume=True):
                     os.makedirs(os.path.dirname(outfile), exist_ok=True)
                     with open(outfile, 'w') as fh:
                         json.dump(results, fh, ensure_ascii=False, indent=1)
+                if on_done:
+                    try:
+                        on_done(str(key), v)
+                    except Exception as e:
+                        print('[%s] on_done failed: %s' % (label, e), flush=True)
             q.task_done()
 
     ths = [threading.Thread(target=worker, args=(i,)) for i in range(workers)]

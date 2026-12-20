@@ -204,6 +204,16 @@ def run_table(table, cols, nrows, sample, outdir, workers):
         with open(outpath, 'a') as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + '\n')
 
+    def on_window(key, rec):
+        """Store a finished window right away, so a long table shows up in the
+        app while it is still running and survives a restart."""
+        if not isinstance(rec, dict) or rec.get('err') or rec.get('truncated'):
+            return
+        if rec.get('empty'):
+            return
+        persist(rec)
+        covered.add((rec['offset'], rec['window']))
+
     def sweep(w, offsets):
         """Extract windows of size w; recurse into halves on truncation."""
         if not offsets:
@@ -217,7 +227,8 @@ def run_table(table, cols, nrows, sample, outdir, workers):
             def fn(c, w=w, off=off):
                 return job(w, off, c)
             jobs.append(('%s|%d|%d' % (table, w, off), fn))
-        res = run_jobs(jobs, workers=workers, outfile=None, label='%s w%d' % (table, w), resume=False)
+        res = run_jobs(jobs, workers=workers, outfile=None, label='%s w%d' % (table, w),
+                       resume=False, on_done=on_window)
         retry = []
         for off in todo:
             rec = res.get('%s|%d|%d' % (table, w, off))
@@ -227,10 +238,6 @@ def run_table(table, cols, nrows, sample, outdir, workers):
             if rec.get('truncated'):
                 half = max(1, w // 2)
                 retry.extend([off, off + half])
-                continue
-            if not rec.get('empty'):
-                persist(rec)
-                covered.add((off, w))
         if w > 1 and retry:
             sweep(max(1, w // 2), sorted(set(retry)))
 
