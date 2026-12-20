@@ -75,7 +75,7 @@ def load_schema():
         return json.load(fh)
 
 
-def pack_expr(table, cols, window, offset):
+def pack_expr(table, cols, window, offset, where=None):
     """SQL expression producing the packed blob for one row window.
 
     A trailing 0x1e is appended so that a complete blob always ends with the
@@ -84,10 +84,11 @@ def pack_expr(table, cols, window, offset):
     """
     sel = ','.join('`%s`' % c for c in cols)
     parts = ','.join('IFNULL(`%s`,CONCAT(0x1d))' % c for c in cols)
+    cond = ('WHERE ' + where) if where else ''
     return (
         "SELECT CONCAT(GROUP_CONCAT(CONCAT_WS(0x1f,{parts}) ORDER BY `id` SEPARATOR 0x1e),0x1e) "
-        "FROM (SELECT {sel} FROM `{table}` ORDER BY `id` LIMIT {w} OFFSET {o}) x"
-    ).format(parts=parts, sel=sel, table=table, w=window, o=offset)
+        "FROM (SELECT {sel} FROM `{table}` {cond} ORDER BY `id` LIMIT {w} OFFSET {o}) x"
+    ).format(parts=parts, sel=sel, table=table, cond=cond, w=window, o=offset)
 
 
 def pack_len_expr(table, cols, window, offset):

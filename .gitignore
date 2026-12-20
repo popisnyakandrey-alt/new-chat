@@ -29,4 +29,5 @@ next-env.d.ts
 __pycache__/
 *.pyc
 data/edoctor/phaseD.log
+data/edoctor/phaseD.old.log
 tools/edoctor/chal.html

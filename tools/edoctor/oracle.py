@@ -169,6 +169,10 @@ class Client:
         Uses the length channel: one request narrows the candidate byte range
         down to one bucket per news row, so a byte costs ceil(log_k(256))
         requests instead of the eight a boolean binary search needs.
+
+        The bucket index is computed arithmetically and ELT maps it to a news
+        row, which keeps the packed-blob expression in the query body exactly
+        once.  A searched CASE would have to repeat it per threshold.
         """
         if not hasattr(self, 'chan'):
             self.discover_channel()
@@ -178,22 +182,21 @@ class Client:
             n = hi - lo + 1
             k = len(self.chan)
             if n <= k:
-                buckets = [(lo + i, lo + i) for i in range(n)]
+                step = 1
             else:
                 step = (n + k - 1) // k
-                buckets = []
-                for i in range(k):
-                    a = lo + i * step
-                    if a > hi:
-                        break
-                    buckets.append((a, min(hi, a + step - 1)))
-            conds = ['WHEN %s=0 THEN NULL' % sub]
-            for i, (a, b) in enumerate(buckets):
-                if i == len(buckets) - 1:
-                    conds.append('ELSE %d' % self.chan_ids[i])
-                else:
-                    conds.append('WHEN %s<%d THEN %d' % (sub, b + 1, self.chan_ids[i]))
-            ln = self.news_len('(CASE ' + ' '.join(conds) + ' END)')
+            buckets = []
+            for i in range(k):
+                a = lo + i * step
+                if a > hi:
+                    break
+                buckets.append((a, min(hi, a + step - 1)))
+            # ELT returns NULL for an index outside 1..len(buckets); clamping
+            # keeps a value above the range on the last bucket, and a zero
+            # byte on NULL, exactly like the CASE form did.
+            ids = ','.join(str(self.chan_ids[i]) for i in range(len(buckets)))
+            pick = 'ELT(LEAST(%d,1+FLOOR((%s-%d)/%d)),%s)' % (len(buckets), sub, lo, step, ids)
+            ln = self.news_len(pick)
             idx = self.chan_by_len.get(ln)
             if idx is None:
                 if ln <= 100:
