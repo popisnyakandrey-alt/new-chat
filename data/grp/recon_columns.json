@@ -1,0 +1,186 @@
+{
+ "generatedAt": "2026-12-20T08:43:08Z",
+ "step": "columns",
+ "results": {
+  "UNP": {
+   "observed": "истина",
+   "seconds": 1.49,
+   "bytes": 107
+  },
+  "INN": {
+   "observed": "ложь",
+   "seconds": 0.58,
+   "bytes": 153
+  },
+  "TIN": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "UNP_ID": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "INN_CODE": {
+   "observed": "ложь",
+   "seconds": 0.58,
+   "bytes": 153
+  },
+  "TAX_ID": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "TAXPAYER_ID": {
+   "observed": "ложь",
+   "seconds": 0.58,
+   "bytes": 153
+  },
+  "PAYER_ID": {
+   "observed": "ложь",
+   "seconds": 0.58,
+   "bytes": 153
+  },
+  "PERSON_ID": {
+   "observed": "ложь",
+   "seconds": 0.56,
+   "bytes": 153
+  },
+  "PERSONA_ID": {
+   "observed": "ложь",
+   "seconds": 0.58,
+   "bytes": 153
+  },
+  "FIZLICO_ID": {
+   "observed": "ложь",
+   "seconds": 0.56,
+   "bytes": 153
+  },
+  "GRP_ID": {
+   "observed": "ложь",
+   "seconds": 0.58,
+   "bytes": 153
+  },
+  "ID": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "ID_PERSON": {
+   "observed": "ложь",
+   "seconds": 0.58,
+   "bytes": 153
+  },
+  "KEY_ID": {
+   "observed": "ложь",
+   "seconds": 0.56,
+   "bytes": 153
+  },
+  "FIO": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "FIO_NAME": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "NAME": {
+   "observed": "ложь",
+   "seconds": 0.58,
+   "bytes": 153
+  },
+  "NAME_FIO": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "SURNAME": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "PATRONYMIC": {
+   "observed": "ложь",
+   "seconds": 0.56,
+   "bytes": 153
+  },
+  "FAMILIA": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "NAMES": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "BIRTH_DATE": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "BIRTHDAY": {
+   "observed": "ложь",
+   "seconds": 0.56,
+   "bytes": 153
+  },
+  "PASSPORT": {
+   "observed": "ложь",
+   "seconds": 0.56,
+   "bytes": 153
+  },
+  "PASSPORT_NUMBER": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "ADDRESS": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "ADRES": {
+   "observed": "ложь",
+   "seconds": 0.56,
+   "bytes": 153
+  },
+  "PHONE": {
+   "observed": "ложь",
+   "seconds": 0.58,
+   "bytes": 153
+  },
+  "TEL": {
+   "observed": "ложь",
+   "seconds": 0.56,
+   "bytes": 153
+  },
+  "STATUS": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "ACTIVE": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "REGION": {
+   "observed": "ложь",
+   "seconds": 0.58,
+   "bytes": 153
+  },
+  "CITY": {
+   "observed": "ложь",
+   "seconds": 0.57,
+   "bytes": 153
+  },
+  "DATES": {
+   "observed": "ложь",
+   "seconds": 0.58,
+   "bytes": 153
+  }
+ }
+}

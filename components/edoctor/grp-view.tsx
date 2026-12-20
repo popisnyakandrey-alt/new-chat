@@ -1,0 +1,78 @@
+'use client'
+
+import { useState } from 'react'
+import {
+  FileWarning,
+  GitCompareArrows,
+  ListChecks,
+  ScrollText,
+  Table2,
+  Radar,
+  Waypoints,
+} from 'lucide-react'
+import { finding } from '@/lib/grp'
+import {
+  GrpBodiesPanel,
+  GrpContourPanel,
+  GrpFindingPanel,
+  GrpMatrixPanel,
+  GrpMethodPanel,
+  GrpOraclePanel,
+  GrpSchemaPanel,
+} from './grp-panels'
+
+type Tab = 'finding' | 'oracle' | 'matrix' | 'bodies' | 'schema' | 'contour' | 'method'
+
+const TABS: Array<{ id: Tab; label: string; icon: typeof Table2 }> = [
+  { id: 'finding', label: 'Находка', icon: FileWarning },
+  { id: 'oracle', label: 'Оракул', icon: GitCompareArrows },
+  { id: 'matrix', label: 'Матрица', icon: ListChecks },
+  { id: 'bodies', label: 'Ответы', icon: ScrollText },
+  { id: 'schema', label: 'Схема', icon: Table2 },
+  { id: 'contour', label: 'Контур', icon: Radar },
+  { id: 'method', label: 'Метод', icon: Waypoints },
+]
+
+export function GrpView() {
+  const [tab, setTab] = useState<Tab>('finding')
+
+  return (
+    <div className="min-w-0">
+      <div
+        role="tablist"
+        aria-label="Разделы находки F-14"
+        className="mb-5 flex flex-wrap gap-1"
+      >
+        {TABS.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            role="tab"
+            type="button"
+            aria-selected={tab === id}
+            onClick={() => setTab(id)}
+            className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-[12px] transition-colors ${
+              tab === id
+                ? 'bg-accent text-foreground'
+                : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground'
+            }`}
+          >
+            <Icon className="h-3.5 w-3.5" aria-hidden />
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'finding' && <GrpFindingPanel />}
+      {tab === 'oracle' && <GrpOraclePanel />}
+      {tab === 'matrix' && <GrpMatrixPanel />}
+      {tab === 'bodies' && <GrpBodiesPanel />}
+      {tab === 'schema' && <GrpSchemaPanel />}
+      {tab === 'contour' && <GrpContourPanel />}
+      {tab === 'method' && <GrpMethodPanel />}
+
+      <p className="mt-6 border-t border-border pt-3 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+        {finding.id} · {finding.host} · {finding.capturedAt}
+      </p>
+    </div>
+  )
+}

@@ -1,0 +1,294 @@
+{
+ "generatedAt": "2026-12-20",
+ "step": "scope",
+ "hits": [],
+ "results": [
+  {
+   "ref": "a",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "b",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "c",
+   "observed": "ложь",
+   "seconds": 0.58,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "d",
+   "observed": "ложь",
+   "seconds": 0.58,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "e",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "f",
+   "observed": "ложь",
+   "seconds": 0.58,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "g",
+   "observed": "ложь",
+   "seconds": 0.58,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "h",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "i",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "j",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "k",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "l",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "m",
+   "observed": "ложь",
+   "seconds": 0.58,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "n",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "o",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "p",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "q",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "r",
+   "observed": "ложь",
+   "seconds": 0.58,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "s",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "t",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "u",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "v",
+   "observed": "ложь",
+   "seconds": 0.58,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "w",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "x",
+   "observed": "ложь",
+   "seconds": 0.58,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "y",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "z",
+   "observed": "ложь",
+   "seconds": 0.58,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "t1",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "t2",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "tt",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "tbl",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "tab",
+   "observed": "ложь",
+   "seconds": 0.58,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "dec",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "decl",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "per",
+   "observed": "ложь",
+   "seconds": 0.59,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "grp",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "unp",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "u1",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "a1",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "x1",
+   "observed": "ложь",
+   "seconds": 0.56,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "d1",
+   "observed": "ложь",
+   "seconds": 0.57,
+   "status": 200,
+   "bytes": 153
+  },
+  {
+   "ref": "DECLARATION",
+   "observed": "ложь",
+   "seconds": 0.58,
+   "status": 200,
+   "bytes": 153
+  }
+ ]
+}

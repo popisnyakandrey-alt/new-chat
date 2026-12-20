@@ -1,0 +1,11 @@
+{
+ "declaration": {
+  "rows": 12147,
+  "columns": 28,
+  "hasFio": false
+ },
+ "fioInScope": false,
+ "tablesWithFio": 3,
+ "unpTables": 9,
+ "unpFirst": "DECLARATION"
+}

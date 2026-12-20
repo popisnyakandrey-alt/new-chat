@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import { Database, FileWarning, Table2, Rows3, Waypoints, Users, KeyRound, Shield, Activity } from 'lucide-react'
 import { target, schema, sampleRows, tablesWithRows, tablesWithSamples } from '@/lib/edoctor'
+import { finding as grpFinding } from '@/lib/grp'
 import { TableIndex } from './table-index'
 import { SchemaPanel } from './schema-panel'
 import { RowsPanel } from './rows-panel'
@@ -14,8 +15,10 @@ import { AdminPanelView } from './admin-panel'
 import { OracleStrip } from './oracle-strip'
 import { ExportButton } from './export-button'
 import { StatusPanel } from './status-panel'
+import { GrpView } from './grp-view'
 
 type Tab = 'finding' | 'status' | 'access' | 'admin' | 'people' | 'schema' | 'rows' | 'method'
+type Scope = 'edoctor' | 'grp'
 
 const TABS: Array<{ id: Tab; label: string; icon: typeof Database }> = [
   { id: 'finding', label: 'Находка', icon: FileWarning },
@@ -28,7 +31,13 @@ const TABS: Array<{ id: Tab; label: string; icon: typeof Database }> = [
   { id: 'method', label: 'Метод', icon: Waypoints },
 ]
 
+const SCOPES: Array<{ id: Scope; label: string }> = [
+  { id: 'edoctor', label: 'F-13 · bsl.by' },
+  { id: 'grp', label: 'F-14 · grp.nalog.gov.by' },
+]
+
 export function DumpViewer() {
+  const [scope, setScope] = useState<Scope>('edoctor')
   const [tab, setTab] = useState<Tab>('finding')
   const [table, setTable] = useState<string>(() => {
     const sampled = tablesWithSamples()
@@ -54,42 +63,95 @@ export function DumpViewer() {
         <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
             <span className="rounded-sm bg-critical px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.1em] text-background">
-              {target.severity}
+              {scope === 'edoctor' ? target.severity : grpFinding.severity}
             </span>
-            <span className="font-mono text-[13px] text-foreground">{target.host}</span>
+            <div role="tablist" aria-label="Находки отчёта" className="flex items-center gap-1">
+              {SCOPES.map((item) => (
+                <button
+                  key={item.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={scope === item.id}
+                  onClick={() => setScope(item.id)}
+                  className={`rounded-md px-2 py-1 font-mono text-[12px] transition-colors ${
+                    scope === item.id
+                      ? 'bg-accent text-foreground'
+                      : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <dl className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[11px] text-muted-foreground">
-            <div className="flex gap-1.5">
-              <dt>finding</dt>
-              <dd className="text-foreground">{target.finding}</dd>
-            </div>
-            <div className="flex gap-1.5">
-              <dt>вектор</dt>
-              <dd className="text-foreground">
-                {target.handler} → {target.parameter}
-              </dd>
-            </div>
-            <div className="flex gap-1.5">
-              <dt>база</dt>
-              <dd className="text-foreground">{target.database}</dd>
-            </div>
-            <div className="flex gap-1.5">
-              <dt>съём</dt>
-              <dd className="text-foreground">{target.capturedAt}</dd>
-            </div>
+            {scope === 'edoctor' ? (
+              <>
+                <div className="flex gap-1.5">
+                  <dt>finding</dt>
+                  <dd className="text-foreground">{target.finding}</dd>
+                </div>
+                <div className="flex gap-1.5">
+                  <dt>вектор</dt>
+                  <dd className="text-foreground">
+                    {target.handler} → {target.parameter}
+                  </dd>
+                </div>
+                <div className="flex gap-1.5">
+                  <dt>база</dt>
+                  <dd className="text-foreground">{target.database}</dd>
+                </div>
+                <div className="flex gap-1.5">
+                  <dt>съём</dt>
+                  <dd className="text-foreground">{target.capturedAt}</dd>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex gap-1.5">
+                  <dt>finding</dt>
+                  <dd className="text-foreground">{grpFinding.id}</dd>
+                </div>
+                <div className="flex gap-1.5">
+                  <dt>вектор</dt>
+                  <dd className="text-foreground">
+                    SearchDataAction → УНП
+                  </dd>
+                </div>
+                <div className="flex gap-1.5">
+                  <dt>база</dt>
+                  <dd className="text-foreground">
+                    {grpFinding.database.engine} · {grpFinding.database.schemaTables} таблиц
+                  </dd>
+                </div>
+                <div className="flex gap-1.5">
+                  <dt>съём</dt>
+                  <dd className="text-foreground">{grpFinding.capturedAt}</dd>
+                </div>
+              </>
+            )}
           </dl>
 
           <div className="ml-auto flex items-center gap-3">
-            <ExportButton />
-            <div className="hidden w-72 xl:block">
-              <OracleStrip />
-            </div>
+            {scope === 'edoctor' && (
+              <>
+                <ExportButton />
+                <div className="hidden w-72 xl:block">
+                  <OracleStrip />
+                </div>
+              </>
+            )}
           </div>
         </div>
       </header>
 
-      <div className="mx-auto grid w-full max-w-[110rem] flex-1 grid-cols-1 gap-0 px-0 lg:grid-cols-[17rem_1fr]">
+      {scope === 'grp' ? (
+        <main className="mx-auto w-full max-w-[110rem] flex-1 px-4 py-5 sm:px-6">
+          <GrpView />
+        </main>
+      ) : (
+        <div className="mx-auto grid w-full max-w-[110rem] flex-1 grid-cols-1 gap-0 px-0 lg:grid-cols-[17rem_1fr]">
         <aside className="border-b border-border lg:border-r lg:border-b-0">
           <div className="flex max-h-[38vh] flex-col overflow-hidden lg:sticky lg:top-[4.25rem] lg:max-h-none lg:h-[calc(100vh-4.25rem)]">
             <TableIndex selected={table} onSelect={setTable} />
@@ -159,6 +221,7 @@ export function DumpViewer() {
           {tab === 'method' && <MethodPanel />}
         </main>
       </div>
+      )}
     </div>
   )
 }

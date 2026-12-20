@@ -1,0 +1,391 @@
+{
+ "generatedAt": "2026-12-20T08:21:08Z",
+ "method": "GET /ru/admin/login.html и GET /index.php по доменам из e-mail учёток портала",
+ "domains": {
+  "ncgb.by": [
+   {
+    "login": "ncgb",
+    "fio": "Новополоцк ЦГБ",
+    "email": "info@ncgb.by",
+    "phone": "530550"
+   }
+  ],
+  "vitebsk.by": [
+   {
+    "login": "Р’РћРљРћР”",
+    "fio": "Максим",
+    "email": "vokod@vitebsk.by",
+    "phone": "+375336753301"
+   }
+  ],
+  "ngs.ru": [
+   {
+    "login": "salk",
+    "fio": "Капленко Сергей Александрович",
+    "email": "salk@ngs.ru",
+    "phone": ""
+   }
+  ],
+  "grodno.net": [
+   {
+    "login": "rpogHo",
+    "fio": "Загнетов Андрей Валерьевич",
+    "email": "cruel@grodno.net",
+    "phone": ""
+   }
+  ],
+  "mai.ru": [
+   {
+    "login": "375295855886",
+    "fio": "Католиченко Екатерина Вечиславовна",
+    "email": "katya01-02081987@mai.ru",
+    "phone": "375295855886"
+   }
+  ],
+  "msil.ru": [
+   {
+    "login": "korolevsergej77@mail.ru",
+    "fio": "Королёва Елена Ивановна",
+    "email": "korolevsergej77@msil.ru",
+    "phone": "339518"
+   }
+  ],
+  "zagorje.by": [
+   {
+    "login": "jek8kin",
+    "fio": "Белан Евгений Иванович",
+    "email": "it@zagorje.by",
+    "phone": "+375447415855"
+   }
+  ],
+  "pdu.by": [
+   {
+    "login": "Leon",
+    "fio": "Вонславович Диана Геннадьевна",
+    "email": "13gis.vonslavovich.d@pdu.by",
+    "phone": "+375336813536"
+   }
+  ],
+  "kosmedent.by": [
+   {
+    "login": "sysadmin@kosmedent.by",
+    "fio": "Дорошенко Станислав Юрьевич",
+    "email": "sysadmin@kosmedent.by",
+    "phone": "+375447097010"
+   }
+  ],
+  "yandex.ua": [
+   {
+    "login": "Р’Р°Рј РЅР°С‡РёСЃР»РµРЅРѕ",
+    "fio": "Подробнее по ссылке выше",
+    "email": "cpainformer@yandex.ua",
+    "phone": ""
+   }
+  ],
+  "mail/ru": [
+   {
+    "login": "viktoshkasolnce",
+    "fio": "Жук В.П.",
+    "email": "viktoshkasolnce@mail/ru",
+    "phone": ""
+   }
+  ],
+  "proxima.by": [
+   {
+    "login": "proxima",
+    "fio": "Александр Мартыненко",
+    "email": "am@proxima.by",
+    "phone": "+375296242296"
+   }
+  ],
+  "taifun.by": [
+   {
+    "login": "mike64",
+    "fio": "Шупицкий",
+    "email": "mieczyslaw@taifun.by",
+    "phone": "296507089"
+   }
+  ],
+  "mail. ru": [
+   {
+    "login": "zds",
+    "fio": "Зинкевич Дарья Сергееана",
+    "email": "qwer_29919011@mail. ru",
+    "phone": "+375336806484"
+   }
+  ],
+  "bsl.by": [
+   {
+    "login": "amir",
+    "fio": "АМИР ",
+    "email": "amir@bsl.by",
+    "phone": ""
+   }
+  ],
+  "internet.ru": [
+   {
+    "login": "smuk",
+    "fio": "Смык Анастасия Николаевна ",
+    "email": "mailto:tsvetkova_1991@internet.ru",
+    "phone": ""
+   },
+   {
+    "login": "Sveta Shish",
+    "fio": "Шиш Светлана Юрьевна ",
+    "email": "shish91@internet.ru",
+    "phone": "80257061819"
+   },
+   {
+    "login": "Shish1991",
+    "fio": "Шиш Светлана Юрьевна ",
+    "email": "shish91@internet.ru",
+    "phone": "80257061819"
+   }
+  ],
+  "vk.com": [
+   {
+    "login": "anyuta",
+    "fio": "Чайчиц Анна Сергеевна",
+    "email": "yurkevich_97@vk.com",
+    "phone": ""
+   },
+   {
+    "login": "anyutaaa",
+    "fio": "Чайчиц Анна Сергеевна ",
+    "email": "yurkevich_97@vk.com",
+    "phone": "375297294630"
+   }
+  ],
+  "narod.ru": [
+   {
+    "login": "310889",
+    "fio": "Дакутько Анна Валериевна",
+    "email": "anyuta-ok@narod.ru",
+    "phone": "+375333820612"
+   }
+  ],
+  "torop.by": [
+   {
+    "login": "Marina@torop.by",
+    "fio": "Тороп Марина Александровна ",
+    "email": "marina@torop.by",
+    "phone": "80295319702 "
+   }
+  ],
+  "example.com": [
+   {
+    "login": "audit_test_9182",
+    "fio": "Audit Test",
+    "email": "audit-reg-9182@example.com",
+    "phone": "+37500000000"
+   }
+  ]
+ },
+ "results": [
+  {
+   "host": "bsl.by",
+   "adminStatus": 404,
+   "adminBytes": 16595,
+   "adminTitle": "BSL",
+   "server": "nginx/1.30.9",
+   "scheme": "https",
+   "indexStatus": 404,
+   "indexBytes": 16565,
+   "indexTitle": "BSL"
+  },
+  {
+   "host": "example.com",
+   "adminStatus": 404,
+   "adminBytes": 577,
+   "adminTitle": "Example Domain",
+   "server": "cloudflare",
+   "scheme": "https",
+   "indexStatus": 404,
+   "indexBytes": 577,
+   "indexTitle": "Example Domain"
+  },
+  {
+   "host": "grodno.net",
+   "adminStatus": 200,
+   "adminBytes": 0,
+   "adminTitle": "",
+   "server": "Apache",
+   "scheme": "https",
+   "indexStatus": 200,
+   "indexBytes": 0,
+   "indexTitle": ""
+  },
+  {
+   "host": "internet.ru",
+   "adminStatus": 301,
+   "adminBytes": 169,
+   "adminTitle": "301 Moved Permanently",
+   "server": "nginx/1.30.7",
+   "scheme": "https",
+   "indexStatus": 301,
+   "indexBytes": 169,
+   "indexTitle": "301 Moved Permanently"
+  },
+  {
+   "host": "kosmedent.by",
+   "adminStatus": 404,
+   "adminBytes": 83865,
+   "adminTitle": "РЎС‚СЂР°РЅРёС†Р° РЅРµ РЅР°Р№РґРµРЅР° &#8212; РЎР°Р№С‚ РљРћРЎРњР•Р”Р•РќРў",
+   "server": "LiteSpeed",
+   "scheme": "https",
+   "indexStatus": 301,
+   "indexBytes": 0,
+   "indexTitle": ""
+  },
+  {
+   "host": "mai.ru",
+   "adminStatus": 404,
+   "adminBytes": 457890,
+   "adminTitle": "404: РЎС‚СЂР°РЅРёС†Р° РЅРµ РЅР°Р№РґРµРЅР°",
+   "server": "nginx",
+   "scheme": "https",
+   "indexStatus": 301,
+   "indexBytes": 280,
+   "indexTitle": "301 Moved Permanently"
+  },
+  {
+   "host": "mail. ru",
+   "errors": [
+    "https: URL can't contain control characters. 'mail. ru' (found at least ' ')",
+    "http: URL can't contain control characters. 'mail. ru' (found at least ' ')",
+    "index: URL can't contain control characters. 'mail. ru' (found at least ' ')"
+   ]
+  },
+  {
+   "host": "mail/ru",
+   "errors": [
+    "https: [Errno -2] Name or service not known",
+    "http: [Errno -2] Name or service not known",
+    "index: [Errno -2] Name or service not known"
+   ]
+  },
+  {
+   "host": "msil.ru",
+   "errors": [
+    "https: _ssl.c:1015: The handshake operation timed out",
+    "http: Remote end closed connection without response",
+    "index: _ssl.c:1015: The handshake operation timed out"
+   ]
+  },
+  {
+   "host": "narod.ru",
+   "adminStatus": 404,
+   "adminBytes": 13159,
+   "adminTitle": "404 РќРµ РЅР°Р№РґРµРЅРѕ",
+   "server": "nginx",
+   "scheme": "https",
+   "indexStatus": 404,
+   "indexBytes": 13159,
+   "indexTitle": "404 РќРµ РЅР°Р№РґРµРЅРѕ"
+  },
+  {
+   "host": "ncgb.by",
+   "adminStatus": 404,
+   "adminBytes": 210523,
+   "adminTitle": "РЎС‚СЂР°РЅРёС†Р° РЅРµ РЅР°Р№РґРµРЅР° &#8212; РЈР— В«РќРѕРІРѕРїРѕР»РѕС†РєР°СЏ С†РµРЅС‚СЂР°Р»СЊРЅР°СЏ РіРѕСЂРѕРґСЃРєР°СЏ Р",
+   "server": "LiteSpeed",
+   "scheme": "https",
+   "indexStatus": 301,
+   "indexBytes": 0,
+   "indexTitle": ""
+  },
+  {
+   "host": "ngs.ru",
+   "adminStatus": 403,
+   "adminBytes": 902,
+   "adminTitle": "DDoS-Guard",
+   "server": "ddos-guard",
+   "scheme": "https",
+   "indexStatus": 403,
+   "indexBytes": 902,
+   "indexTitle": "DDoS-Guard"
+  },
+  {
+   "host": "pdu.by",
+   "adminStatus": 404,
+   "adminBytes": 355,
+   "adminTitle": "404 Not Found",
+   "server": "nginx",
+   "scheme": "https",
+   "indexStatus": 200,
+   "indexBytes": 37429,
+   "indexTitle": "Р”РёСЃС‚Р°РЅС†РёРѕРЅРЅРѕРµ РѕР±СѓС‡РµРЅРёРµ РџР“РЈ"
+  },
+  {
+   "host": "proxima.by",
+   "adminStatus": 404,
+   "adminBytes": 26790,
+   "adminTitle": "Digital-Р°РіРµРЅС‚СЃС‚РІРѕ В«ProximaВ» РІ РњРёРЅСЃРєРµ вЂ” СЂР°Р·СЂР°Р±РѕС‚РєР° Рё РїСЂРѕРґРІРёР¶РµРЅРёРµ СЃР°Р№С‚РѕРІ Р",
+   "server": "cloudflare",
+   "scheme": "https",
+   "indexStatus": 404,
+   "indexBytes": 26790,
+   "indexTitle": "Digital-Р°РіРµРЅС‚СЃС‚РІРѕ В«ProximaВ» РІ РњРёРЅСЃРєРµ вЂ” СЂР°Р·СЂР°Р±РѕС‚РєР° Рё РїСЂРѕРґРІРёР¶РµРЅРёРµ СЃР°Р№С‚РѕРІ Р"
+  },
+  {
+   "host": "taifun.by",
+   "adminStatus": 301,
+   "adminBytes": 315,
+   "adminTitle": "301 Moved Permanently",
+   "server": "nginx",
+   "scheme": "https",
+   "indexStatus": 301,
+   "indexBytes": 303,
+   "indexTitle": "301 Moved Permanently"
+  },
+  {
+   "host": "torop.by",
+   "adminStatus": 404,
+   "adminBytes": 769402,
+   "adminTitle": "404 Page not found. РЎС‚СЂР°РЅРёС†Р° РЅРµ РЅР°Р№РґРµРЅР°",
+   "server": "nginx",
+   "scheme": "https",
+   "indexStatus": 404,
+   "indexBytes": 769402,
+   "indexTitle": "404 Page not found. РЎС‚СЂР°РЅРёС†Р° РЅРµ РЅР°Р№РґРµРЅР°"
+  },
+  {
+   "host": "vitebsk.by",
+   "errors": [
+    "https: [Errno -2] Name or service not known",
+    "http: [Errno -2] Name or service not known",
+    "index: [Errno -2] Name or service not known"
+   ]
+  },
+  {
+   "host": "vk.com",
+   "adminStatus": 404,
+   "adminBytes": 13067,
+   "adminTitle": "",
+   "server": "kittenx",
+   "scheme": "https",
+   "indexStatus": 200,
+   "indexBytes": 193401,
+   "indexTitle": "VK | Welcome&#33;"
+  },
+  {
+   "host": "yandex.ua",
+   "errors": [
+    "https: [Errno -2] Name or service not known",
+    "http: [Errno -2] Name or service not known",
+    "index: [Errno -2] Name or service not known"
+   ]
+  },
+  {
+   "host": "zagorje.by",
+   "adminStatus": 301,
+   "adminBytes": 178,
+   "adminTitle": "301 Moved Permanently",
+   "server": "nginx",
+   "scheme": "https",
+   "indexStatus": 301,
+   "indexBytes": 178,
+   "indexTitle": "301 Moved Permanently"
+  }
+ ]
+}
