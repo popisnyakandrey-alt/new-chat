@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Database, FileWarning, Table2, Rows3, Waypoints, Users } from 'lucide-react'
+import { Database, FileWarning, Table2, Rows3, Waypoints, Users, KeyRound } from 'lucide-react'
 import { target, schema, sampleRows, tablesWithRows, tablesWithSamples } from '@/lib/edoctor'
 import { TableIndex } from './table-index'
 import { SchemaPanel } from './schema-panel'
@@ -9,13 +9,15 @@ import { RowsPanel } from './rows-panel'
 import { PeoplePanel } from './people-panel'
 import { FindingPanel } from './finding-panel'
 import { MethodPanel } from './method-panel'
+import { AccessPanel } from './access-panel'
 import { OracleStrip } from './oracle-strip'
 import { ExportButton } from './export-button'
 
-type Tab = 'finding' | 'people' | 'schema' | 'rows' | 'method'
+type Tab = 'finding' | 'access' | 'people' | 'schema' | 'rows' | 'method'
 
 const TABS: Array<{ id: Tab; label: string; icon: typeof Database }> = [
   { id: 'finding', label: 'Находка', icon: FileWarning },
+  { id: 'access', label: 'Доступ', icon: KeyRound },
   { id: 'people', label: 'Люди', icon: Users },
   { id: 'schema', label: 'Схема', icon: Table2 },
   { id: 'rows', label: 'Строки', icon: Rows3 },
@@ -137,6 +139,8 @@ export function DumpViewer() {
               <FindingPanel />
             </div>
           )}
+
+          {tab === 'access' && <AccessPanel />}
 
           {tab === 'people' && <PeoplePanel />}
 
