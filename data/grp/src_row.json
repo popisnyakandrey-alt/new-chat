@@ -23,5 +23,19 @@
    "probes": 768,
    "errors": 0
   }
+ },
+ "textname:ANS02001_520_1_140": {
+  "mode": "textname",
+  "generatedAt": "2026-12-21T08:46:36Z",
+  "name": "ANS02001",
+  "line": 520,
+  "length": null,
+  "start": 1,
+  "stop": 140,
+  "text": "then ANS00100.wrtj('ERR.SAVE_PREFILING','ANS02001:cUNP='||c$UNP||';n$YEAR='||n$YEAR);raise;\n",
+  "stats": {
+   "probes": 4651,
+   "errors": 26
+  }
  }
 }

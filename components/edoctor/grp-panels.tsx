@@ -712,7 +712,9 @@ export function GrpAppSearchPanel() {
           принадлежит объекту{' '}
           <span className="font-mono text-foreground">ANS02001</span>: в ней{' '}
           <span className="font-mono text-foreground">UNP</span> стоит на позиции 52,{' '}
-          <span className="font-mono text-foreground">YEAR</span> — на 70.
+          <span className="font-mono text-foreground">YEAR</span> — на 70. Строка
+          прочитана целиком — 92 знака за 4 651 пробу, и позиции имён сошлись с
+          прочитанным текстом: это перекрёстная проверка метода.
         </p>
       </Section>
     </div>
