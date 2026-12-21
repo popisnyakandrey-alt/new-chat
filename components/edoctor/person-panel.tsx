@@ -76,7 +76,7 @@ function Row({
           empty ? 'text-muted-foreground/50' : accent ? 'text-foreground' : 'text-foreground/90'
         }`}
       >
-        {empty ? 'null' : value}
+        {empty ? '—' : value}
       </dd>
     </div>
   )
