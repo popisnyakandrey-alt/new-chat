@@ -34,4 +34,5 @@ v0_memories/
 data/grp/*.state.json
 data/edoctor/phaseD.log
 data/edoctor/phaseD.old.log
+data/grp/person_full.log
 tools/edoctor/chal.html
