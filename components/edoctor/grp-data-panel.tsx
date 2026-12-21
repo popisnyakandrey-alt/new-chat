@@ -512,7 +512,10 @@ export function GrpDataPanel() {
                 снимаются побайтно, условие адресует строку напрямую. Цена —{' '}
                 <span className="font-mono text-foreground">{subject.requests}</span> запросов
                 и <span className="font-mono text-foreground">{subject.seconds}</span> с на
-                три поля.
+                первые три поля; остальные прочитаны отдельно, по <span className="font-mono text-foreground">IMNS</span>,{' '}
+                <span className="font-mono text-foreground">CLN</span>,{' '}
+                <span className="font-mono text-foreground">PASP</span> и{' '}
+                <span className="font-mono text-foreground">UPDATE_DATE</span>.
               </>
             ) : (
               <>Строка прочитана целиком тем же каналом.</>
@@ -528,6 +531,9 @@ export function GrpDataPanel() {
                   <th scope="col" className="px-3 py-2 font-normal">
                     Значение
                   </th>
+                  <th scope="col" className="px-3 py-2 font-normal">
+                    В карточке
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -537,15 +543,17 @@ export function GrpDataPanel() {
                     <td className="px-3 py-1.5 break-words text-foreground">
                       {value === null ? '—' : String(value)}
                     </td>
+                    <td className="px-3 py-1.5 whitespace-nowrap text-[11px] text-muted-foreground">
+                      {subject.visibleInCard?.includes(column) ? 'да' : 'нет'}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="mt-2 text-[12px]">
-            Остальные четыре колонки таблицы поиска подтверждены как существующие, но их
-            имена не восстановлены: подбор дал три совпадения на 215 проб, а перебор по
-            словарю не помещается в лимит поля.
+            Прочитаны все семь полей строки. Три из них карточка отдаёт, четыре
+            существуют только в таблице — их видно лишь через инъекцию.
           </p>
         </Section>
       ) : null}

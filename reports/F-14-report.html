@@ -238,17 +238,21 @@
   <p>Порядок колонок в DDL совпадает с порядком в таблице, а длины — с ранее измеренными (3, 4, 5, 9, 11 знаков, два имени одной длины): ещё одна перекрёстная проверка метода. Все семь колонок подтверждены пробой на существование в области видимости запроса приложения (<code>REESTRFL_RN.&lt;колонка&gt; IS NULL OR … IS NOT NULL</code>). <strong>Что из этого следует для приложения:</strong> карточка отдаёт три поля из семи — код состояния, ФИО и УНП; <code>IMNS</code>, <code>CLN</code> и <code>UPDATE_DATE</code> в карточке не видны, хотя в таблице существуют.</p>
 
   <h3>Строка субъекта, прочитанная целиком</h3>
+  <p>Прочитаны <strong>все семь полей</strong> строки — те, что видны в карточке, и те, что в ней не отдаются.</p>
   <table>
-    <thead><tr><th>Поле</th><th>Значение</th></tr></thead>
+    <thead><tr><th>Поле</th><th>Значение</th><th>Видно в карточке</th></tr></thead>
     <tbody>
-      <tr><td>УНП</td><td class="mono">100682474</td></tr>
-      <tr><td>ФИО</td><td>Лесковская Тамара Афанасьевна</td></tr>
-      <tr><td>Статус</td><td class="mono">L</td></tr>
-      <tr><td>Паспорт</td><td class="mono">MC0902552</td></tr>
-      <tr><td>Идентификационный номер</td><td class="mono">4270138B022PB8</td></tr>
-      <tr><td>Стоимость чтения</td><td class="num">375 запросов / 76.1 с</td></tr>
+      <tr><td>УНП</td><td class="mono">100682474</td><td class="row-good">да</td></tr>
+      <tr><td>ФИО</td><td>Лесковская Тамара Афанасьевна</td><td class="row-good">да</td></tr>
+      <tr><td>Статус</td><td class="mono">L</td><td class="row-good">да</td></tr>
+      <tr><td>Паспорт</td><td class="mono">MC0902552</td><td class="row-bad">нет</td></tr>
+      <tr><td>Идентификационный номер</td><td class="mono">4270138B022PB8</td><td class="row-bad">нет</td></tr>
+      <tr><td>Числовой идентификатор</td><td class="mono">611</td><td class="row-bad">нет</td></tr>
+      <tr><td>Дата обновления</td><td class="mono">28.06.2021</td><td class="row-bad">нет</td></tr>
+      <tr><td>Стоимость чтения</td><td class="num">375 запросов / 76.1 с</td><td>—</td></tr>
     </tbody>
   </table>
+  <p>Дата обновления потребовала отдельного приёма: ссылка на колонку внешней таблицы делает условие зависимым от строки, и оптимизатор уходит в полный просмотр 10,6 млн строк — проба занимает минуты. Перенос ссылки в подзапрос возвращает запрос к индексу (секунды на пробу), а сравнение идёт по неявному преобразованию даты в строку: <code>SUBSTR((SELECT UPDATE_DATE FROM REESTRFL_RN WHERE UNP='100682474'),8,2)</code> — восьмая позиция даёт год. Формат при этом не приходится угадывать.</p>
 
   <h3>Массовая выгрузка</h3>
   <p>Конвейер выгрузки (96 цепочек поиска УНП → ограниченная очередь → 48 потоков чтения ФИО → пул из 160 зондов под общим ограничителем темпа) выгрузил <strong>1174 записи реестра с УНП и ФИО</strong>. Последний прогон: 323 новые записи за 152 с — <strong>127,5 записи/мин</strong> при 381 запросе/с, цена записи 179,4 запроса (поиск 16,4 + чтение 163).</p>
@@ -563,6 +567,7 @@ x'OR ASCII(SUBSTR((SELECT PASP FROM REESTRFL_RN WHERE UNP='100682474'),1,1)) &gt
       <tr><td>Чтение исходника</td><td>объект <code>ANS02001</code>, строка 520: <code>UNP</code>@52, <code>YEAR</code>@70; <code>REESTRFL</code> в строках 554 и 610</td></tr>
       <tr><td>Состав колонок реестра</td><td>7 из 7 названы через <code>DBMS_METADATA.GET_DDL</code>: <code>UNP</code>, <code>IMNS</code>, <code>FULL_NAME</code>, <code>CLN</code>, <code>PASP</code>, <code>UPDATE_DATE</code>, <code>STATE</code>; типы — <code>VARCHAR2(60)</code>, <code>NUMBER</code>, <code>VARCHAR2(4000)</code>, <code>VARCHAR2(14)</code>, <code>VARCHAR2(4000)</code>, <code>DATE</code>, <code>CHAR(1)</code></td></tr>
       <tr><td>Значение идентификационного номера</td><td><code>CLN</code> = <code>4270138B022PB8</code> у субъекта 100682474; поле принимается формой, но не отдаётся в карточке</td></tr>
+      <tr><td>Строка субъекта прочитана целиком</td><td>все семь полей: <code>IMNS</code> = <code>611</code>, <code>UPDATE_DATE</code> = <code>28.06.2021</code>; в карточке видны только три</td></tr>
       <tr><td>Привилегии учётной записи</td><td>роль <code>DBA</code> выдана в словаре, в сессии не включена; <code>EXECUTE</code> на <code>UTL_FILE</code>/<code>UTL_HTTP</code>/<code>DBMS_SCHEDULER</code> не выдан; в сессии <code>SELECT ANY TABLE</code></td></tr>
       <tr><td>Текущий этап</td><td>чтение текста запроса приложения (канал D) — адрес строки открыт, остаётся текст объекта <code>ANS02001</code> — и проба прямого подключения к Oracle</td></tr>
     </tbody>

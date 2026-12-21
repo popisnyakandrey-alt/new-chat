@@ -248,6 +248,10 @@ export type GrpSubjectDoc = {
   aggregates?: Record<string, number>
   requests?: number
   seconds?: number
+  elapsed?: number
+  complete?: boolean
+  visibleInCard?: string[]
+  note?: string
 }
 
 export type GrpSchemaTable = {
