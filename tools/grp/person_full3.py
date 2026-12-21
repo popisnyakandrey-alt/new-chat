@@ -44,7 +44,10 @@ MAX = 100
 SCOPE_COLUMNS = ['UNP', 'FULL_NAME', 'STATE', 'PASP', 'CLN', 'IMNS', 'UPDATE_DATE']
 
 # таблицы декларации: ключ — CLN субъекта
-KEYS = {'TNS04001': 'CUNPF=UNP'}
+KEYS = {'TNS04001': 'CUNPF=UNP',
+        'DECLARATION': 'UNP=UNP AND ROWNUM=1',
+        'DECLARATION_SAVE': 'UNP=UNP AND ROWNUM=1',
+        'DECLARATION_SAVE2018': 'UNP=UNP AND ROWNUM=1'}
 DECL_TABLES = ['TNS04001', 'TNS04004', 'NRZ04001', 'NRZ04004', 'MNS04001',
                 'WNS04001', 'TNS04011', 'TNS04004_CRT', 'TNS04001_CRT']
 
@@ -166,6 +169,18 @@ def main():
     result = {'unp': UNP, 'fio': FIO,
               'generatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
               'registry': {}, 'declarations': {}}
+    # предыдущие прогоны сохраняем: каждый запуск дополняет общий дамп
+    if os.path.exists(OUTPATH):
+        try:
+            with open(OUTPATH, encoding='utf-8') as fh:
+                old = json.load(fh)
+            result['registry'].update(old.get('registry') or {})
+            for name, fields in (old.get('declarations') or {}).items():
+                result['declarations'].setdefault(name, {}).update(fields)
+            result['requests'] = old.get('requests', 0)
+            result['seconds'] = old.get('seconds', 0)
+        except Exception:
+            pass
 
     # --- 1. строка реестра: напрямую из области видимости ------------------
     log('реестр REESTRFL_RN — чтение колонок из области видимости запроса')
@@ -247,8 +262,8 @@ def main():
             with open(OUTPATH, 'w', encoding='utf-8') as fh:
                 json.dump(result, fh, ensure_ascii=False, indent=1)
 
-    result['requests'] = pa.STATS['requests']
-    result['seconds'] = round(time.time() - started, 1)
+    result['requests'] = result.get('requests', 0) + pa.STATS['requests']
+    result['seconds'] = round(result.get('seconds', 0) + time.time() - started, 1)
     with open(OUTPATH, 'w', encoding='utf-8') as fh:
         json.dump(result, fh, ensure_ascii=False, indent=1)
     log('запросов: %d  время: %.1f s  записано: %s'

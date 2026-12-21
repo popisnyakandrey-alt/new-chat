@@ -28,7 +28,7 @@ const FIELD_LABEL: Record<string, string> = {
   DOP: 'Дата операции',
   NPU00003: 'Код показателя',
   VPADRES: 'Адрес',
-  CTPL: 'Способ подачи',
+  CTPL: 'Тип плательщика',
   XMLADR: 'Адрес (XML)',
   XMLPASP: 'Паспорт (XML)',
   CUNPF: 'УНП в реестре',
@@ -51,6 +51,7 @@ const REGISTRY_LABEL: Record<string, string> = {
 /** Значения дочитываются побайтно; «?» — байт, который не удалось прочитать. */
 function clean(value: string | null | undefined): string | null {
   if (value === null || value === undefined) return null
+  if (value.startsWith('<время вышло') || value.startsWith('<ошибка')) return null
   return value.replace(/\?+$/, '')
 }
 
@@ -160,7 +161,8 @@ export function GrpPersonPanel() {
             паспорт продублированы в XML-полях той же строки. Проверены все 17 таблиц
             схемы с колонкой контакта (MNS04001 и копии, NRZ04001, NRZ04004, TNS04001,
             TNS04004 и архивы, TNS04011 и варианты, WNS04001) — строка субъекта есть
-            только в TNS04001.
+            только в TNS04001. Колонка e-mail есть лишь в DECLARATION, но у субъекта
+            там строк нет.
           </span>
         </p>
         {xmlRows.length > 0 && (
