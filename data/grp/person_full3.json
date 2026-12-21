@@ -26,10 +26,10 @@
    "CLN": "4270138B022PB8",
    "CUNPF": "100682474",
    "XMLADR": "<время вышло>",
-   "XMLPASP": "<время вышло>",
+   "XMLPASP": "<PSP><CVDOC>01</CVDOC><CLN>4270138B022PB8</CLN><VNOM>MC09025",
    "NNS04001": "-281227401"
   }
  },
- "requests": 2027,
- "seconds": 5168.4
+ "requests": 2671,
+ "seconds": 17019.5
 }
