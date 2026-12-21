@@ -1,5 +1,17 @@
 import { useState } from 'react'
-import { appSearch, finding, matrix, matrixMismatches, people, privileges, probeBodies, sourceQuery, speed } from '@/lib/grp'
+import {
+  appSearch,
+  finding,
+  matrix,
+  matrixMismatches,
+  people,
+  privileges,
+  probeBodies,
+  schemaTableRows,
+  schemaTables,
+  sourceQuery,
+  speed,
+} from '@/lib/grp'
 
 function Section({
   title,
@@ -462,7 +474,7 @@ export function GrpMethodPanel() {
     [
       'C',
       'Разведка словаря',
-      'Доступность представлений проверяется подстановкой имени представления в условие: несуществующее имя роняет SQL (ORA-00904), существующее даёт валидный запрос. Так найдены USER_TABLES, USER_TAB_COLUMNS и другие.',
+      'Доступность представлений проверяется подстановкой имени представления в условие: несуществующее имя роняет SQL (ORA-00904), существующее даёт валидный запрос. Так найдены USER_TABLES, USER_TAB_COLUMNS и другие. Позже уточнено: закрыты не представления, а отдельные атрибуты — TABLE_ID и OBJECT_ID не читаются, тогда как TABLE_NAME и COLUMN_NAME в ALL_TAB_COLS отдают значения, и имя колонки проверяется точным условием.',
     ],
     [
       'D',
@@ -477,7 +489,7 @@ export function GrpMethodPanel() {
     [
       'F',
       'Оценка объёма',
-      'Таблица поиска найдена по единственной колонке FULL_NAME: REESTRFL_RN, 10 598 420 строк и 7 колонок. Счётчики по таблицам реестра дают масштаб выборки; извлечение имён и колонок идёт тем же каналом и ограничено лимитом длины payload. Имена таблиц недостижимы (ROWNUM>1 строк не возвращает), поэтому форма схемы снята распределением по первой букве имени — сумма даёт все 62 таблицы.',
+      'Таблица поиска найдена по единственной колонке FULL_NAME: REESTRFL_RN, 10 598 420 строк и 7 колонок. Счётчики по таблицам реестра дают масштаб выборки. Прежний вывод об недостижимости имён таблиц снят: имя не читается посимвольно (адрес не помещается в лимит поля), но проверяется на существование, и по словарю перечисляется полный инвентарь.',
     ],
     [
       'G',
@@ -488,6 +500,11 @@ export function GrpMethodPanel() {
       'H',
       'Чтение исходников',
       'Текст приложения лежит в USER_SOURCE и читается тем же каналом: условие подставляется в значение поля, а различие ответов даёт один бит. Строка собирается посимвольно (TEXT — тип LONG, поэтому работает только двухаргументный SUBSTR и скалярный подзапрос с ROWNUM), а локатором служит проверка вхождения имени. Так найдены строки запроса 514, 520, 574 и 580 и подтверждены имена колонок PASP, UNP, CODE, YEAR, DOC, ADR, FIO и REG.',
+    ],
+    [
+      'I',
+      'Инвентарь схемы',
+      `Имена таблиц перечисляются обходом префиксов по словарю: условие проверяет попадание имени в диапазон [P+c, P+c+1), где c — очередной символ, поэтому диапазон упорядочен и каждый символ находится перебором алфавита. Перечислено ${schemaTables.count} таблиц, счётчики колонок и строк сняты делением отрезка пополам, состав колонок прочитан из DDL: кавычки локализуются кодом символа, участки между ними читаются посимвольно, а внутри участка знак сначала определяется по диапазону и потом уточняется делением пополам.`,
     ],
   ]
   return (
@@ -524,6 +541,9 @@ export function GrpMethodPanel() {
           <li className="text-foreground">tools/grp/report_people.py — сборка данных раздела «Выгрузка» из выгрузки и итога прогона</li>
           <li className="text-foreground">tools/grp/src_read.py — чтение строк USER_SOURCE через булев канал (TEXT — тип LONG, скалярный подзапрос с ROWNUM)</li>
           <li className="text-foreground">tools/grp/src_pos.py — позиция имени колонки в строке запроса: двоичный поиск по INSTR</li>
+          <li className="text-foreground">tools/grp/meta_tables.py — перечисление таблиц по словарю: обход префиксов с проверкой диапазона имён</li>
+          <li className="text-foreground">tools/grp/schema_profile.py — счётчики колонок и строк по каждой таблице</li>
+          <li className="text-foreground">tools/grp/tab_ddl_cols.py — состав колонок из DDL: локализация кавычек и посимвольное чтение</li>
         </ul>
       </Section>
     </div>
@@ -1037,6 +1057,103 @@ export function GrpSpeedPanel() {
           раздельные бюджеты темпа: поиск {speed.pipeline.budgetSplit.search}%, чтение{' '}
           {speed.pipeline.budgetSplit.read}%
         </p>
+      </Section>
+    </div>
+  )
+}
+
+const PII_MARKERS: Array<[string, string]> = [
+  ['UNP', 'идентификатор субъекта'],
+  ['FULL_NAME', 'ФИО'],
+  ['PASP', 'паспортные данные'],
+  ['CLN', 'идентификационный номер'],
+]
+
+export function GrpTablesPanel() {
+  const [filter, setFilter] = useState('')
+  const rows = schemaTableRows()
+  const query = filter.trim().toUpperCase()
+  const visible = query ? rows.filter((row) => row.name.includes(query)) : rows
+
+  const columnsTotal = rows.reduce((sum, row) => sum + (row.columns ?? 0), 0)
+  const rowsTotal = rows.reduce((sum, row) => sum + (row.rows ?? 0), 0)
+  const measured = rows.filter((row) => row.rows !== null).length
+  const withColumns = rows.filter((row) => row.identifiers.length > 0).length
+
+  return (
+    <div className="max-w-5xl space-y-4 font-sans text-[13px] leading-relaxed text-muted-foreground">
+      <Section title="Инвентарь схемы">
+        <Defs
+          rows={[
+            ['Таблиц перечислено', String(schemaTables.count)],
+            ['Колонок суммарно', columnsTotal ? columnsTotal.toLocaleString('ru-RU') : '—'],
+            ['Строк в измеренных таблицах', rowsTotal ? rowsTotal.toLocaleString('ru-RU') : '—'],
+            ['Таблиц с объёмом', `${measured} из ${rows.length}`],
+            ['Таблиц с составом колонок', `${withColumns} из ${rows.length}`],
+          ]}
+        />
+        <p className="mt-2">
+          Имена таблиц получены перебором префиксов через слепой канал: условие
+          проверяет попадание имени в диапазон <span className="font-mono">[P+c, P+c+1)</span>, а
+          каждый символ проверяется отдельной пробой. Счётчики строк и колонок сняты
+          тем же каналом делением отрезка пополам.
+        </p>
+      </Section>
+
+      <Section title="Фильтр">
+        <input
+          type="search"
+          value={filter}
+          onChange={(event) => setFilter(event.target.value)}
+          placeholder="имя таблицы, например REESTRFL"
+          aria-label="Фильтр по имени таблицы"
+          className="w-full max-w-sm rounded-md border border-border bg-background px-3 py-1.5 font-mono text-[12px] text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+        />
+        <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+          показано {visible.length} из {rows.length}
+        </p>
+      </Section>
+
+      <Section title="Таблицы">
+        <ul className="divide-y divide-border/60">
+          {visible.map((row) => (
+            <li key={row.name} className="py-2">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-mono text-[12px] text-foreground">{row.name}</span>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  колонок {row.columns ?? '—'} · строк{' '}
+                  {row.rows !== null ? row.rows.toLocaleString('ru-RU') : '—'}
+                </span>
+              </div>
+              {row.identifiers.length ? (
+                <ul className="mt-1 flex flex-wrap gap-1">
+                  {row.identifiers.map((identifier) => {
+                    const marker = PII_MARKERS.find(([key]) => key === identifier)
+                    return (
+                      <li
+                        key={identifier}
+                        title={marker ? marker[1] : undefined}
+                        className={`rounded-sm px-1.5 py-0.5 font-mono text-[11px] ${
+                          marker
+                            ? 'bg-critical-dim/40 text-critical'
+                            : 'bg-accent/40 text-foreground'
+                        }`}
+                      >
+                        {identifier}
+                        {row.types[identifier] ? (
+                          <span className="text-muted-foreground"> {row.types[identifier]}</span>
+                        ) : null}
+                      </li>
+                    )
+                  })}
+                </ul>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+        {!visible.length ? (
+          <p className="font-mono text-[12px]">таблиц по фильтру нет</p>
+        ) : null}
       </Section>
     </div>
   )

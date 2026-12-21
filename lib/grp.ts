@@ -15,6 +15,9 @@ import appSearchRaw from '@/data/grp/app_search.json'
 import sourceQueryRaw from '@/data/grp/source_query.json'
 import registryColumnsRaw from '@/data/grp/registry_columns.json'
 import privilegesRaw from '@/data/grp/privileges.json'
+import schemaTablesRaw from '@/data/grp/schema_tables.json'
+import schemaProfileRaw from '@/data/grp/schema_profile.json'
+import schemaColumnsRaw from '@/data/grp/schema_columns.json'
 
 export type GrpVector = {
   dto: string
@@ -440,6 +443,38 @@ export type GrpSourceQueryDoc = {
   lines: GrpSourceLine[]
 }
 
+export type GrpSchemaTablesDoc = {
+  generatedAt: string
+  count: number
+  tables: string[]
+}
+
+export type GrpSchemaTableProfile = {
+  columns: number | null
+  rows: number | null
+}
+
+export type GrpSchemaProfileDoc = {
+  generatedAt: string
+  tables: Record<string, GrpSchemaTableProfile>
+}
+
+export type GrpSchemaColumnSet = {
+  quotes?: number
+  identifiers: string[]
+  types?: Record<string, string>
+}
+
+export type GrpSchemaColumnsDoc = Record<string, GrpSchemaColumnSet>
+
+export type GrpSchemaTableRow = {
+  name: string
+  columns: number | null
+  rows: number | null
+  identifiers: string[]
+  types: Record<string, string>
+}
+
 export const finding = findpersonRaw as GrpFinding
 export const matrix = matrixRaw as MatrixDoc
 export const probeBodies = bodiesRaw as ProbeBodiesDoc
@@ -457,6 +492,33 @@ export const registryColumns = registryColumnsRaw as GrpRegistryColumnsDoc
 export const privileges = privilegesRaw as GrpPrivilegesDoc
 export const appSearch = appSearchRaw as GrpAppSearchDoc
 export const sourceQuery = sourceQueryRaw as GrpSourceQueryDoc
+export const schemaTables = schemaTablesRaw as GrpSchemaTablesDoc
+export const schemaProfile = schemaProfileRaw as GrpSchemaProfileDoc
+export const schemaColumns = schemaColumnsRaw as GrpSchemaColumnsDoc
+
+export function schemaTableRows(): GrpSchemaTableRow[] {
+  const profiles = schemaProfile.tables ?? {}
+  const columnSets = schemaColumns ?? {}
+  const names = new Set<string>([
+    ...schemaTables.tables,
+    ...Object.keys(profiles),
+    ...Object.keys(columnSets),
+  ])
+  return [...names]
+    .sort()
+    .map((name) => {
+      const profile = profiles[name]
+      const columnSet = columnSets[name]
+      return {
+        name,
+        columns: profile?.columns ?? null,
+        rows: profile?.rows ?? null,
+        identifiers: columnSet?.identifiers ?? [],
+        types: columnSet?.types ?? {},
+      }
+    })
+    .sort((a, b) => (b.rows ?? -1) - (a.rows ?? -1) || a.name.localeCompare(b.name))
+}
 
 export function inventoryRows(): Array<{
   name: string

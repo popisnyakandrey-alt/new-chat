@@ -27,6 +27,7 @@ import {
   GrpPeoplePanel,
   GrpSchemaPanel,
   GrpSpeedPanel,
+  GrpTablesPanel,
 } from './grp-panels'
 
 type Tab =
@@ -40,6 +41,7 @@ type Tab =
   | 'people'
   | 'speed'
   | 'app'
+  | 'tables'
   | 'method'
 
 const TABS: Array<{ id: Tab; label: string; icon: typeof Table2 }> = [
@@ -53,6 +55,7 @@ const TABS: Array<{ id: Tab; label: string; icon: typeof Table2 }> = [
   { id: 'people', label: 'Выгрузка', icon: Users },
   { id: 'speed', label: 'Темп', icon: Gauge },
   { id: 'app', label: 'Приложение', icon: Search },
+  { id: 'tables', label: 'Таблицы', icon: ListChecks },
   { id: 'method', label: 'Метод', icon: Waypoints },
 ]
 
@@ -95,6 +98,7 @@ export function GrpView() {
       {tab === 'people' && <GrpPeoplePanel />}
       {tab === 'speed' && <GrpSpeedPanel />}
       {tab === 'app' && <GrpAppSearchPanel />}
+      {tab === 'tables' && <GrpTablesPanel />}
       {tab === 'method' && <GrpMethodPanel />}
 
       <p className="mt-6 border-t border-border pt-3 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
