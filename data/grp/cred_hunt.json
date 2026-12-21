@@ -1,0 +1,22 @@
+{
+ "задание: есть признак «PROCEDURE»": false,
+ "задание: есть признак «BEGIN»": false,
+ "задание: есть признак «@» (DSN)": false,
+ "задание: есть признак «1521»": false,
+ "задание: есть признак «USER»": false,
+ "задание: есть признак «PASSWORD»": false,
+ "задание: есть признак «SELECT»": false,
+ "задание: есть признак «SYSDBA»": false,
+ "задание: есть «EXTERNAL» (тип)": false,
+ "ссылки БД: есть": false,
+ "ссылки БД: есть «@»": false,
+ "ссылки БД: есть «PASSWORD»": false,
+ "внешние учётные данные: есть": false,
+ "исходники: «jdbc»": true,
+ "исходники: «password»": true,
+ "исходники: «1521»": false,
+ "исходники: «DBMS_SCHEDULER»": true,
+ "исходники: «IDENTIFIED BY»": false,
+ "исходники: «SYS_CONTEXT»": true,
+ "исходники: «DBMS_XMLGEN»": true
+}

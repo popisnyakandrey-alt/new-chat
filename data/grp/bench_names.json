@@ -1,0 +1,53 @@
+{
+ "generatedAt": "2026-12-21T15:48:06Z",
+ "cases": [
+  {
+   "name": "dict-glob",
+   "cond": "EXISTS(SELECT 1 FROM USER_TAB_COLS WHERE INSTR(COLUMN_NAME,'ID')=1)",
+   "condBytes": 67,
+   "payloadBytes": 74,
+   "anchored": true,
+   "value": true,
+   "latencySec": 1.099,
+   "threads": 16,
+   "rps": 25.1,
+   "spanSec": 0.637
+  },
+  {
+   "name": "dict-table",
+   "cond": "EXISTS(SELECT 1 FROM USER_TAB_COLS WHERE TABLE_NAME='DECLARATION' AND COLUMN_NAME='UNP')",
+   "condBytes": 88,
+   "payloadBytes": 95,
+   "anchored": false,
+   "value": true,
+   "latencySec": 1.439,
+   "threads": 16,
+   "rps": 5.07,
+   "spanSec": 3.155
+  },
+  {
+   "name": "ddl-char",
+   "cond": "ASCII(SUBSTR((SELECT DBMS_METADATA.GET_DDL('TABLE','DECLARATION') FROM DUAL),120))=65",
+   "condBytes": 85,
+   "payloadBytes": 92,
+   "anchored": false,
+   "value": false,
+   "latencySec": 1.61,
+   "threads": 16,
+   "rps": 4.78,
+   "spanSec": 3.346
+  },
+  {
+   "name": "ddl-instr",
+   "cond": "INSTR((SELECT DBMS_METADATA.GET_DDL('TABLE','DECLARATION') FROM DUAL),'\"UNP\"')!=0",
+   "condBytes": 81,
+   "payloadBytes": 88,
+   "anchored": false,
+   "value": true,
+   "latencySec": 1.531,
+   "threads": 16,
+   "rps": 4.73,
+   "spanSec": 3.383
+  }
+ ]
+}

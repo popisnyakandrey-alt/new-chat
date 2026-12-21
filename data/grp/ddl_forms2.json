@@ -1,0 +1,142 @@
+[
+ {
+  "cond": "1=1",
+  "payloadBytes": 22,
+  "status": 200,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.571,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]",
+  "name": "true"
+ },
+ {
+  "cond": "1=0",
+  "payloadBytes": 22,
+  "status": 200,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.196,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "false"
+ },
+ {
+  "cond": "ASCII(DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),1)) BETWEEN 32 AND 126",
+  "payloadBytes": 108,
+  "status": 200,
+  "bytes": 200,
+  "ok": false,
+  "sec": 0.198,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"Возникли сложности при поиске! Попробуйте позже повторить запрос.\"],0,7]",
+  "name": "lob_ascii_pos1"
+ },
+ {
+  "cond": "ASCII(DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),3))=67",
+  "payloadBytes": 92,
+  "status": 200,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.246,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "lob_ascii_pos3"
+ },
+ {
+  "cond": "ASCII(DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),4))=82",
+  "payloadBytes": 92,
+  "status": 200,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.209,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "lob_ascii_pos4"
+ },
+ {
+  "cond": "DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),1,20)='  CREATE TABLE \"API'",
+  "payloadBytes": 107,
+  "status": 200,
+  "bytes": 200,
+  "ok": false,
+  "sec": 0.195,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"Возникли сложности при поиске! Попробуйте позже повторить запрос.\"],0,7]",
+  "name": "lob_substr20"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'REESTRFL') BETWEEN 1 AND 99",
+  "payloadBytes": 98,
+  "status": 200,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.228,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]",
+  "name": "instr_cblob"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'ZZZZZZ') BETWEEN 1 AND 99",
+  "payloadBytes": 96,
+  "status": 200,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.218,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "instr_cblob_zero"
+ },
+ {
+  "cond": "LENGTH(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN')) BETWEEN 100 AND 99999",
+  "payloadBytes": 93,
+  "status": 200,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.22,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]",
+  "name": "len_cblob"
+ },
+ {
+  "cond": "ASCII(DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),2))=32",
+  "payloadBytes": 92,
+  "status": 200,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.208,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "lob_pos2_space"
+ },
+ {
+  "cond": "1=1",
+  "payloadBytes": 99,
+  "status": 200,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.195,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]",
+  "name": "limit_99"
+ },
+ {
+  "cond": "1=1",
+  "payloadBytes": 100,
+  "status": 200,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.192,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]",
+  "name": "limit_100"
+ },
+ {
+  "cond": "1=1",
+  "payloadBytes": 101,
+  "status": 200,
+  "bytes": 200,
+  "ok": false,
+  "sec": 0.196,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"Возникли сложности при поиске! Попробуйте позже повторить запрос.\"],0,7]",
+  "name": "limit_101"
+ },
+ {
+  "cond": "1=1",
+  "payloadBytes": 110,
+  "status": 200,
+  "bytes": 200,
+  "ok": false,
+  "sec": 0.195,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"Возникли сложности при поиске! Попробуйте позже повторить запрос.\"],0,7]",
+  "name": "limit_110"
+ }
+]

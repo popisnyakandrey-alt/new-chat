@@ -1,0 +1,21 @@
+{
+ "generatedAt": "2026-12-21T16:40:22Z",
+ "tables": {
+  "REESTRFL_RN": {
+   "names": [
+    "UNP",
+    "IMNS",
+    "FULL_NAME",
+    "CLN",
+    "PASP",
+    "UPDATE_DATE",
+    "STATE"
+   ],
+   "cols": 7,
+   "complete": true,
+   "quotes": 20,
+   "quotePairs": 7,
+   "headerOk": true
+  }
+ }
+}

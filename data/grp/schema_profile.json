@@ -1,0 +1,253 @@
+{
+ "generatedAt": "2026-12-21",
+ "tables": {
+  "REESTRFL_RN": {
+   "columns": 7,
+   "rows": 10598420
+  },
+  "DECLARATION": {
+   "columns": 28,
+   "rows": 12147
+  },
+  "DVOINIKI_ALL": {
+   "columns": 3,
+   "rows": 328
+  },
+  "EXPORT000087": {
+   "columns": 95,
+   "rows": 291
+  },
+  "WNS04001": {
+   "columns": 99,
+   "rows": 0
+  },
+  "DBEXPERT_PLAN1": {
+   "columns": 29,
+   "rows": 0
+  },
+  "DECLARATION_SAVE": {
+   "columns": 28,
+   "rows": 1
+  },
+  "DECLARATION_SAVE2018": {
+   "columns": 27,
+   "rows": 19
+  },
+  "DVOINIKI_ALL_1": {
+   "columns": 8,
+   "rows": 568
+  },
+  "DVOINIKI_ALL_2": {
+   "columns": 8,
+   "rows": 2
+  },
+  "DVOINIKI_ALL_20110822": {
+   "columns": 7,
+   "rows": 4
+  },
+  "DVOINIKI_ALL_3": {
+   "columns": 8,
+   "rows": 0
+  },
+  "DVOINIKI_ALL_20120116": {
+   "columns": 7,
+   "rows": 4
+  },
+  "LIST_UNP": {
+   "columns": 1,
+   "rows": 79
+  },
+  "JSESSIONS": {
+   "columns": 7,
+   "rows": 0
+  },
+  "LOG": {
+   "columns": 3,
+   "rows": 29
+  },
+  "LOG_BLOB": {
+   "columns": 2,
+   "rows": 0
+  },
+  "MNS04001": {
+   "columns": 101,
+   "rows": 1733543
+  },
+  "MNS04001_COPY": {
+   "columns": 101,
+   "rows": 1613704
+  },
+  "MNS04001_CRT": {
+   "columns": 93,
+   "rows": 77
+  },
+  "MNS04001_OLD_20240610": {
+   "columns": 2,
+   "rows": 1648694
+  },
+  "MNS04001_TMP": {
+   "columns": 94,
+   "rows": 334
+  },
+  "MNS04005": {
+   "columns": 16,
+   "rows": 9165882
+  },
+  "MNS04005_CRT": {
+   "columns": 16,
+   "rows": 374
+  },
+  "MNS_NET_SCF": {
+   "columns": 1,
+   "rows": 110
+  },
+  "MNS_NET_SCF_ALL": {
+   "columns": 101,
+   "rows": 110
+  },
+  "MNS_WORK_150_20240611": {
+   "columns": 101,
+   "rows": 144982
+  },
+  "NGLAV1": {
+   "columns": 3,
+   "rows": 6
+  },
+  "NRZ04001": {
+   "columns": 94,
+   "rows": 1
+  },
+  "NRZ04004": {
+   "columns": 41,
+   "rows": 1
+  },
+  "OPEN_STAT": {
+   "columns": 2,
+   "rows": 493
+  },
+  "OPEN_STAT_IP": {
+   "columns": 3,
+   "rows": 280096
+  },
+  "PLAN_TABLE": {
+   "columns": 36,
+   "rows": 0
+  },
+  "QUEST_SL_TEMP_EXPLAIN1": {
+   "columns": 36,
+   "rows": 52
+  },
+  "REESTRFL_REM": {
+   "columns": 55,
+   "rows": 71267
+  },
+  "REESTRFL_REM_NULL": {
+   "columns": 55,
+   "rows": 478
+  },
+  "TEMP_260519": {
+   "columns": 1,
+   "rows": 0
+  },
+  "TNS04001": {
+   "columns": 99,
+   "rows": 14199877
+  },
+  "TNS04004": {
+   "columns": 46,
+   "rows": 18643730
+  },
+  "TNS04004_CHETA_01_08": {
+   "columns": 45,
+   "rows": 1405
+  },
+  "TNS04004_CRT": {
+   "columns": 41,
+   "rows": 2990
+  },
+  "TNS04005": {
+   "columns": 16,
+   "rows": 72253785
+  },
+  "TNS04006": {
+   "columns": 33,
+   "rows": 1490
+  },
+  "TNS04006_20200421": {
+   "columns": 33,
+   "rows": 1193
+  },
+  "TNS04007": {
+   "columns": 28,
+   "rows": 14009
+  },
+  "TNS04007_20200421": {
+   "columns": 28,
+   "rows": 10464
+  },
+  "TNS04011": {
+   "columns": 102,
+   "rows": 12589063
+  },
+  "TNS04011_VOST": {
+   "columns": 94,
+   "rows": 0
+  },
+  "TNS04011_VOST1": {
+   "columns": 94,
+   "rows": 0
+  },
+  "TNS04011_VOST2": {
+   "columns": 94,
+   "rows": 0
+  },
+  "TNS11001": {
+   "columns": 70,
+   "rows": 6782
+  },
+  "TPU01012": {
+   "columns": 24,
+   "rows": 3076
+  },
+  "TPU11010": {
+   "columns": 19,
+   "rows": 200000000
+  },
+  "TPU11010_OPEN": {
+   "columns": 19,
+   "rows": 10400591
+  },
+  "TSI00100": {
+   "columns": 22,
+   "rows": 1324948
+  },
+  "TSI00100_20191009": {
+   "columns": 22,
+   "rows": 1053939
+  },
+  "TSI00100_CRT": {
+   "columns": 22,
+   "rows": 54231
+  },
+  "T_UNP": {
+   "columns": 2,
+   "rows": 2
+  },
+  "T__00003": {
+   "columns": 17,
+   "rows": 0
+  },
+  "T__00009": {
+   "columns": 2,
+   "rows": 85
+  },
+  "WORK_MNS_20240610": {
+   "columns": 2,
+   "rows": 1647022
+  },
+  "WORK_NSI": {
+   "columns": 22,
+   "rows": 93
+  }
+ }
+}

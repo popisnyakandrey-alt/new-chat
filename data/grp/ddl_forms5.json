@@ -1,0 +1,122 @@
+[
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'C',1)=1",
+  "payloadBytes": 78,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.594,
+  "name": "instr_C_le1"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'C',1) BETWEEN 1 AND 2",
+  "payloadBytes": 92,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.206,
+  "name": "instr_C_le2"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'C',1) BETWEEN 1 AND 4",
+  "payloadBytes": 92,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.243,
+  "name": "instr_C_le4"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'C',1) BETWEEN 1 AND 6",
+  "payloadBytes": 92,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.22,
+  "name": "instr_C_le6"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'R',1) BETWEEN 1 AND 8",
+  "payloadBytes": 92,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.219,
+  "name": "instr_R_le8"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'R',1) BETWEEN 1 AND 9",
+  "payloadBytes": 92,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.219,
+  "name": "instr_R_le9"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'A',1) BETWEEN 1 AND 12",
+  "payloadBytes": 93,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.218,
+  "name": "instr_A_le12"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'A',1) BETWEEN 1 AND 13",
+  "payloadBytes": 93,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.245,
+  "name": "instr_A_le13"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'\"',1) BETWEEN 1 AND 20",
+  "payloadBytes": 93,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.222,
+  "name": "instr_quote_le20"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'\"',1) BETWEEN 1 AND 24",
+  "payloadBytes": 93,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.221,
+  "name": "instr_quote_le24"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'\"',1) BETWEEN 1 AND 28",
+  "payloadBytes": 93,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.221,
+  "name": "instr_quote_le28"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'\"IMNS\"') BETWEEN 1 AND 60",
+  "payloadBytes": 96,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.208,
+  "name": "instr_IMNS_le60"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'\"IMNS\"') BETWEEN 1 AND 50",
+  "payloadBytes": 96,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.21,
+  "name": "instr_IMNS_le50"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'\"IMNS\"') BETWEEN 1 AND 45",
+  "payloadBytes": 96,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.208,
+  "name": "instr_IMNS_le45"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'\"IMNS\"') BETWEEN 1 AND 40",
+  "payloadBytes": 96,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.208,
+  "name": "instr_IMNS_le40"
+ }
+]

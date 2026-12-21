@@ -1,0 +1,110 @@
+[
+ {
+  "cond": "DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),1,1) IS NOT NULL",
+  "payloadBytes": 96,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.608,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]",
+  "name": "lob_isnotnull"
+ },
+ {
+  "cond": "LENGTH(DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),1,5))=5",
+  "payloadBytes": 94,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.212,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "lob_len5"
+ },
+ {
+  "cond": "LENGTH(DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),1,1))=1",
+  "payloadBytes": 94,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.212,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]",
+  "name": "lob_len1"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'CREATE') BETWEEN 1 AND 3",
+  "payloadBytes": 95,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.235,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "instr_create_le3"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'CREATE') BETWEEN 1 AND 2",
+  "payloadBytes": 95,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.211,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "instr_create_le2"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'CREATE') BETWEEN 1 AND 1",
+  "payloadBytes": 95,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.211,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "instr_create_le1"
+ },
+ {
+  "cond": "DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),1,1)='C'",
+  "payloadBytes": 88,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.214,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "lob_char_C"
+ },
+ {
+  "cond": "DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),2,1)=' '",
+  "payloadBytes": 88,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.208,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "lob_char_sp2"
+ },
+ {
+  "cond": "DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),1,1) IS NULL",
+  "payloadBytes": 92,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.212,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "lob_isnull"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'\"UNP\"') BETWEEN 1 AND 40",
+  "payloadBytes": 95,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.213,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "instr_unp_le40"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'\"UNP\"') BETWEEN 1 AND 30",
+  "payloadBytes": 95,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.212,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "instr_unp_le30"
+ },
+ {
+  "cond": "INSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),'\"UNP\"') BETWEEN 1 AND 20",
+  "payloadBytes": 95,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.211,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "instr_unp_le20"
+ }
+]

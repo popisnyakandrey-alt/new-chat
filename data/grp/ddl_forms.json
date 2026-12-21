@@ -1,0 +1,102 @@
+[
+ {
+  "cond": "1=1",
+  "payloadBytes": 22,
+  "status": 200,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.591,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]",
+  "name": "plain_true"
+ },
+ {
+  "cond": "1=0",
+  "payloadBytes": 22,
+  "status": 200,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.201,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "plain_false"
+ },
+ {
+  "cond": "LENGTH(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN')) BETWEEN 1 AND 99999",
+  "payloadBytes": 91,
+  "status": 200,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.249,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]",
+  "name": "direct_len"
+ },
+ {
+  "cond": "LENGTH((SELECT DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN') FROM DUAL)) BETWEEN 1 AND 99999",
+  "payloadBytes": 110,
+  "status": 200,
+  "bytes": 200,
+  "ok": false,
+  "sec": 0.221,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"Возникли сложности при поиске! Попробуйте позже повторить запрос.\"],0,7]",
+  "name": "scalar_len"
+ },
+ {
+  "cond": "SUBSTR(DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN'),1,1)='C'",
+  "payloadBytes": 79,
+  "status": 200,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.201,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "direct_char"
+ },
+ {
+  "cond": "SUBSTR((SELECT DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN') FROM DUAL),1,1)='C'",
+  "payloadBytes": 98,
+  "status": 200,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.2,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "scalar_char"
+ },
+ {
+  "cond": "SUBSTR((SELECT DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN') FROM DUAL),2,1)=' '",
+  "payloadBytes": 98,
+  "status": 200,
+  "bytes": 153,
+  "ok": false,
+  "sec": 0.199,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]",
+  "name": "scalar_char_b"
+ },
+ {
+  "cond": "INSTR((SELECT DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN') FROM DUAL),'REESTRFL') BETWEEN 1 AND 99",
+  "payloadBytes": 117,
+  "status": 200,
+  "bytes": 200,
+  "ok": false,
+  "sec": 0.205,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"Возникли сложности при поиске! Попробуйте позже повторить запрос.\"],0,7]",
+  "name": "scalar_instr"
+ },
+ {
+  "cond": "ASCII(SUBSTR((SELECT DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN') FROM DUAL),1)) BETWEEN 32 AND 126",
+  "payloadBytes": 118,
+  "status": 200,
+  "bytes": 200,
+  "ok": false,
+  "sec": 0.201,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"Возникли сложности при поиске! Попробуйте позже повторить запрос.\"],0,7]",
+  "name": "scalar_ascii"
+ },
+ {
+  "cond": "EXISTS(SELECT 1 FROM USER_TAB_COLS WHERE TABLE_NAME='REESTRFL_RN')",
+  "payloadBytes": 85,
+  "status": 200,
+  "bytes": 107,
+  "ok": true,
+  "sec": 0.214,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]",
+  "name": "scalar_dict"
+ }
+]

@@ -14,6 +14,7 @@
 import json
 import os
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,10 +27,16 @@ DATA = '/vercel/share/v0-project/data/grp'
 WORKERS = 24
 
 
-def check(cond):
+def check(cond, tries=6):
+    """Проба с повтором: оборванный запрос не должен читаться как ложь."""
     if len(PREFIX + cond + SUFFIX) > LIMIT:
         raise ValueError('условие не помещается в лимит поля (%d B)' % len(PREFIX + cond + SUFFIX))
-    return truth(cond, anchored=False)
+    for _ in range(tries):
+        value = truth(cond, anchored=False)
+        if value is not None:
+            return value
+        time.sleep(0.5)
+    raise RuntimeError('проба без ответа: %s' % cond[:70])
 
 
 def count_by_bisect(base, upper):
@@ -39,8 +46,7 @@ def count_by_bisect(base, upper):
         mid = (lo + hi) // 2
         cond = '%s BETWEEN 0 AND %d' % (base, mid)
         if len(PREFIX + cond + SUFFIX) > LIMIT:
-            hi = mid - 1
-            continue
+            raise ValueError('условие не помещается в лимит поля (%d B)' % len(PREFIX + cond + SUFFIX))
         if check(cond):
             hi = mid
         else:

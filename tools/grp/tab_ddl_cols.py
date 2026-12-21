@@ -32,8 +32,8 @@ LIMIT = 100
 WORKERS = 120
 
 DATA = '/vercel/share/v0-project/data/grp'
-CODES = (list(range(65, 91)) + list(range(97, 123)) + list(range(48, 58)) +
-         [95, 36, 35, 32, 45, 46, 40, 41, 44, 34])
+CODES = ([32] + list(range(65, 91)) + list(range(48, 58)) +
+         [95, 36, 35, 45, 46, 40, 41, 44, 34] + list(range(97, 123)))
 
 
 def check(cond):
@@ -44,6 +44,26 @@ def check(cond):
 
 def ddl_inner(table):
     return "(SELECT DBMS_METADATA.GET_DDL('TABLE','%s') FROM DUAL)" % table
+
+
+def ddl_length(inner, upper=6000):
+    """Длина DDL: условие «не больше N» монотонно, поэтому делением пополам."""
+    base = 'LENGTH(%s)' % inner
+    lo, hi = 0, upper
+    while lo < hi:
+        mid = (lo + hi) // 2
+        cond = '%s BETWEEN 0 AND %d' % (base, mid)
+        if len(PREFIX + cond + SUFFIX) > LIMIT:
+            hi = mid - 1
+            continue
+        try:
+            if check(cond):
+                hi = mid
+            else:
+                lo = mid + 1
+        except Exception:  # noqa: BLE001
+            return None
+    return lo
 
 
 def find_quotes(inner, maxpos, workers=WORKERS):
@@ -79,16 +99,25 @@ def char_at(inner, pos):
     return pos, None
 
 
-def read_spans(inner, spans, workers=WORKERS):
-    """Знаки всех участков между кавычками одной волной."""
+def read_spans(inner, spans, workers=WORKERS, limit=60):
+    """Знаки участков между кавычками одной волной.
+
+    Длинные участки (текст ограничений и комментарии) пропускаются: в них
+    символы вне латиницы, а стоимость чтения растёт линейно. Пустые места
+    сохраняются, поэтому нумерация участков не сдвигается.
+    """
     positions = []
     for first, last in spans:
+        if last - first > limit:
+            positions.extend([None] * (last - first - 1))
+            continue
         positions.extend(range(first + 1, last))
-    if not positions:
+    live = [pos for pos in positions if pos is not None]
+    if not live:
         return []
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        results = list(pool.map(lambda p: char_at(inner, p), positions))
-    return results
+        read = dict(zip(live, pool.map(lambda p: char_at(inner, p), live)))
+    return [read.get(pos) for pos in positions]
 
 
 def clean_type(text):
@@ -110,11 +139,16 @@ def main():
         except ValueError:
             store = {}
 
-    cached = store.get(table, {}).get('quotePositions')
-    if cached:
-        quotes = cached
+    length = ddl_length(inner)
+    print('длина DDL: %s' % length, flush=True)
+
+    cached = store.get(table, {})
+    if cached.get('ddlLength') == length and cached.get('quotePositions'):
+        quotes = cached['quotePositions']
         print('кавычек из кэша: %d' % len(quotes), flush=True)
     else:
+        if length:
+            maxpos = max(maxpos, length + 40)
         quotes = find_quotes(inner, maxpos)
         print('кавычек: %d' % len(quotes), flush=True)
 
@@ -146,6 +180,7 @@ def main():
                 types[identifiers[-1]] = clean_type(word)
 
     store[table] = {'quotes': len(quotes), 'quotePositions': quotes,
+                    'ddlLength': length,
                     'identifiers': identifiers, 'types': types}
     with open(path, 'w', encoding='utf-8') as fh:
         json.dump(store, fh, ensure_ascii=False, indent=1)
