@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { cards, channels, columnCandidates, people, schema, scope, shape, subject } from '@/lib/grp'
+import { cards, channels, people, registryColumns, schema, scope, shape, subject } from '@/lib/grp'
 
 function Section({
   title,
@@ -423,32 +423,82 @@ export function GrpDataPanel() {
 
       <Section
       title="Имена колонок реестра"
-      note={`${columnCandidates.table} · словарь ${fmt(columnCandidates.checked)} имён`}
+      note={`${registryColumns.table} · ${registryColumns.columnCount} из ${registryColumns.columnCount} названы`}
       >
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat
-          label="длины имён"
-          value={columnCandidates.lengths.join(' · ')}
-          hint="знаков, семь колонок"
+          label="названо колонок"
+          value={`${registryColumns.columnCount} / ${registryColumns.columnCount}`}
+          hint="было неназванных три"
         />
         <Stat
-          label="подтверждено имён"
-          value={String(columnCandidates.confirmed.length)}
-          hint={columnCandidates.confirmed.join(', ')}
+          label="маршрут чтения"
+          value="DDL"
+          hint={registryColumns.method.route}
         />
-        <Stat label="из них неназванных" value="3" hint="текст запроса в USER_SOURCE" />
+        <Stat
+          label="стоимость"
+          value={registryColumns.method.requests.split(': ')[0]}
+          hint="проб на полный состав"
+        />
+      </div>
+      <div className="mt-3 overflow-x-auto rounded-md border border-border">
+        <table className="w-full min-w-[26rem] border-collapse font-mono text-[12px]">
+          <thead>
+            <tr className="bg-secondary/70 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+              <th scope="col" className="w-10 px-3 py-2 font-normal">
+                №
+              </th>
+              <th scope="col" className="px-3 py-2 font-normal">
+                Колонка
+              </th>
+              <th scope="col" className="w-14 px-3 py-2 text-right font-normal">
+                Знаков
+              </th>
+              <th scope="col" className="px-3 py-2 font-normal">
+                Тип
+              </th>
+              <th scope="col" className="px-3 py-2 font-normal">
+                Содержание
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {registryColumns.columns.map((column) => (
+              <tr key={column.name} className="border-t border-border/70 align-top">
+                <td className="px-3 py-1.5 text-right text-muted-foreground tabular-nums">
+                  {column.id}
+                </td>
+                <td className="px-3 py-1.5 whitespace-nowrap text-foreground">{column.name}</td>
+                <td className="px-3 py-1.5 text-right tabular-nums text-muted-foreground">
+                  {column.length}
+                </td>
+                <td className="px-3 py-1.5 text-muted-foreground">{column.type ?? '—'}</td>
+                <td className="px-3 py-1.5 text-[11px] text-muted-foreground">{column.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
       <p className="mt-3 text-[12px]">
-        Идентификаторы объектов закрыты: <code>TABLE_ID</code> и{' '}
-        <code>OBJECT_ID</code> значение не отдают, а префикс имени вместе с
-        фильтром не помещается в лимит поля (105 Б при 100 Б). Рабочая форма —{' '}
+        Имена прочитаны не из словаря и не из исходников, а из текста DDL:{' '}
+        <code className="mx-1 font-mono text-[12px] text-foreground">
+          {registryColumns.method.inner}
+        </code>{' '}
+        отдаёт CLOB с объявлением таблицы, а позиции между кавычками — имена
+        колонок. Это самый короткий адрес в базе ({registryColumns.method.inner.length}{' '}
+        знаков), поэтому в лимит поля помещается даже условие <code>BETWEEN</code>.
+        Сначала сканером найдены кавычки, затем каждый участок между ними прочитан
+        посимвольно, а состав подтверждён пробой{' '}
         <code className="mx-1 font-mono text-[12px] text-foreground">
           EXISTS(SELECT 1 FROM ALL_TAB_COLS WHERE TABLE_NAME=… AND COLUMN_NAME=…)
         </code>
-        , 89 символов. Проверено ≈3 600 имён: подтверждены только уже известные
-        четыре, значит три оставшиеся называются не типовыми идентификаторами.
-        Путь к ним открыт — текст запроса лежит в USER_SOURCE и читается тем же
-        каналом, что и данные строки (вкладка «Приложение»).
+        .
+      </p>
+      <p className="mt-2 text-[12px]">
+        Прежняя гипотеза не подтвердилась: значение <code>MC0902552</code> — это
+        паспорт в колонке <code>PASP</code>, а не идентификационный номер
+        отдельной колонки. <code>{registryColumns.projection.note}</code>
       </p>
       </Section>
 

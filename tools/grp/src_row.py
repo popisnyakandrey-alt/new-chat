@@ -45,7 +45,7 @@ def payload(cond):
     return PREFIX + cond + SUFFIX
 
 
-def truth(cond, attempts=2):
+def truth(cond, attempts=2, timeout=20):
     value = payload(cond)
     if len(value) > LIMIT:
         raise ValueError('условие не помещается в лимит поля (%d B)' % len(value))
@@ -53,7 +53,7 @@ def truth(cond, attempts=2):
     for _ in range(attempts):
         try:
             frame = build_frame('Тест Тест Тест', value)
-            st, data, _ = session_request(frame, timeout=20)
+            st, data, _ = session_request(frame, timeout=timeout)
             if st != 200:
                 last = 'статус %s' % st
                 continue

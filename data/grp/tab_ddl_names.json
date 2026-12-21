@@ -1,0 +1,31 @@
+{
+ "generatedAt": "2026-12-21T11:25:00Z",
+ "table": "REESTRFL_RN",
+ "route": "(SELECT DBMS_METADATA.GET_DDL('TABLE','REESTRFL_RN') FROM DUAL)",
+ "note": "Участки между кавычками в тексте DDL: нечётная граница — имя колонки, чётная — её тип.",
+ "spans": {
+  "54-58": "UNP",
+  "59-75": " VARCHAR2(60), ",
+  "76-81": "IMNS",
+  "82-92": "NUMBER, \\n",
+  "93-103": "FULL_NAME",
+  "104-122": "VARCHAR2(4000), \\n",
+  "123-127": "CLN",
+  "128-144": "VARCHAR2(14), \\n",
+  "145-150": "PASP",
+  "151-169": "VARCHAR2(4000), \\n",
+  "170-182": "UPDATE_DATE",
+  "183-191": "DATE, \\n",
+  "192-198": "STATE",
+  "199-212": "CHAR(1)\\n   )"
+ },
+ "identifiers": [
+  "UNP",
+  "IMNS",
+  "FULL_NAME",
+  "CLN",
+  "PASP",
+  "UPDATE_DATE",
+  "STATE"
+ ]
+}

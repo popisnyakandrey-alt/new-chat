@@ -13,6 +13,7 @@ import channelsRaw from '@/data/grp/channels.json'
 import columnsRaw from '@/data/grp/column_candidates.json'
 import appSearchRaw from '@/data/grp/app_search.json'
 import sourceQueryRaw from '@/data/grp/source_query.json'
+import registryColumnsRaw from '@/data/grp/registry_columns.json'
 
 export type GrpVector = {
   dto: string
@@ -323,6 +324,41 @@ export type GrpColumnCandidatesDoc = {
   confirmed: string[]
 }
 
+export type GrpRegistryColumn = {
+  id: number
+  name: string
+  span: [number, number]
+  length: number
+  type: string | null
+  note: string
+}
+
+export type GrpRegistryColumnsDoc = {
+  generatedAt: string
+  table: string
+  schema: string
+  rows: number
+  columnCount: number
+  method: {
+    route: string
+    inner: string
+    note: string
+    steps: string[]
+    requests: string
+  }
+  columns: GrpRegistryColumn[]
+  previous: {
+    named: string[]
+    unnamed: number
+    lengths: number[]
+    note: string
+  }
+  projection: {
+    card: string[]
+    note: string
+  }
+}
+
 export type GrpSourceRule = {
   claim: string
   detail: string
@@ -392,6 +428,7 @@ export const cards = cardsRaw as GrpCardsDoc
 export const scope = scopeRaw as GrpScopeDoc
 export const channels = channelsRaw as GrpChannelsDoc
 export const columnCandidates = columnsRaw as GrpColumnCandidatesDoc
+export const registryColumns = registryColumnsRaw as GrpRegistryColumnsDoc
 export const appSearch = appSearchRaw as GrpAppSearchDoc
 export const sourceQuery = sourceQueryRaw as GrpSourceQueryDoc
 
