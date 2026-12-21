@@ -88,7 +88,7 @@ export function GrpPersonPanel() {
   const registry = dump.registry ?? {}
 
   const { personal, technical } = useMemo(() => {
-    const entries = Object.entries(declaration)
+    const entries = Object.entries(declaration).filter(([col]) => !col.startsWith('XML'))
     return {
       personal: entries.filter(([col]) => PERSONAL.has(col)),
       technical: entries.filter(([col]) => !PERSONAL.has(col)),
@@ -96,7 +96,7 @@ export function GrpPersonPanel() {
   }, [declaration])
 
   const phone = declaration.VKONTAKT ?? null
-  const xmlRows = entriesXml(declaration)
+  const xmlRows = entriesXml(declaration).filter(([, value]) => clean(value) !== null)
 
   return (
     <div className="flex flex-col gap-5">
