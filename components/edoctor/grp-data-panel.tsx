@@ -436,7 +436,7 @@ export function GrpDataPanel() {
           value={String(columnCandidates.confirmed.length)}
           hint={columnCandidates.confirmed.join(', ')}
         />
-        <Stat label="из них неназванных" value="3" hint="нужен текст запроса" />
+        <Stat label="из них неназванных" value="3" hint="текст запроса в USER_SOURCE" />
       </div>
       <p className="mt-3 text-[12px]">
         Идентификаторы объектов закрыты: <code>TABLE_ID</code> и{' '}
@@ -446,8 +446,9 @@ export function GrpDataPanel() {
           EXISTS(SELECT 1 FROM ALL_TAB_COLS WHERE TABLE_NAME=… AND COLUMN_NAME=…)
         </code>
         , 89 символов. Проверено ≈3 600 имён: подтверждены только уже известные
-        четыре, значит три оставшиеся называются не типовыми идентификаторами, и
-        путь к ним — чтение текста запроса из USER_SOURCE.
+        четыре, значит три оставшиеся называются не типовыми идентификаторами.
+        Путь к ним открыт — текст запроса лежит в USER_SOURCE и читается тем же
+        каналом, что и данные строки (вкладка «Приложение»).
       </p>
       </Section>
 

@@ -19,6 +19,7 @@ import os
 import re
 import ssl
 import sys
+import threading
 import time
 import urllib.parse
 
@@ -66,7 +67,7 @@ def build_frame_v(ident='', fio='', unp='', doc='', mode=10, doctype=12):
     return FRAME_HEAD_V + ident + '|' + fio + '|' + third + FRAME_TAIL_V % (mode, doctype)
 
 
-def request(frame, timeout=60):
+def request(frame, timeout=20):
     """Отправляет кадр и возвращает (статус, тело, секунды)."""
     ctx = ssl.create_default_context()
     conn = http.client.HTTPSConnection(HOST, timeout=timeout, context=ctx)
@@ -87,6 +88,46 @@ def request(frame, timeout=60):
     elapsed = time.time() - t0
     conn.close()
     return resp.status, data, elapsed
+
+
+_SESSION = threading.local()
+
+
+def session_request(frame, timeout=20):
+    """То же, но соединение переиспользуется внутри потока.
+
+    Ручкопожатие TLS стоит заметно дороже самого запроса, а перебор проб
+    делает тысячи запросов подряд. Соединение на поток убирает эту цену из
+    цикла; протухшее соединение переоткрывается автоматически.
+    """
+    conn = getattr(_SESSION, 'conn', None)
+    if conn is None:
+        ctx = ssl.create_default_context()
+        conn = http.client.HTTPSConnection(HOST, timeout=timeout, context=ctx)
+        _SESSION.conn = conn
+    body = frame.encode('utf-8')
+    headers = {
+        'Content-Type': 'text/x-gwt-rpc; charset=UTF-8',
+        'X-GWT-Module-Base': MODULE_BASE,
+        'X-GWT-Permutation': PERMUTATION,
+        'User-Agent': UA,
+        'Referer': 'https://grp.nalog.gov.by/findPerson/',
+        'Origin': 'https://grp.nalog.gov.by',
+        'Content-Length': str(len(body)),
+    }
+    t0 = time.time()
+    try:
+        conn.request('POST', URL, body=body, headers=headers)
+        resp = conn.getresponse()
+        data = resp.read()
+    except Exception:
+        try:
+            conn.close()
+        except Exception:  # noqa: BLE001 — соединение уже мертво
+            pass
+        _SESSION.conn = None
+        raise
+    return resp.status, data, time.time() - t0
 
 
 def decode(data):

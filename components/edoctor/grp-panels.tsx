@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { appSearch, finding, matrix, matrixMismatches, people, probeBodies, speed } from '@/lib/grp'
+import { appSearch, finding, matrix, matrixMismatches, people, probeBodies, sourceQuery, speed } from '@/lib/grp'
 
 function Section({
   title,
@@ -536,6 +536,128 @@ export function GrpAppSearchPanel() {
         <p className="mt-3 font-mono text-[12px] text-muted-foreground">
           всего {doc.density.records} записей в {doc.density.clusters} кластерах, окно поиска не
           меньше {doc.density.window} значений
+        </p>
+      </Section>
+
+      <Section title="Текст приложения">
+        <p>{sourceQuery.summary}</p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          <div className="rounded-md border border-border bg-secondary/40 px-3 py-2">
+            <div className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+              строк с SELECT
+            </div>
+            <div className="font-mono text-[18px] leading-tight tabular-nums text-foreground">
+              {sourceQuery.scan.selectLines}
+            </div>
+            <div className="font-mono text-[10px] text-muted-foreground">
+              в USER_SOURCE, строки 1…1200
+            </div>
+          </div>
+          <div className="rounded-md border border-border bg-secondary/40 px-3 py-2">
+            <div className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+              проб по токену
+            </div>
+            <div className="font-mono text-[18px] leading-tight tabular-nums text-foreground">
+              {sourceQuery.candidates.probes}
+            </div>
+            <div className="font-mono text-[10px] text-muted-foreground">
+              {sourceQuery.candidates.seconds} с · {sourceQuery.candidates.checked} имён
+            </div>
+          </div>
+          <div className="rounded-md border border-border bg-secondary/40 px-3 py-2">
+            <div className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+              строки запроса
+            </div>
+            <div className="font-mono text-[18px] leading-tight tabular-nums text-foreground">
+              {sourceQuery.scan.queryLines.join(' · ')}
+            </div>
+            <div className="font-mono text-[10px] text-muted-foreground">
+              SELECT и IDENT на одной строке
+            </div>
+          </div>
+        </div>
+        <div className="mt-3 overflow-hidden rounded-md border border-border">
+          <table className="w-full border-collapse font-mono text-[12px]">
+            <thead>
+              <tr className="bg-secondary/95 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                <th scope="col" className="px-3 py-2 font-normal">
+                  правило
+                </th>
+                <th scope="col" className="px-3 py-2 font-normal">
+                  что показано
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {sourceQuery.rules.map((rule) => (
+                <tr key={rule.claim} className="border-t border-border/70 align-top">
+                  <td className="px-3 py-1.5 text-foreground">{rule.claim}</td>
+                  <td className="px-3 py-1.5 text-muted-foreground">{rule.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-3 overflow-hidden rounded-md border border-border">
+          <table className="w-full border-collapse font-mono text-[12px]">
+            <thead>
+              <tr className="bg-secondary/95 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                <th scope="col" className="px-3 py-2 font-normal">
+                  строка
+                </th>
+                <th scope="col" className="px-3 py-2 font-normal">
+                  имена колонок
+                </th>
+                <th scope="col" className="px-3 py-2 font-normal">
+                  смысл
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {sourceQuery.tokens.map((row) => (
+                <tr key={row.line} className="border-t border-border/70">
+                  <td className="px-3 py-1.5 text-foreground">{row.line}</td>
+                  <td className="px-3 py-1.5 text-foreground">{row.found.join(', ')}</td>
+                  <td className="px-3 py-1.5 text-muted-foreground">{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {sourceQuery.lines.length ? (
+          <div className="mt-3 overflow-hidden rounded-md border border-border">
+            <table className="w-full border-collapse font-mono text-[12px]">
+              <thead>
+                <tr className="bg-secondary/95 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                  <th scope="col" className="px-3 py-2 font-normal">
+                    строка
+                  </th>
+                  <th scope="col" className="px-3 py-2 font-normal">
+                    текст
+                  </th>
+                  <th scope="col" className="px-3 py-2 font-normal">
+                    цена
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {sourceQuery.lines.map((row) => (
+                  <tr key={row.line} className="border-t border-border/70">
+                    <td className="px-3 py-1.5 text-foreground">{row.line}</td>
+                    <td className="px-3 py-1.5 whitespace-pre text-foreground">{row.text}</td>
+                    <td className="px-3 py-1.5 text-muted-foreground">{row.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+        <p className="mt-3">
+          Путь к неназванным колонкам открыт: текст запроса лежит в USER_SOURCE и
+          читается тем же каналом, что и данные строки. Различие ответов — один
+          бит, поэтому строка собирается посимвольно, а локатором служит проверка
+          вхождения имени: один запрос отвечает на вопрос «есть ли в строке слово{' '}
+          <span className="font-mono text-foreground">UNP</span>».
         </p>
       </Section>
     </div>

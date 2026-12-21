@@ -12,6 +12,7 @@ import scopeRaw from '@/data/grp/scope2.json'
 import channelsRaw from '@/data/grp/channels.json'
 import columnsRaw from '@/data/grp/column_candidates.json'
 import appSearchRaw from '@/data/grp/app_search.json'
+import sourceQueryRaw from '@/data/grp/source_query.json'
 
 export type GrpVector = {
   dto: string
@@ -322,6 +323,44 @@ export type GrpColumnCandidatesDoc = {
   confirmed: string[]
 }
 
+export type GrpSourceRule = {
+  claim: string
+  detail: string
+}
+
+export type GrpSourceToken = {
+  line: number
+  found: string[]
+  note: string
+}
+
+export type GrpSourceLine = {
+  line: number
+  text: string
+  note: string
+}
+
+export type GrpSourceQueryDoc = {
+  generatedAt: string
+  target: string
+  summary: string
+  rules: GrpSourceRule[]
+  scan: {
+    selectLines: number
+    identLines: number[]
+    queryLines: number[]
+    scope: string
+  }
+  tokens: GrpSourceToken[]
+  candidates: {
+    checked: number
+    probes: number
+    seconds: number
+    note: string
+  }
+  lines: GrpSourceLine[]
+}
+
 export const finding = findpersonRaw as GrpFinding
 export const matrix = matrixRaw as MatrixDoc
 export const probeBodies = bodiesRaw as ProbeBodiesDoc
@@ -336,6 +375,7 @@ export const scope = scopeRaw as GrpScopeDoc
 export const channels = channelsRaw as GrpChannelsDoc
 export const columnCandidates = columnsRaw as GrpColumnCandidatesDoc
 export const appSearch = appSearchRaw as GrpAppSearchDoc
+export const sourceQuery = sourceQueryRaw as GrpSourceQueryDoc
 
 export function inventoryRows(): Array<{
   name: string
