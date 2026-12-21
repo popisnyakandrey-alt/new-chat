@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { appSearch, finding, matrix, matrixMismatches, people, probeBodies, sourceQuery, speed } from '@/lib/grp'
+import { appSearch, finding, matrix, matrixMismatches, people, privileges, probeBodies, sourceQuery, speed } from '@/lib/grp'
 
 function Section({
   title,
@@ -374,6 +374,73 @@ export function GrpContourPanel() {
           набором полей ответа, а правами учётной записи: условие исполняется
           как скалярный подзапрос, поэтому доступны и таблицы, которых запрос
           поиска не касается.
+        </p>
+      </Section>
+
+      <Section title="Привилегии учётной записи">
+        <Defs
+          rows={[
+            ['роли выданы', privileges.session.rolesGranted.join(', ')],
+            ['роли в сессии', privileges.session.rolesEnabled.length ? privileges.session.rolesEnabled.join(', ') : 'нет — DBA выдана, но не включена'],
+            ['привилегии сессии', privileges.session.privileges.join(', ')],
+            ['проверено привилегий', String(privileges.checkedPrivileges)],
+          ]}
+        />
+        <div className="mt-3 overflow-x-auto rounded-md border border-border">
+          <table className="w-full min-w-[24rem] border-collapse font-mono text-[12px]">
+            <thead>
+              <tr className="bg-secondary/70 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                <th scope="col" className="px-3 py-2 font-normal">
+                  Объект
+                </th>
+                <th scope="col" className="w-20 px-3 py-2 font-normal">
+                  Доступ
+                </th>
+                <th scope="col" className="px-3 py-2 font-normal">
+                  Комментарий
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(privileges.dictionary).map(([name, ok]) => (
+                <tr key={name} className="border-t border-border/70">
+                  <td className="px-3 py-1.5 whitespace-nowrap text-foreground">{name}</td>
+                  <td className={`px-3 py-1.5 ${ok ? 'text-foreground' : 'text-muted-foreground line-through'}`}>
+                    {ok ? 'да' : 'нет'}
+                  </td>
+                  <td className="px-3 py-1.5 text-[11px] text-muted-foreground">
+                    {name.startsWith('DBA') || name.startsWith('V$')
+                      ? 'закрыто: роль DBA в сессии не включена'
+                      : ok
+                        ? 'доступно'
+                        : 'закрыто'}
+                  </td>
+                </tr>
+              ))}
+              {Object.entries(privileges.executeGranted).map(([name, ok]) => (
+                <tr key={name} className="border-t border-border/70">
+                  <td className="px-3 py-1.5 whitespace-nowrap text-foreground">
+                    EXECUTE {name}
+                  </td>
+                  <td className={`px-3 py-1.5 ${ok ? 'text-foreground' : 'text-muted-foreground line-through'}`}>
+                    {ok ? 'да' : 'нет'}
+                  </td>
+                  <td className="px-3 py-1.5 text-[11px] text-muted-foreground">
+                    {ok ? 'пакет исполняем' : 'пакет есть в SYS, но исполнение не выдано'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-[12px]">{privileges.note}</p>
+        <p className="mt-2 text-[12px]">
+          Объекты <code>SYS.UTL_FILE</code>, <code>UTL_HTTP</code>, <code>UTL_SMTP</code>,{' '}
+          <code>UTL_TCP</code> и <code>DBMS_SCHEDULER</code> видны в{' '}
+          <code>ALL_PROCEDURES</code>, но исполнение не выдано: прямой выход из базы
+          через текущую сессию закрыт. Латентный риск — роль <code>DBA</code> выдана
+          учётной записи в словаре, и при переподключении с включённой ролью инъекция
+          получит возможности всей базы.
         </p>
       </Section>
     </div>

@@ -1,0 +1,51 @@
+{
+ "generatedAt": "2026-12-21T12:10:00Z",
+ "target": "учётная запись приложения grp.nalog.gov.by",
+ "session": {
+  "privileges": [
+   "CREATE ANY DIRECTORY",
+   "CREATE ANY VIEW",
+   "CREATE SESSION",
+   "SELECT ANY TABLE"
+  ],
+  "rolesGranted": [
+   "CONNECT",
+   "DBA",
+   "RESOURCE"
+  ],
+  "rolesEnabled": [],
+  "dbaEnabledInSession": false,
+  "hasPrivileges": true,
+  "hasSystemPrivileges": true,
+  "hasRoleGrants": true,
+  "hasSessionRoles": true
+ },
+ "dictionary": {
+  "DBA_USERS": false,
+  "DBA_TAB_PRIVS": false,
+  "DBA_OBJECTS": false,
+  "DBA_SOURCE": false,
+  "V$DATABASE": false,
+  "SYS_CONTEXT": false,
+  "PRODUCT_COMPONENT_VERSION": true,
+  "USER_DIRECTORIES": false
+ },
+ "executeGranted": {
+  "UTL_FILE": false,
+  "UTL_HTTP": false,
+  "DBMS_SCHEDULER": false
+ },
+ "objectsVisible": [
+  "SYS.DBMS_LOB",
+  "SYS.DBMS_OUTPUT",
+  "SYS.DBMS_SCHEDULER",
+  "SYS.DBMS_SQL",
+  "SYS.DBMS_XMLGEN",
+  "SYS.UTL_FILE",
+  "SYS.UTL_HTTP",
+  "SYS.UTL_SMTP",
+  "SYS.UTL_TCP"
+ ],
+ "checkedPrivileges": 41,
+ "note": "Роль DBA выдана учётной записи в словаре (USER_ROLE_PRIVS), но в сессии приложения не включена: SESSION_ROLES её не содержит, представления DBA_* и V$ недоступны, EXECUTE на UTL_FILE, UTL_HTTP и DBMS_SCHEDULER не выдан. Прямой выход из базы через текущую сессию закрыт; риск латентный — при переподключении с включённой ролью DBA инъекция получит возможности всей базы. SELECT ANY TABLE объясняет видимость 38 схем экземпляра."
+}

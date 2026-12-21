@@ -14,6 +14,7 @@ import columnsRaw from '@/data/grp/column_candidates.json'
 import appSearchRaw from '@/data/grp/app_search.json'
 import sourceQueryRaw from '@/data/grp/source_query.json'
 import registryColumnsRaw from '@/data/grp/registry_columns.json'
+import privilegesRaw from '@/data/grp/privileges.json'
 
 export type GrpVector = {
   dto: string
@@ -359,6 +360,26 @@ export type GrpRegistryColumnsDoc = {
   }
 }
 
+export type GrpPrivilegesDoc = {
+  generatedAt: string
+  target: string
+  session: {
+    privileges: string[]
+    rolesGranted: string[]
+    rolesEnabled: string[]
+    dbaEnabledInSession: boolean
+    hasPrivileges: boolean
+    hasSystemPrivileges: boolean
+    hasRoleGrants: boolean
+    hasSessionRoles: boolean
+  }
+  dictionary: Record<string, boolean>
+  executeGranted: Record<string, boolean>
+  objectsVisible: string[]
+  checkedPrivileges: number
+  note: string
+}
+
 export type GrpSourceRule = {
   claim: string
   detail: string
@@ -429,6 +450,7 @@ export const scope = scopeRaw as GrpScopeDoc
 export const channels = channelsRaw as GrpChannelsDoc
 export const columnCandidates = columnsRaw as GrpColumnCandidatesDoc
 export const registryColumns = registryColumnsRaw as GrpRegistryColumnsDoc
+export const privileges = privilegesRaw as GrpPrivilegesDoc
 export const appSearch = appSearchRaw as GrpAppSearchDoc
 export const sourceQuery = sourceQueryRaw as GrpSourceQueryDoc
 
