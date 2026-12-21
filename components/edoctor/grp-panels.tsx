@@ -581,6 +581,11 @@ export function GrpAppSearchPanel() {
             <div className="font-mono text-[10px] text-muted-foreground">
               SELECT и IDENT на одной строке
             </div>
+            {sourceQuery.scan.reestrflLines?.length ? (
+              <div className="font-mono text-[10px] text-muted-foreground">
+                с REESTRFL: {sourceQuery.scan.reestrflLines.join(' · ')}
+              </div>
+            ) : null}
           </div>
         </div>
         <div className="mt-3 overflow-hidden rounded-md border border-border">
@@ -600,6 +605,45 @@ export function GrpAppSearchPanel() {
                 <tr key={rule.claim} className="border-t border-border/70 align-top">
                   <td className="px-3 py-1.5 text-foreground">{rule.claim}</td>
                   <td className="px-3 py-1.5 text-muted-foreground">{rule.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-3 overflow-hidden rounded-md border border-border">
+          <table className="w-full border-collapse font-mono text-[12px]">
+            <thead>
+              <tr className="bg-secondary/95 text-left text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+                <th scope="col" className="px-3 py-2 font-normal">
+                  строка
+                </th>
+                <th scope="col" className="px-3 py-2 font-normal">
+                  объект
+                </th>
+                <th scope="col" className="px-3 py-2 font-normal">
+                  адрес
+                </th>
+                <th scope="col" className="px-3 py-2 font-normal">
+                  позиции
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {sourceQuery.rows.map((row) => (
+                <tr key={`${row.line}-${row.marker}`} className="border-t border-border/70 align-top">
+                  <td className="px-3 py-1.5 text-foreground">{row.line}</td>
+                  <td className="px-3 py-1.5 text-foreground">{row.object || '—'}</td>
+                  <td className="px-3 py-1.5 text-muted-foreground">{row.address}</td>
+                  <td className="px-3 py-1.5 text-muted-foreground">
+                    {row.positions.map((pos) => (
+                      <span key={pos.token} className="block">
+                        {pos.token} · {pos.pos ?? '—'} — {pos.note}
+                      </span>
+                    ))}
+                    {row.text ? (
+                      <span className="mt-1 block text-foreground">{row.text}</span>
+                    ) : null}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -664,7 +708,11 @@ export function GrpAppSearchPanel() {
           читается тем же каналом, что и данные строки. Различие ответов — один
           бит, поэтому строка собирается посимвольно, а локатором служит проверка
           вхождения имени: один запрос отвечает на вопрос «есть ли в строке слово{' '}
-          <span className="font-mono text-foreground">UNP</span>».
+          <span className="font-mono text-foreground">UNP</span>». Строка 520
+          принадлежит объекту{' '}
+          <span className="font-mono text-foreground">ANS02001</span>: в ней{' '}
+          <span className="font-mono text-foreground">UNP</span> стоит на позиции 52,{' '}
+          <span className="font-mono text-foreground">YEAR</span> — на 70.
         </p>
       </Section>
     </div>

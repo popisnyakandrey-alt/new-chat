@@ -340,6 +340,22 @@ export type GrpSourceLine = {
   note: string
 }
 
+export type GrpSourcePosition = {
+  token: string
+  pos: number | null
+  note: string
+}
+
+export type GrpSourceRow = {
+  line: number
+  object: string
+  marker: string
+  address: string
+  positions: GrpSourcePosition[]
+  text: string
+  note: string
+}
+
 export type GrpSourceQueryDoc = {
   generatedAt: string
   target: string
@@ -349,6 +365,7 @@ export type GrpSourceQueryDoc = {
     selectLines: number
     identLines: number[]
     queryLines: number[]
+    reestrflLines?: number[]
     scope: string
   }
   tokens: GrpSourceToken[]
@@ -358,6 +375,7 @@ export type GrpSourceQueryDoc = {
     seconds: number
     note: string
   }
+  rows: GrpSourceRow[]
   lines: GrpSourceLine[]
 }
 

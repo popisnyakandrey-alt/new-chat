@@ -1,0 +1,58 @@
+{
+ "line": 554,
+ "marker": "REES",
+ "tokens": {
+  "UNP": {
+   "pos": 35,
+   "note": "чужая строка"
+  },
+  "FULL_NA": {
+   "pos": null,
+   "note": "не найдено"
+  },
+  "STATE": {
+   "pos": null,
+   "note": "не найдено"
+  },
+  "PASP": {
+   "pos": null,
+   "note": "не найдено"
+  },
+  "CODE": {
+   "pos": null,
+   "note": "не найдено"
+  },
+  "YEAR": {
+   "pos": null,
+   "note": "не найдено"
+  },
+  "FIO": {
+   "pos": null,
+   "note": "не найдено"
+  },
+  "ADR": {
+   "pos": null,
+   "note": "не найдено"
+  },
+  "DOC": {
+   "pos": null,
+   "note": "не найдено"
+  },
+  "REG": {
+   "pos": null,
+   "note": "не найдено"
+  },
+  "IDENT": {
+   "pos": null,
+   "note": "не найдено"
+  },
+  "NAME": {
+   "pos": null,
+   "note": "не найдено"
+  },
+  "REES": {
+   "pos": 93,
+   "note": "в адресованной строке"
+  }
+ }
+}
