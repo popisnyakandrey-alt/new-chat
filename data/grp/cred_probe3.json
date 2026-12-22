@@ -1,0 +1,23 @@
+{
+ "исходники: полный JDBC-URL": false,
+ "исходники: jdbc в схеме API": false,
+ "исходники: jdbc в схеме SYS": true,
+ "исходники: password в схеме SYS": true,
+ "колонки: %PASSW%": false,
+ "колонки: %CRED% или %SECRET%": null,
+ "колонки: %CONN% или %JDBC% или %DSN%": null,
+ "колонки: %LOGIN%": false,
+ "таблицы: настройки": null,
+ "таблицы: пользователи": null,
+ "схемы: API*": false,
+ "схемы: ORACLE*": false,
+ "объекты: пакет с LOGIN в имени": false,
+ "объекты: пакет с DB в имени": false,
+ "объекты: пакет с CONN в имени": false,
+ "объекты: тело пакета с 'password'": true,
+ "объекты: тело пакета с 'PASSWORD'": true,
+ "объекты: тело пакета с 'IDENT'": true,
+ "объекты: тело пакета с 'DBMS_SESSION'": true,
+ "объекты: тело пакета с '1521'": false,
+ "объекты: тело пакета с 'edeclfl'": false
+}

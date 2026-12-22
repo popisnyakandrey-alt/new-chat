@@ -1,0 +1,40 @@
+{
+ "name:136_DBMS_SESSION": {
+  "mode": "name",
+  "line": 136,
+  "token": "DBMS_SESSION",
+  "fragment": "DBMS_S",
+  "name": "A",
+  "unique": true,
+  "stats": {
+   "probes": 111,
+   "errors": 0
+  }
+ },
+ "text:136_DBMS_SESSION_30_120": {
+  "mode": "text",
+  "line": 136,
+  "token": "DBMS_SESSION",
+  "fragment": "DBMS_",
+  "start": 30,
+  "stop": 120,
+  "text": "",
+  "stats": {
+   "probes": 91,
+   "errors": 0
+  }
+ },
+ "text:136_DBMS_SESSION_35_120": {
+  "mode": "text",
+  "line": 136,
+  "token": "DBMS_SESSION",
+  "fragment": "DBMS_S",
+  "start": 35,
+  "stop": 120,
+  "text": "",
+  "stats": {
+   "probes": 78,
+   "errors": 0
+  }
+ }
+}

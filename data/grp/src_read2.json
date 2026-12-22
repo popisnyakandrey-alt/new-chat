@@ -1,0 +1,14 @@
+{
+ "name:136_DBMS_SESSION": {
+  "mode": "name",
+  "line": 136,
+  "token": "DBMS_SESSION",
+  "fragment": "DBMS_S",
+  "name": "A",
+  "rows": "none",
+  "stats": {
+   "probes": 131,
+   "errors": 0
+  }
+ }
+}
