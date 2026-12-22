@@ -1,0 +1,36 @@
+{
+ "generatedAt": "2026-12-22T15:16:01Z",
+ "subject": {
+  "unp": "CE6189161",
+  "fio": "Мистечко Владислав Павлович",
+  "cln": "7082073A002PB7",
+  "pasp": "BY0996772"
+ },
+ "tables": 23,
+ "hits": [],
+ "notes": [
+  "MNS04001_COPY.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "MNS04001_COPY.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "TNS04004_CHETA_01_08.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "TNS04004_CHETA_01_08.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "TNS04004_CHETA_01_08.VKONTAKT [VPASP='BY0996772'] — выражение не помещается",
+  "TNS04004_CHETA_01_08.VKONTAKT [VPASP='BY0996772'] — выражение не помещается",
+  "TNS04004_CHETA_01_08.VKONTAKT [CUNP='CE6189161'] — выражение не помещается",
+  "TNS04004_CHETA_01_08.VKONTAKT [CUNP='CE6189161'] — выражение не помещается",
+  "TNS04011_VOST.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "TNS04011_VOST.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "TNS04011_VOST1.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "TNS04011_VOST1.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "TNS04011_VOST2.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "TNS04011_VOST2.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "MNS_WORK_150_20240611.VKONTAKT [CUNPF=UNP] — выражение не помещается",
+  "MNS_WORK_150_20240611.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "MNS_WORK_150_20240611.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "MNS_WORK_150_20240611.VKONTAKT [CUNP='CE6189161'] — выражение не помещается",
+  "MNS_WORK_150_20240611.VKONTAKT [CUNP='CE6189161'] — выражение не помещается",
+  "MNS_NET_SCF_ALL.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается",
+  "MNS_NET_SCF_ALL.VKONTAKT [CLN='7082073A002PB7'] — выражение не помещается"
+ ],
+ "requests": 50,
+ "seconds": 523.4
+}
