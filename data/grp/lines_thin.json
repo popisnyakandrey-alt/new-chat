@@ -1,0 +1,15 @@
+{
+ "marker": "thin",
+ "count": 1,
+ "unique": true,
+ "lines": [
+  {
+   "rownum": 1,
+   "line": 21,
+   "name": "DBMS_TRANSACTION",
+   "owner": "",
+   "text": "",
+   "length": 0
+  }
+ ]
+}

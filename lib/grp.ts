@@ -480,7 +480,14 @@ export type GrpChainDoc = {
     tableNote: string
     sourceOwner: string | null
     sourceMarkerLines: number | null
-    sourceLines: Array<{ line: number; text: string; length: number }>
+    sourceMarkerNote: string
+    sourceLines: Array<{
+    line: number
+    text: string
+    length: number
+    owner?: string
+    name?: string
+  }>
   }
   verdict: string
 }

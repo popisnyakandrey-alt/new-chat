@@ -1,0 +1,24 @@
+{
+ "marker": "jdbc",
+ "positions": [
+  67
+ ],
+ "lines": [
+  {
+   "pos": 17,
+   "line": 1,
+   "name": "PRIVATE_JDBC",
+   "owner": "",
+   "text": "",
+   "length": 0
+  },
+  {
+   "pos": 67,
+   "line": 1095,
+   "name": "",
+   "owner": "",
+   "text": "",
+   "length": 0
+  }
+ ]
+}

@@ -9,6 +9,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PIPE = os.path.join(ROOT, 'data', 'grp', 'pass_pipeline.json')
 JDBC = os.path.join(ROOT, 'data', 'grp', 'lines_jdbc.json')
+JDBC_POS = os.path.join(ROOT, 'data', 'grp', 'lines_pos_jdbc.json')
 JDBC_FALLBACK = os.path.join(ROOT, 'data', 'grp', 'jdbc_src.json')
 COUNTS = os.path.join(ROOT, 'data', 'grp', 'chain_counts.json')
 OUT = os.path.join(ROOT, 'data', 'grp', 'access_chain.json')
@@ -23,14 +24,34 @@ def load_pipe():
 
 
 def load_jdbc():
-    for path in (JDBC, JDBC_FALLBACK):
+    """Собранные строки исходников: из файлов по маркеру и по позиции."""
+    paths = [JDBC_POS, JDBC, JDBC_FALLBACK]
+    data_dir = os.path.join(ROOT, 'data', 'grp')
+    for name in sorted(os.listdir(data_dir)):
+        if name.startswith('line_') and name.endswith('.json'):
+            paths.append(os.path.join(data_dir, name))
+
+    rows = []
+    count = None
+    for path in paths:
         if not os.path.exists(path):
             continue
         with open(path, encoding='utf-8') as fh:
             data = json.load(fh)
-        if data.get('lines'):
-            return data
-    return {}
+        count = data.get('count') or count
+        if isinstance(data.get('lines'), list):
+            rows.extend(data['lines'])
+        if data.get('text'):
+            rows.append(data)
+    seen = set()
+    unique = []
+    for row in rows:
+        key = (row.get('owner'), row.get('name'), row.get('line'))
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(row)
+    return {'lines': unique, 'count': count}
 
 
 def load_counts():
@@ -110,21 +131,26 @@ def main():
         'tokensFound': ['PRIVATE_JDBC', 'CONNECT', 'HOST', 'SERVICE_NAME', 'SID', 'URL', 'DSN',
                         'LOGIN', 'WALLET', 'DBMS_UTILITY', 'ALTER SESSION', 'UTL_FILE'],
         'tokensAbsent': ['getConnection', 'setConnection', 'setPassword', 'oracle.jdbc',
-                         'jdbc:oracle', 'DataSource'],
+                         'jdbc:oracle', 'DataSource', 'jdbc:', 'thin:', 'oracle:thin', '1521', '@grpp'],
         'passwordLiterals': 'нет',
         'passwordNote': ('В исходниках прикладных схем нет ни одного литерала пароля: слова «password» '
                          'и «PASSWORD» встречаются только в пакетах SYS, конструкции «IDENTIFIED BY» нет, '
-                         'кириллических паролей нет. Параметры подключения (HOST, SERVICE_NAME, SID, URL, '
-                         'DSN, LOGIN, WALLET) в коде есть, а сам пароль приходит извне базы — из конфигурации '
-                         'сервера приложения или кошелька.'),
+                         'кириллических паролей нет. И самой строки подключения в коде тоже нет: маркеры '
+                         '«jdbc:», «thin:», «oracle:thin», «1521» и «@grpp» не встречаются ни разу. '
+                         'Значит ни логин, ни пароль, ни адрес базы не берутся из исходников — они приходят '
+                         'из конфигурации сервера приложения или кошелька.'),
         'tablesCount': counts.get('jdbcTables'),
-        'tableNote': ('таблиц с «JDBC» в имени в схеме приложения нет — параметры подключения зашиты '
-                      'в код, а не вынесены в таблицу'),
+        'tableNote': ('таблиц с «JDBC» в имени в схеме приложения нет, и строки подключения в коде нет — '
+                      'параметры приходят извне, а не из кода и не из таблицы'),
         'sourceOwner': (pipe.get('owner_of_jdbc_src')
                         or next((l.get('owner') for l in (jdbc_src.get('lines') or [])
-                                 if l.get('owner')), None)),
+                                 if l.get('owner') and l.get('owner') != 'SYS'), None)),
         'sourceMarkerLines': jdbc_src.get('count'),
-        'sourceLines': jdbc_src.get('lines') or [],
+        'sourceMarkerNote': ('маркер «jdbc» встречается ровно в двух строках ALL_SOURCE: одна — служебный '
+                             'пакет SYS.PRIVATE_JDBC, вторая — прикладная (строка 1095, «jdbc» на 67-й '
+                             'позиции). Отбор по номеру строки не годится: номер LINE не определяет '
+                             'строку, нужен маркер вместе с позицией'),
+        'sourceLines': [l for l in (jdbc_src.get('lines') or []) if l.get('text')],
     }
 
     doc = {

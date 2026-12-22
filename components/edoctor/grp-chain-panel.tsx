@@ -151,11 +151,16 @@ export function GrpChainPanel() {
             <dd className="break-words text-foreground">{doc.jdbc.sourceOwner ?? '—'}</dd>
           </div>
           <div className="contents">
+            <dt className="text-muted-foreground">строк с маркером</dt>
+            <dd className="break-words text-foreground">{doc.jdbc.sourceMarkerLines ?? '—'}</dd>
+          </div>
+          <div className="contents">
             <dt className="text-muted-foreground">литерал пароля</dt>
             <dd className="break-words text-foreground">{doc.jdbc.passwordLiterals}</dd>
           </div>
         </dl>
         <p className="mt-2 text-[12px]">{doc.jdbc.tableNote}</p>
+        <p className="mt-1 text-[12px] text-muted-foreground">{doc.jdbc.sourceMarkerNote}</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <div className="rounded-md border border-border bg-secondary/40 p-3">
             <div className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
@@ -179,7 +184,8 @@ export function GrpChainPanel() {
             {doc.jdbc.sourceLines.map((line) => (
               <div key={line.line}>
                 <div className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
-                  строка {line.line} · {line.length} симв.
+                  строка {line.line}
+                  {line.owner ? ` · ${line.owner}.${line.name}` : ''} · {line.length} симв.
                 </div>
                 <pre className="mt-1 overflow-x-auto rounded-md border border-border bg-secondary/40 p-3 font-mono text-[12px] text-foreground">
                   {line.text}
