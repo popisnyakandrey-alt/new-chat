@@ -1,0 +1,12 @@
+15:48:02    owner_jdbc           → ''
+15:48:02    name_jdbc            → ''
+15:48:02    owner_password_src   → ''
+15:48:02    name_password_src    → ''
+15:48:02    owner_password_obj   → ''
+15:48:02    owner_user_obj       → ''
+15:48:15    export_user_name     → 'API_MNS_PORTAL'
+15:48:15    export_user_dir      → 'DATA_PUMP_DIR'
+15:48:28    export_file_name     → 'edeclfl_declaration.DMP'
+15:52:51    mns04005_vuser       → '300_KROHOV ANDREI MIHAILOVICH'
+15:52:51    tpu11010_nkey        → 'ошибка: The read operation timed out'
+15:52:51  итого: запросов 743, 288.8 s → /vercel/share/v0-project/data/grp/pass_read.json

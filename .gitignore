@@ -28,6 +28,7 @@ next-env.d.ts
 # extraction artifacts
 __pycache__/
 *.pyc
+*.stdout
 # память чата (не часть проекта)
 v0_memories/
 # состояние цепочек выгрузки — рабочий файл, восстанавливается прогоном
