@@ -1,0 +1,7 @@
+{
+ "usernames": {
+  "addr": "(SELECT LISTAGG(U,',') WITHIN GROUP(ORDER BY U) FROM ALL_USERS U)",
+  "len": 500,
+  "alphabet": "dict"
+ }
+}

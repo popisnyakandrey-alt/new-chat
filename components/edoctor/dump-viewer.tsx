@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import { Database, FileWarning, Table2, Rows3, Waypoints, Users, KeyRound, Shield, Activity } from 'lucide-react'
 import { target, schema, sampleRows, tablesWithRows, tablesWithSamples } from '@/lib/edoctor'
-import { finding as grpFinding } from '@/lib/grp'
+import { finding as grpFinding, pgRest } from '@/lib/grp'
 import { TableIndex } from './table-index'
 import { SchemaPanel } from './schema-panel'
 import { RowsPanel } from './rows-panel'
@@ -16,9 +16,10 @@ import { OracleStrip } from './oracle-strip'
 import { ExportButton } from './export-button'
 import { StatusPanel } from './status-panel'
 import { GrpView } from './grp-view'
+import { GrpRestView } from './grp-rest-view'
 
 type Tab = 'finding' | 'status' | 'access' | 'admin' | 'people' | 'schema' | 'rows' | 'method'
-type Scope = 'edoctor' | 'grp'
+type Scope = 'edoctor' | 'grp' | 'pgrest'
 
 const TABS: Array<{ id: Tab; label: string; icon: typeof Database }> = [
   { id: 'finding', label: 'Находка', icon: FileWarning },
@@ -34,6 +35,7 @@ const TABS: Array<{ id: Tab; label: string; icon: typeof Database }> = [
 const SCOPES: Array<{ id: Scope; label: string }> = [
   { id: 'edoctor', label: 'F-13 · bsl.by' },
   { id: 'grp', label: 'F-14 · grp.nalog.gov.by' },
+  { id: 'pgrest', label: 'F-18 · grp REST' },
 ]
 
 export function DumpViewer() {
@@ -63,7 +65,11 @@ export function DumpViewer() {
         <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
             <span className="rounded-sm bg-critical px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.1em] text-background">
-              {scope === 'edoctor' ? target.severity : grpFinding.severity}
+              {scope === 'edoctor'
+                ? target.severity
+                : scope === 'grp'
+                  ? grpFinding.severity
+                  : pgRest.severity}
             </span>
             <div role="tablist" aria-label="Находки отчёта" className="flex items-center gap-1">
               {SCOPES.map((item) => (
@@ -107,7 +113,7 @@ export function DumpViewer() {
                   <dd className="text-foreground">{target.capturedAt}</dd>
                 </div>
               </>
-            ) : (
+            ) : scope === 'grp' ? (
               <>
                 <div className="flex gap-1.5">
                   <dt>finding</dt>
@@ -130,6 +136,27 @@ export function DumpViewer() {
                   <dd className="text-foreground">{grpFinding.capturedAt}</dd>
                 </div>
               </>
+            ) : (
+              <>
+                <div className="flex gap-1.5">
+                  <dt>finding</dt>
+                  <dd className="text-foreground">{pgRest.id}</dd>
+                </div>
+                <div className="flex gap-1.5">
+                  <dt>вектор</dt>
+                  <dd className="text-foreground">REST · поле operation</dd>
+                </div>
+                <div className="flex gap-1.5">
+                  <dt>база</dt>
+                  <dd className="text-foreground">
+                    {pgRest.database.engine} · {pgRest.database.name}
+                  </dd>
+                </div>
+                <div className="flex gap-1.5">
+                  <dt>съём</dt>
+                  <dd className="text-foreground">{pgRest.capturedAt}</dd>
+                </div>
+              </>
             )}
           </dl>
 
@@ -149,6 +176,10 @@ export function DumpViewer() {
       {scope === 'grp' ? (
         <main className="mx-auto w-full max-w-[110rem] flex-1 px-4 py-5 sm:px-6">
           <GrpView />
+        </main>
+      ) : scope === 'pgrest' ? (
+        <main className="mx-auto w-full max-w-[110rem] flex-1 px-4 py-5 sm:px-6">
+          <GrpRestView />
         </main>
       ) : (
         <div className="mx-auto grid w-full max-w-[110rem] flex-1 grid-cols-1 gap-0 px-0 lg:grid-cols-[17rem_1fr]">

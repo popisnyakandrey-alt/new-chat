@@ -18,6 +18,7 @@ import privilegesRaw from '@/data/grp/privileges.json'
 import schemaTablesRaw from '@/data/grp/schema_tables.json'
 import schemaProfileRaw from '@/data/grp/schema_profile.json'
 import schemaColumnsRaw from '@/data/grp/schema_columns.json'
+import pgRestRaw from '@/data/grp/pg_rest.json'
 
 export type GrpVector = {
   dto: string
@@ -236,6 +237,61 @@ export type GrpInventoryDoc = {
   tables: Record<string, GrpInventoryTable>
   tableOrder?: string[]
   scope?: Record<string, boolean>
+}
+
+export type GrpRestDoc = {
+  id: string
+  capturedAt: string
+  host: string
+  endpoint: string
+  service: string
+  severity: string
+  summary: string
+  request: {
+    contentType: string
+    body: string
+    note: string
+    fields: string[][]
+  }
+  oracle: {
+    trueRows: number
+    falseRows: number
+    note: string
+    channels: Array<{ name: string; cost: string; detail: string }>
+  }
+  database: {
+    engine: string
+    name: string
+    tables?: number
+    schemas?: string | null
+    schemaCount: number
+    keywordProbes: Record<string, number>
+    note: string
+  }
+  evidence: Array<{ label: string; request: string; observed: string }>
+  timing: string[][]
+  dataset: {
+    table: string
+    rows: number
+    fields: string[]
+    filled: Record<string, number>
+    individuals: number
+    entities: number
+    sample: Array<{
+      vunp: number
+      name: string
+      kind: string
+      dreg?: string | null
+      vpadres?: string | null
+      vmns: string
+    }>
+    note: string
+  }
+  limits: string[]
+  unreachable: string[]
+  method: string[]
+  impact: string[]
+  fix: string[]
 }
 
 export type GrpSubjectField = {
@@ -495,6 +551,7 @@ export const sourceQuery = sourceQueryRaw as GrpSourceQueryDoc
 export const schemaTables = schemaTablesRaw as GrpSchemaTablesDoc
 export const schemaProfile = schemaProfileRaw as GrpSchemaProfileDoc
 export const schemaColumns = schemaColumnsRaw as GrpSchemaColumnsDoc
+export const pgRest = pgRestRaw as GrpRestDoc
 
 export function schemaTableRows(): GrpSchemaTableRow[] {
   const profiles = schemaProfile.tables ?? {}
