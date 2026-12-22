@@ -61,7 +61,7 @@ def extract_int(expression, name="Владимир", unp="100235551"):
             break
     while lo + 1 < hi:
         mid = (lo + hi) // 2
-        verdict = truth(f"(SELECT {expression})>{mid}", name, unp)
+        verdict = truth(f"(SELECT {expression})>={mid}", name, unp)
         if verdict is None:
             return None
         if verdict:

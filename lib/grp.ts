@@ -266,6 +266,7 @@ export type GrpRestDoc = {
     schemas?: string | null
     schemaCount: number
     keywordProbes: Record<string, number>
+    provisional?: boolean
     note: string
   }
   evidence: Array<{ label: string; request: string; observed: string }>
@@ -274,6 +275,7 @@ export type GrpRestDoc = {
     table: string
     rows: number
     fields: string[]
+    fieldNotes: Record<string, string>
     filled: Record<string, number>
     individuals: number
     entities: number

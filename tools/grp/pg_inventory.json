@@ -1,3 +1,7 @@
 {
- "table_count": 1234
+ "table_count": 1234,
+ "texts": {
+  "schemas": "cron,information_schema,mns,pg_catalog,publi"
+ },
+ "schemas": "cron,information_schema,mns,pg_catalog,publi"
 }

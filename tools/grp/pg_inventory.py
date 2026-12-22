@@ -79,7 +79,7 @@ def oracle_int(expression):
             break
     while lo + 1 < hi:
         mid = (lo + hi) // 2
-        verdict = truth(f"(SELECT {expression})>{mid}")
+        verdict = truth(f"(SELECT {expression})>={mid}")
         if verdict is None:
             return None
         if verdict:

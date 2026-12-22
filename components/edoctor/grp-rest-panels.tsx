@@ -172,6 +172,11 @@ export function GrpRestDatabasePanel() {
             ['Схемы', db.schemas ?? '—'],
           ]}
         />
+        {db.provisional ? (
+          <p className="mt-2 inline-block rounded-sm border border-warn/40 px-2 py-0.5 font-mono text-[11px] text-warn">
+            числа предварительные — требуется пересчёт
+          </p>
+        ) : null}
         <p className="mt-2">{db.note}</p>
       </Section>
 
@@ -219,6 +224,9 @@ export function GrpRestDataPanel() {
           {data.fields.map((field) => (
             <li key={field} className="flex flex-wrap items-baseline gap-x-3 py-1">
               <span className="font-mono text-[12px] text-foreground">{field}</span>
+              <span className="text-[12px] text-muted-foreground">
+                {data.fieldNotes[field]}
+              </span>
               <span className="font-mono text-[11px] text-muted-foreground">
                 заполнено {data.filled[field]} из {data.rows}
               </span>
