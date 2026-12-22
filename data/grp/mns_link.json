@@ -1,0 +1,87 @@
+{
+ "generatedAt": "2026-12-22T16:45:00Z",
+ "question": "Хранятся ли в экземпляре пароли и есть ли связь с МНС",
+ "session": {
+  "sqlUser": "API_MNS_PORTAL",
+  "appSchema": "API_MNS_PORTAL",
+  "appSchemaColumns": 3219,
+  "schemasVisible": 38
+ },
+ "passwords": {
+  "appSchema": {
+   "PASSWORD": false,
+   "CRED": false,
+   "HASH": false,
+   "PWD": false,
+   "AUTH": false,
+   "LOGIN": false,
+   "PASS": true,
+   "PASS_note": "VPASSINF (паспортные данные) и PASSERIA (паспорт, серия) — персональные данные, не учётные записи"
+  },
+  "allSchemas": {
+   "sourceLinesWithPassword": true,
+   "ownerOfThoseLines": "SYS",
+   "ownerCountOfThoseLines": 1,
+   "mnsSchemaHasThem": false,
+   "appSchemaHasThem": false,
+   "columnsPwd": true,
+   "columnsPwdOwner": "SYS",
+   "columnsAuth": true,
+   "columnsAuthOwner": "SYS",
+   "objectNamedPassword": true,
+   "objectNamedPasswordOwner": "SYS",
+   "verdict": "Паролей в данных нет: все срабатывания принадлежат SYS (системный словарь Oracle — DBA_USERS и подобные представления)"
+  },
+  "appSource": {
+   "password": false,
+   "identifiedBy": false,
+   "getConnection": false,
+   "setPassword": false,
+   "jdbc": false,
+   "verdict": "Пароль веб-части в базе не лежит: ни строки подключения, ни DDL-идентификации пользователя в исходниках схемы нет"
+  },
+  "credentialsObjects": {
+   "vpusrlistT00003": "пусто (нет списка пользователей/паролей)",
+   "declarationSignTax": "есть (подпись/ЭЦП), это не пароль",
+   "tpu11010Nkey": "не прочитано (таймаут чтения)"
+  }
+ },
+ "mnsLink": {
+  "direct": true,
+  "evidence": [
+   {"what": "SQL-сессия приложения", "value": "API_MNS_PORTAL — схема владельца приложения ЕГРЗ"},
+   {"what": "права учётной записи", "value": "SELECT ANY TABLE, CREATE ANY VIEW, CREATE ANY DIRECTORY; роль DBA выдана, но в сессии не включена"},
+   {"what": "порты экземпляра", "value": "1521, 1522, 8080 открыты наружу"},
+   {"what": "журнал выгрузки МНС EXPORT000087.USER_NAME", "value": "API_MNS_PORTAL"},
+   {"what": "журнал выгрузки МНС EXPORT000087.USER_DIRECTORY", "value": "DATA_PUMP_DIR (объект DIRECTORY)"},
+   {"what": "журнал выгрузки МНС EXPORT000087.USER_FILE_NAME", "value": "edeclfl_declaration.DMP — дамп таблицы DECLARATION"},
+   {"what": "оператор записи MNS04005.VUSER", "value": "300_KROHOV ANDREI MIHAILOVICH"},
+   {"what": "оператор записи MNS04001.VUSER", "value": "1BASOVA OLQGA VASILQEVNA"},
+   {"what": "исходник приложения", "value": "vpLOGON_TIME — логон веб-части в ЕГРЗ"}
+  ],
+  "exfiltrationClosed": [
+   "EXECUTE на UTL_FILE, UTL_HTTP, DBMS_SCHEDULER не выдан — файлы из DIRECTORY и HTTP недоступны",
+   "DB_LINKS в схеме нет",
+   "в JOB_ACTION заданий строк подключения нет"
+  ],
+  "openLead": "Пакет-обёртка JDBC PRIVATE_JDBC_WRAPPER в чужой схеме экземпляра — единственное вероятное место со строкой подключения (логин/пароль). Тело пакета не прочитано: чтение через 'or'-режим даёт полный просмотр реестра (1,6–6,5 с на пробу), нужна оптимизация"
+ },
+ "tools": [
+  "tools/grp/cred_mns.py",
+  "tools/grp/pass_src.py",
+  "tools/grp/pass_read.py",
+  "tools/grp/pass_read2.py",
+  "tools/grp/pass_owner2.py",
+  "tools/grp/pass_tables.py"
+ ],
+ "data": [
+  "data/grp/cred_mns.json",
+  "data/grp/pass_read.json",
+  "data/grp/pass_read2.json",
+  "data/grp/pass_owner2.json",
+  "data/grp/pass_owner3.json",
+  "data/grp/pass_owner4.json",
+  "data/grp/pass_tables.json",
+  "data/grp/pass_src.json"
+ ]
+}

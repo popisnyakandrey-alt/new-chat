@@ -1,0 +1,29 @@
+{
+ "generatedAt": "2026-12-22T15:43:50Z",
+ "results": {
+  "колонка PASSWORD (все схемы)": null,
+  "колонка PWD (все схемы)": true,
+  "колонка HASH (все схемы)": true,
+  "колонка LOGIN (все схемы)": null,
+  "колонка SECRET (все схемы)": null,
+  "колонка CRED (все схемы)": true,
+  "колонка TOKEN (все схемы)": null,
+  "колонка AUTH (все схемы)": true,
+  "колонка DB_LINK (все схемы)": null,
+  "исходники: 'assword'": true,
+  "исходники: 'IDENTIFIED'": false,
+  "исходники: 'jdb'": true,
+  "исходники схемы: 'assword'": false,
+  "исходники схемы: 'PRIVATE_JDBC'": false,
+  "T__00003.VPUSRLIST — список пользователей": false,
+  "EXPORT000087.USER_NAME": true,
+  "EXPORT000087.USER_DIRECTORY": true,
+  "EXPORT000087.USER_FILE_NAME": true,
+  "MNS04005.VUSER — оператор записи": true,
+  "TPU11010.NKEY — ключ": null,
+  "DECLARATION.SIGN_TAX — подпись": true,
+  "схем в экземпляре": true
+ },
+ "requests": 16,
+ "seconds": 193.2
+}

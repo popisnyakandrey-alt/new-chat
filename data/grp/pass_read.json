@@ -1,0 +1,17 @@
+{
+ "values": {
+  "owner_jdbc": "",
+  "name_jdbc": "",
+  "owner_password_src": "",
+  "name_password_src": "",
+  "owner_password_obj": "",
+  "owner_user_obj": "",
+  "export_user_name": "API_MNS_PORTAL",
+  "export_user_dir": "DATA_PUMP_DIR",
+  "export_file_name": "edeclfl_declaration.DMP",
+  "mns04005_vuser": "300_KROHOV ANDREI MIHAILOVICH",
+  "tpu11010_nkey": "ошибка: The read operation timed out"
+ },
+ "requests": 743,
+ "seconds": 288.8
+}

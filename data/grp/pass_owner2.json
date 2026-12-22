@@ -1,0 +1,20 @@
+{
+ "probes": {
+  "колонка PASSWORD: ровно одна": "не помещается",
+  "колонка PASSWORD: есть": true,
+  "колонка PWD: ровно одна": false,
+  "колонка PWD: две и больше": false,
+  "колонка PWD у SYS": true,
+  "колонка PWD у схемы MNS": "не помещается",
+  "колонка AUTH у SYS": "не помещается",
+  "колонка AUTH у схемы MNS": "не помещается",
+  "исходники «assword»: один владелец": true,
+  "исходники «assword»: SYS": true,
+  "исходники «assword»: схема MNS": false,
+  "исходники «assword»: схема API": false,
+  "объект PASSWORD: один владелец": "не помещается",
+  "объект PASSWORD у SYS": true
+ },
+ "requests": 9,
+ "seconds": 99.7
+}
