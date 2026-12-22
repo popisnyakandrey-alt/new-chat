@@ -1,0 +1,54 @@
+{
+ "encoding": "utf-8",
+ "results": [
+  {
+   "label": "контроль 1=1",
+   "cond": "1=1",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.35
+  },
+  {
+   "label": "PIPE ожидание 0 с",
+   "cond": "DBMS_PIPE.RECEIVE_MESSAGE('NOPE',0)=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.57
+  },
+  {
+   "label": "PIPE ожидание 1 с",
+   "cond": "DBMS_PIPE.RECEIVE_MESSAGE('NOPE',1)=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.58
+  },
+  {
+   "label": "PIPE ожидание 3 с",
+   "cond": "DBMS_PIPE.RECEIVE_MESSAGE('NOPE',3)=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.56
+  },
+  {
+   "label": "PIPE ожидание 6 с",
+   "cond": "DBMS_PIPE.RECEIVE_MESSAGE('NOPE',6)=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.57
+  },
+  {
+   "label": "PIPE ожидание 12 с",
+   "cond": "DBMS_PIPE.RECEIVE_MESSAGE('NOPE',12)=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.59
+  },
+  {
+   "label": "PIPE ожидание 20 с",
+   "cond": "DBMS_PIPE.RECEIVE_MESSAGE('NOPE',20)=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.58
+  }
+ ]
+}

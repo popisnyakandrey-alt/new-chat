@@ -1,0 +1,22 @@
+{
+ "out": "/vercel/share/v0-project/data/grp/probe_index_result.json",
+ "probes": [
+  {"label": "есть ли индекс на REESTRFL_RN", "cond": "EXISTS(SELECT 1 FROM USER_INDEXES WHERE TABLE_NAME='REESTRFL_RN')"},
+  {"label": "индекс на FULL_NAME", "cond": "EXISTS(SELECT 1 FROM USER_IND_COLUMNS WHERE TABLE_NAME='REESTRFL_RN' AND COLUMN_NAME='FULL_NAME')"},
+  {"label": "индекс на UNP", "cond": "EXISTS(SELECT 1 FROM USER_IND_COLUMNS WHERE TABLE_NAME='REESTRFL_RN' AND COLUMN_NAME='UNP')"},
+  {"label": "индекс на CLN", "cond": "EXISTS(SELECT 1 FROM USER_IND_COLUMNS WHERE TABLE_NAME='REESTRFL_RN' AND COLUMN_NAME='CLN')"},
+  {"label": "сколько индексов на REESTRFL_RN", "cond": "(SELECT COUNT(*) FROM USER_INDEXES WHERE TABLE_NAME='REESTRFL_RN') BETWEEN 1 AND 9"},
+  {"label": "буква М выжила в литерале", "cond": "LENGTH('М')=1"},
+  {"label": "код буквы М", "cond": "ASCII('М')=204"},
+  {"label": "буква О выжила", "cond": "LENGTH('О')=1"},
+  {"label": "код буквы О", "cond": "ASCII('О')=206"},
+  {"label": "буква Г выжила", "cond": "LENGTH('Г')=1"},
+  {"label": "код буквы Г", "cond": "ASCII('Г')=195"},
+  {"label": "две буквы МО", "cond": "ASCII(CONCAT('М','О'))=0"},
+  {"label": "DUMP буквы М (байты)", "cond": "INSTR(DUMP('М'),'204')!=0"},
+  {"label": "DUMP буквы О (байты)", "cond": "INSTR(DUMP('О'),'206')!=0"},
+  {"label": "DUMP буквы М UTF8 (208 188)", "cond": "INSTR(DUMP('М'),'208 188')!=0"},
+  {"label": "DUMP(имя) в таблице: длина", "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE LENGTH(FULL_NAME) BETWEEN 20 AND 40)"},
+  {"label": "в таблице есть строка с М в начале", "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE ASCII(SUBSTR(FULL_NAME,1,1))=204)"}
+ ]
+}

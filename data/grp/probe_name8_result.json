@@ -1,0 +1,62 @@
+{
+ "encoding": "utf-8",
+ "results": [
+  {
+   "label": "Q1 строка 100870774: первый символ Г (CHR 195)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND SUBSTR(FULL_NAME,1,1)=CHR(195))",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.78
+  },
+  {
+   "label": "Q2 строка 100870774: второй символ о нижний (CHR 238)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND SUBSTR(FULL_NAME,2,1)=CHR(238))",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.78
+  },
+  {
+   "label": "Q3 строка 100870774: второй символ О верхний (CHR 208)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND SUBSTR(FULL_NAME,2,1)=CHR(208))",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 1.78
+  },
+  {
+   "label": "Q4 строка 100870774: длина ФИО = 22",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND LENGTH(FULL_NAME)=22)",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.77
+  },
+  {
+   "label": "Q5 строка 100870774: длина ФИО = 20",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND LENGTH(FULL_NAME)=20)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 1.77
+  },
+  {
+   "label": "Q6 в реестре есть подстрока Го (CHR 195,238)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,CONCAT(CHR(195),CHR(238)))!=0)",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.78
+  },
+  {
+   "label": "Q7 в реестре есть М и и подряд (CHR 204,232)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,CONCAT(CHR(204),CHR(232)))!=0)",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.78
+  },
+  {
+   "label": "Q8 в реестре есть Мисте (CHR 204,232,241,242)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,CONCAT(CHR(204),CONCAT(CHR(232),CONCAT(CHR(241),CHR(242)))))!=0)",
+   "error": "условие 119 байт",
+   "bytes": 0,
+   "ok": null,
+   "elapsed": 0.0
+  }
+ ]
+}

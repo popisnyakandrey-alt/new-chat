@@ -1,0 +1,44 @@
+{
+ "encoding": "utf-8",
+ "results": [
+  {
+   "label": "МИСТЕЧКО ВЛАДИСЛАВ (hex верх)",
+   "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE20C2CBC0C4C8D1CBC0C2')!=0",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 5.996392250061035,
+   "size": 84
+  },
+  {
+   "label": "ВЛАДИСЛАВ ПАВЛОВИЧ (hex верх)",
+   "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'C2CBC0C4C8D1CBC0C220CFC0C2CBCEC2C8D7')!=0",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 6.089914321899414,
+   "size": 84
+  },
+  {
+   "label": "МИСТЕЧКО ПАВЛОВИЧ (hex верх)",
+   "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE20CFC0C2CBCEC2C8D7')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 6.030192852020264,
+   "size": 82
+  },
+  {
+   "label": "МИСТЕЧКО ВЛАДИСЛАВ ПАВЛОВИЧ (hex верх, кусок)",
+   "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE20C2CBC0C4C8D1CBC0C220CFC0C2CBCEC2C8D7')!=0",
+   "skip": "длина 102 Б"
+  },
+  {
+   "label": "счётчик людей с фамилией МИСТЕЧКО",
+   "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE')!=0) BETWEEN 1 AND 100",
+   "skip": "длина 123 Б"
+  },
+  {
+   "label": "счётчик МИСТЕЧКО + ВЛАДИСЛАВ",
+   "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE20C2CBC0C4C8D1CBC0C2')!=0) BETWEEN 1 AND 100",
+   "skip": "длина 143 Б"
+  }
+ ]
+}

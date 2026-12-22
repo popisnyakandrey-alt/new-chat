@@ -1,0 +1,127 @@
+{
+ "encoding": "utf-8",
+ "results": [
+  {
+   "label": "есть ли индекс на REESTRFL_RN",
+   "cond": "EXISTS(SELECT 1 FROM USER_INDEXES WHERE TABLE_NAME='REESTRFL_RN')",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.74
+  },
+  {
+   "label": "индекс на FULL_NAME",
+   "cond": "EXISTS(SELECT 1 FROM USER_IND_COLUMNS WHERE TABLE_NAME='REESTRFL_RN' AND COLUMN_NAME='FULL_NAME')",
+   "error": "условие 97 байт",
+   "bytes": 0,
+   "ok": null,
+   "elapsed": 0.0
+  },
+  {
+   "label": "индекс на UNP",
+   "cond": "EXISTS(SELECT 1 FROM USER_IND_COLUMNS WHERE TABLE_NAME='REESTRFL_RN' AND COLUMN_NAME='UNP')",
+   "error": "условие 91 байт",
+   "bytes": 0,
+   "ok": null,
+   "elapsed": 0.0
+  },
+  {
+   "label": "индекс на CLN",
+   "cond": "EXISTS(SELECT 1 FROM USER_IND_COLUMNS WHERE TABLE_NAME='REESTRFL_RN' AND COLUMN_NAME='CLN')",
+   "error": "условие 91 байт",
+   "bytes": 0,
+   "ok": null,
+   "elapsed": 0.0
+  },
+  {
+   "label": "сколько индексов на REESTRFL_RN",
+   "cond": "(SELECT COUNT(*) FROM USER_INDEXES WHERE TABLE_NAME='REESTRFL_RN') BETWEEN 1 AND 9",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 2.07
+  },
+  {
+   "label": "буква М выжила в литерале",
+   "cond": "LENGTH('М')=1",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.4
+  },
+  {
+   "label": "код буквы М",
+   "cond": "ASCII('М')=204",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.57
+  },
+  {
+   "label": "буква О выжила",
+   "cond": "LENGTH('О')=1",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.39
+  },
+  {
+   "label": "код буквы О",
+   "cond": "ASCII('О')=206",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.56
+  },
+  {
+   "label": "буква Г выжила",
+   "cond": "LENGTH('Г')=1",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.39
+  },
+  {
+   "label": "код буквы Г",
+   "cond": "ASCII('Г')=195",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.39
+  },
+  {
+   "label": "две буквы МО",
+   "cond": "ASCII(CONCAT('М','О'))=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.19
+  },
+  {
+   "label": "DUMP буквы М (байты)",
+   "cond": "INSTR(DUMP('М'),'204')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.19
+  },
+  {
+   "label": "DUMP буквы О (байты)",
+   "cond": "INSTR(DUMP('О'),'206')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.19
+  },
+  {
+   "label": "DUMP буквы М UTF8 (208 188)",
+   "cond": "INSTR(DUMP('М'),'208 188')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.2
+  },
+  {
+   "label": "DUMP(имя) в таблице: длина",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE LENGTH(FULL_NAME) BETWEEN 20 AND 40)",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.3
+  },
+  {
+   "label": "в таблице есть строка с М в начале",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE ASCII(SUBSTR(FULL_NAME,1,1))=204)",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.49
+  }
+ ]
+}

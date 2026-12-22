@@ -190,6 +190,7 @@ def probe_once(cond, mode):
 
 
 def main():
+    global UNP, FIO, OUTPATH, LOGPATH
     budget = 600.0
     only_table = None
     for i, arg in enumerate(sys.argv):
@@ -197,6 +198,13 @@ def main():
             budget = float(sys.argv[i + 1])
         if arg == '--table' and i + 1 < len(sys.argv):
             only_table = sys.argv[i + 1]
+        if arg == '--unp' and i + 1 < len(sys.argv):
+            UNP = sys.argv[i + 1]
+        if arg == '--fio' and i + 1 < len(sys.argv):
+            FIO = sys.argv[i + 1]
+        if arg == '--out' and i + 1 < len(sys.argv):
+            OUTPATH = sys.argv[i + 1]
+            LOGPATH = os.path.splitext(OUTPATH)[0] + '.log'
     started = time.time()
     DEADLINE[0] = started + budget
     open(LOGPATH, 'w').close()

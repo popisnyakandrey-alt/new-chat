@@ -93,19 +93,23 @@ def request(frame, timeout=20):
 _SESSION = threading.local()
 
 
-def session_request(frame, timeout=20):
+def session_request(frame, timeout=20, encoding='utf-8'):
     """То же, но соединение переиспользуется внутри потока.
 
-    Ручкопожатие TLS стоит заметно дороже самого запроса, а перебор проб
+    Рукопожатие TLS стоит заметно дороже самого запроса, а перебор проб
     делает тысячи запросов подряд. Соединение на поток убирает эту цену из
     цикла; протухшее соединение переоткрывается автоматически.
+
+    encoding — кодировка тела запроса. По умолчанию utf-8. Значение 'cp1251'
+    нужно для кириллических литералов: база однобайтовая, и SQL-текст должен
+    нести байт cp1251, а не UTF-8 (иначе литерал не совпадёт с данными).
     """
     conn = getattr(_SESSION, 'conn', None)
     if conn is None:
         ctx = ssl.create_default_context()
         conn = http.client.HTTPSConnection(HOST, timeout=timeout, context=ctx)
         _SESSION.conn = conn
-    body = frame.encode('utf-8')
+    body = frame.encode(encoding)
     headers = {
         'Content-Type': 'text/x-gwt-rpc; charset=UTF-8',
         'X-GWT-Module-Base': MODULE_BASE,

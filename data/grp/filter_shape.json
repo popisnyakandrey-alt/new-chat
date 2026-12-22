@@ -1,0 +1,56 @@
+[
+ {
+  "label": "эталон: точный УНП + точное ФИО",
+  "kind": "ok",
+  "bytes": 245,
+  "records": 1
+ },
+ {
+  "label": "УНП короче (префикс CE)",
+  "kind": "notfound",
+  "bytes": 153,
+  "records": 0
+ },
+ {
+  "label": "УНП пустой",
+  "kind": "notfound",
+  "bytes": 153,
+  "records": 0
+ },
+ {
+  "label": "ФИО короче (префикс Мистечко)",
+  "kind": "notfound",
+  "bytes": 153,
+  "records": 0
+ },
+ {
+  "label": "ФИО пустое",
+  "kind": "notfound",
+  "bytes": 200,
+  "records": 0
+ },
+ {
+  "label": "ФИО в нижнем регистре",
+  "kind": "ok",
+  "bytes": 245,
+  "records": 1
+ },
+ {
+  "label": "ФИО с лишним пробелом в конце",
+  "kind": "notfound",
+  "bytes": 153,
+  "records": 0
+ },
+ {
+  "label": "префиксы вместе: CE + Ми",
+  "kind": "notfound",
+  "bytes": 153,
+  "records": 0
+ },
+ {
+  "label": "УНП из другого блока (101…)",
+  "kind": "notfound",
+  "bytes": 153,
+  "records": 0
+ }
+]

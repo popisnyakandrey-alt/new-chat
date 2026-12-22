@@ -1,0 +1,68 @@
+{
+ "encoding": "cp1251",
+ "results": [
+  {
+   "label": "контроль: реестр, имя Готовко",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Готовко')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.74
+  },
+  {
+   "label": "контроль: реестр, есть хоть одно FULL_NAME",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE FULL_NAME IS NOT NULL)",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.75
+  },
+  {
+   "label": "реестр: фамилия Мистечко",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Мистечко')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.83
+  },
+  {
+   "label": "реестр: фамилия МИСТЕЧКО",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'МИСТЕЧКО')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.68
+  },
+  {
+   "label": "реестр: имя Владислав",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Владислав')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.66
+  },
+  {
+   "label": "реестр: отчество Павлович",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Павлович')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.58
+  },
+  {
+   "label": "реестр: полное ФИО целиком",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Мистечко Владислав Павлович')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.4
+  },
+  {
+   "label": "детали: TNS04001 Мистечко",
+   "cond": "EXISTS(SELECT 1 FROM TNS04001 WHERE INSTR(VNAIMP,'Мистечко')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 16.98
+  },
+  {
+   "label": "детали: TNS04001 полное ФИО",
+   "cond": "EXISTS(SELECT 1 FROM TNS04001 WHERE INSTR(VNAIMP,'Мистечко Владислав Павлович')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 15.23
+  }
+ ]
+}

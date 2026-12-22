@@ -1,0 +1,11 @@
+{
+ "out": "/vercel/share/v0-project/data/grp/probe_mistecho2_result.json",
+ "probes": [
+  {"label": "МИСТЕЧКО ВЛАДИСЛАВ (hex верх)", "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE20C2CBC0C4C8D1CBC0C2')!=0"},
+  {"label": "ВЛАДИСЛАВ ПАВЛОВИЧ (hex верх)", "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'C2CBC0C4C8D1CBC0C220CFC0C2CBCEC2C8D7')!=0"},
+  {"label": "МИСТЕЧКО ПАВЛОВИЧ (hex верх)", "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE20CFC0C2CBCEC2C8D7')!=0"},
+  {"label": "МИСТЕЧКО ВЛАДИСЛАВ ПАВЛОВИЧ (hex верх, кусок)", "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE20C2CBC0C4C8D1CBC0C220CFC0C2CBCEC2C8D7')!=0"},
+  {"label": "счётчик людей с фамилией МИСТЕЧКО", "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE')!=0) BETWEEN 1 AND 100"},
+  {"label": "счётчик МИСТЕЧКО + ВЛАДИСЛАВ", "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE20C2CBC0C4C8D1CBC0C2')!=0) BETWEEN 1 AND 100"}
+ ]
+}

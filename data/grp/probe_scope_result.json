@@ -1,0 +1,79 @@
+{
+ "encoding": "utf-8",
+ "results": [
+  {
+   "label": "область видимости: SUBSTR(FULL_NAME,1,1)=CHR(195)",
+   "cond": "SUBSTR(FULL_NAME,1,1)=CHR(195)",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 2.4928219318389893,
+   "size": 39
+  },
+  {
+   "label": "область видимости: LENGTH(FULL_NAME)=22",
+   "cond": "LENGTH(FULL_NAME)=22",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 2.1933376789093018,
+   "size": 29
+  },
+  {
+   "label": "область видимости: UNP есть",
+   "cond": "UNP IS NOT NULL",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.072312593460083,
+   "size": 24
+  },
+  {
+   "label": "Oracle UPPER по-кириллице (ASCII 208)",
+   "cond": "ASCII(UPPER(SUBSTR(FULL_NAME,2,1)))=208",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 3.1592164039611816,
+   "size": 48
+  },
+  {
+   "label": "Oracle UPPER по-кириллице (ASCII 238)",
+   "cond": "ASCII(UPPER(SUBSTR(FULL_NAME,2,1)))=238",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.2854995727539062,
+   "size": 48
+  },
+  {
+   "label": "hex-канал: RAWTOHEX + CAST_TO_RAW, префикс Го",
+   "cond": "INSTR(RAWTOHEX(UTL_RAW.CAST_TO_RAW(FULL_NAME)),'C3EE')!=0",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 22.296342849731445,
+   "size": 66
+  },
+  {
+   "label": "hex-канал: RAWTOHEX только",
+   "cond": "INSTR(RAWTOHEX(FULL_NAME),'C3EE')!=0",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 5.287958383560181,
+   "size": 45
+  },
+  {
+   "label": "DUMP-канал",
+   "cond": "INSTR(DUMP(FULL_NAME),'195')!=0",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 30.807696104049683,
+   "size": 40
+  },
+  {
+   "label": "hex в EXISTS: фамилия Мистечко (title)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(RAWTOHEX(UTL_RAW.CAST_TO_RAW(FULL_NAME)),'CCE8F1F2E5F7EAEE')!=0)",
+   "skip": "длина 118 Б"
+  },
+  {
+   "label": "hex в EXISTS: фамилия МИСТЕЧКО (upper)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(RAWTOHEX(UTL_RAW.CAST_TO_RAW(FULL_NAME)),'CCC8D1D2C5D7CACE')!=0)",
+   "skip": "длина 118 Б"
+  }
+ ]
+}

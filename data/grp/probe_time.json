@@ -1,0 +1,14 @@
+{
+ "out": "/vercel/share/v0-project/data/grp/probe_time_result.json",
+ "probes": [
+  {"label": "контроль: 1=1", "cond": "1=1"},
+  {"label": "DBMS_LOCK.SLEEP(0)", "cond": "DBMS_LOCK.SLEEP(0)=0"},
+  {"label": "DBMS_LOCK.SLEEP(2)", "cond": "DBMS_LOCK.SLEEP(2)=0"},
+  {"label": "DBMS_LOCK.SLEEP(5)", "cond": "DBMS_LOCK.SLEEP(5)=0"},
+  {"label": "DBMS_SESSION.SLEEP(2)", "cond": "DBMS_SESSION.SLEEP(2)=0"},
+  {"label": "DBMS_SESSION.SLEEP(5)", "cond": "DBMS_SESSION.SLEEP(5)=0"},
+  {"label": "генератор 100 тыс. строк", "cond": "(SELECT COUNT(*) FROM (SELECT LEVEL FROM DUAL CONNECT BY LEVEL<=100000)) BETWEEN 1 AND 200000"},
+  {"label": "генератор 5 млн строк", "cond": "(SELECT COUNT(*) FROM (SELECT LEVEL FROM DUAL CONNECT BY LEVEL<=5000000)) BETWEEN 1 AND 6000000"},
+  {"label": "генератор 20 млн строк", "cond": "(SELECT COUNT(*) FROM (SELECT LEVEL FROM DUAL CONNECT BY LEVEL<=20000000)) BETWEEN 1 AND 21000000"}
+ ]
+}

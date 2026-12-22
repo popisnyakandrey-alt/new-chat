@@ -1,0 +1,67 @@
+{
+ "encoding": "utf-8",
+ "results": [
+  {
+   "label": "T1 строка 100870774: FULL_NAME непусто",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND FULL_NAME IS NOT NULL)",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.78
+  },
+  {
+   "label": "T2 есть ли ФИО на букву Г (ASCII 195)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE ASCII(SUBSTR(FULL_NAME,1,1))=195)",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.78
+  },
+  {
+   "label": "T3 строка 100870774: первая буква Г",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND ASCII(SUBSTR(FULL_NAME,1,1))=195)",
+   "error": "условие 92 байт",
+   "bytes": 0,
+   "ok": null,
+   "elapsed": 0.0
+  },
+  {
+   "label": "T4 строка 100870774: Гот через CHR",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND INSTR(FULL_NAME,CONCAT(CHR(195),CONCAT(CHR(238),CHR(242))))!=0)",
+   "error": "условие 122 байт",
+   "bytes": 0,
+   "ok": null,
+   "elapsed": 0.0
+  },
+  {
+   "label": "T5 строка 100870774: литерал ГОТОВКО",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND INSTR(FULL_NAME,'ГОТОВКО')!=0)",
+   "error": "условие 96 байт",
+   "bytes": 0,
+   "ok": null,
+   "elapsed": 0.0
+  },
+  {
+   "label": "T6 строка 100870774: литерал Готовко",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND INSTR(FULL_NAME,'Готовко')!=0)",
+   "error": "условие 96 байт",
+   "bytes": 0,
+   "ok": null,
+   "elapsed": 0.0
+  },
+  {
+   "label": "T7 строка 100870774: длина FULL_NAME",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND LENGTH(FULL_NAME) BETWEEN 1 AND 100)",
+   "error": "условие 95 байт",
+   "bytes": 0,
+   "ok": null,
+   "elapsed": 0.0
+  },
+  {
+   "label": "T8 есть ли в реестре фамилия МИСТЕЧКО (CHR)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,CONCAT(CHR(204),CONCAT(CHR(232),CHR(241))))!=0)",
+   "error": "условие 102 байт",
+   "bytes": 0,
+   "ok": null,
+   "elapsed": 0.0
+  }
+ ]
+}

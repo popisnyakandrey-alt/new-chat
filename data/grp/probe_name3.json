@@ -1,0 +1,14 @@
+{
+ "out": "/vercel/share/v0-project/data/grp/probe_name3_result.json",
+ "probes": [
+  {"label": "контроль: FULL_NAME читается (непусто)", "cond": "INSTR(FULL_NAME,'x')!=0"},
+  {"label": "контроль: известное имя Готовко", "cond": "INSTR(FULL_NAME,'Готовко')!=0"},
+  {"label": "контроль: известное имя Готовко (EXISTS)", "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Готовко')!=0)"},
+  {"label": "фамилия Мистечко", "cond": "INSTR(FULL_NAME,'Мистечко')!=0"},
+  {"label": "фамилия МИСТЕЧКО", "cond": "INSTR(FULL_NAME,'МИСТЕЧКО')!=0"},
+  {"label": "имя Владислав", "cond": "INSTR(FULL_NAME,'Владислав')!=0"},
+  {"label": "отчество Павлович", "cond": "INSTR(FULL_NAME,'Павлович')!=0"},
+  {"label": "полное ФИО целиком", "cond": "INSTR(FULL_NAME,'Мистечко Владислав Павлович')!=0"},
+  {"label": "фамилия+имя подряд", "cond": "INSTR(FULL_NAME,'Мистечко Владислав')!=0"}
+ ]
+}

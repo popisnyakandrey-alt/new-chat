@@ -19,6 +19,7 @@ import schemaTablesRaw from '@/data/grp/schema_tables.json'
 import schemaProfileRaw from '@/data/grp/schema_profile.json'
 import schemaColumnsRaw from '@/data/grp/schema_columns.json'
 import pgRestRaw from '@/data/grp/pg_rest.json'
+import bulkRaw from '@/data/grp/bulk.json'
 
 export type GrpVector = {
   dto: string
@@ -533,6 +534,30 @@ export type GrpSchemaTableRow = {
   types: Record<string, string>
 }
 
+export type GrpBulkDoc = {
+  generatedAt: string
+  title: string
+  question: string
+  verdict: string
+  channels: Array<{ name: string; carries: string; why: string; bulk: boolean }>
+  cardProof: {
+    title: string
+    detail: string
+    rows: Array<{ case: string; bytes: number; verdict: string }>
+    conclusion: string
+  }
+  arithmetic: {
+    title: string
+    rows: Array<{ case: string; value: string }>
+    conclusion: string
+  }
+  credentialHunt: { title: string; done: string[]; next: string[]; tooling: string }
+  ifNoPassword: {
+    title: string
+    rows: Array<{ case: string; gain: string; note: string }>
+  }
+}
+
 export const finding = findpersonRaw as GrpFinding
 export const matrix = matrixRaw as MatrixDoc
 export const probeBodies = bodiesRaw as ProbeBodiesDoc
@@ -554,6 +579,7 @@ export const schemaTables = schemaTablesRaw as GrpSchemaTablesDoc
 export const schemaProfile = schemaProfileRaw as GrpSchemaProfileDoc
 export const schemaColumns = schemaColumnsRaw as GrpSchemaColumnsDoc
 export const pgRest = pgRestRaw as GrpRestDoc
+export const bulk = bulkRaw as GrpBulkDoc
 
 export function schemaTableRows(): GrpSchemaTableRow[] {
   const profiles = schemaProfile.tables ?? {}

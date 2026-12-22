@@ -1,0 +1,68 @@
+{
+ "encoding": "utf-8",
+ "results": [
+  {
+   "label": "контроль: 1=1",
+   "cond": "1=1",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.5491983890533447,
+   "size": 12
+  },
+  {
+   "label": "DBMS_LOCK.SLEEP(0)",
+   "cond": "DBMS_LOCK.SLEEP(0)=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.5734143257141113,
+   "size": 29
+  },
+  {
+   "label": "DBMS_LOCK.SLEEP(2)",
+   "cond": "DBMS_LOCK.SLEEP(2)=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.5733892917633057,
+   "size": 29
+  },
+  {
+   "label": "DBMS_LOCK.SLEEP(5)",
+   "cond": "DBMS_LOCK.SLEEP(5)=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.5808563232421875,
+   "size": 29
+  },
+  {
+   "label": "DBMS_SESSION.SLEEP(2)",
+   "cond": "DBMS_SESSION.SLEEP(2)=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.5679967403411865,
+   "size": 32
+  },
+  {
+   "label": "DBMS_SESSION.SLEEP(5)",
+   "cond": "DBMS_SESSION.SLEEP(5)=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.19644808769226074,
+   "size": 32
+  },
+  {
+   "label": "генератор 100 тыс. строк",
+   "cond": "(SELECT COUNT(*) FROM (SELECT LEVEL FROM DUAL CONNECT BY LEVEL<=100000)) BETWEEN 1 AND 200000",
+   "skip": "длина 102 Б"
+  },
+  {
+   "label": "генератор 5 млн строк",
+   "cond": "(SELECT COUNT(*) FROM (SELECT LEVEL FROM DUAL CONNECT BY LEVEL<=5000000)) BETWEEN 1 AND 6000000",
+   "skip": "длина 104 Б"
+  },
+  {
+   "label": "генератор 20 млн строк",
+   "cond": "(SELECT COUNT(*) FROM (SELECT LEVEL FROM DUAL CONNECT BY LEVEL<=20000000)) BETWEEN 1 AND 21000000",
+   "skip": "длина 106 Б"
+  }
+ ]
+}

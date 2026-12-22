@@ -1,0 +1,133 @@
+{
+ "encoding": "cp1251",
+ "results": [
+  {
+   "label": "контроль: строка 100870774 в реестре",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774')",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.9400570392608643,
+   "size": 64
+  },
+  {
+   "label": "CHR(238) — второй символ «о»",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND SUBSTR(FULL_NAME,2,1)=CHR(238))",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.9371652603149414,
+   "size": 99
+  },
+  {
+   "label": "литерал «о» в нижнем регистре",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND SUBSTR(FULL_NAME,2,1)='о')",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 1.9406158924102783,
+   "size": 94
+  },
+  {
+   "label": "литерал «О» в верхнем регистре",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND SUBSTR(FULL_NAME,2,1)='О')",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 1.9386236667633057,
+   "size": 94
+  },
+  {
+   "label": "FULL_NAME ~ Готовко (смешанный)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Готовко')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.7439050674438477,
+   "size": 78
+  },
+  {
+   "label": "FULL_NAME ~ ГОТОВКО (верхний)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'ГОТОВКО')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.1928536891937256,
+   "size": 78
+  },
+  {
+   "label": "UPPER(FULL_NAME) ~ ГОТОВКО",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(UPPER(FULL_NAME),'ГОТОВКО')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.5834052562713623,
+   "size": 85
+  },
+  {
+   "label": "UPPER(FULL_NAME) ~ МИСТЕЧКО",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(UPPER(FULL_NAME),'МИСТЕЧКО')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.582784652709961,
+   "size": 86
+  },
+  {
+   "label": "UPPER(FULL_NAME) ~ ВЛАДИСЛАВ",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(UPPER(FULL_NAME),'ВЛАДИСЛАВ')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.6065492630004883,
+   "size": 87
+  },
+  {
+   "label": "UPPER(FULL_NAME) ~ ПАВЛОВИЧ",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(UPPER(FULL_NAME),'ПАВЛОВИЧ')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.6809098720550537,
+   "size": 86
+  },
+  {
+   "label": "полное ФИО, смешанный регистр",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE FULL_NAME='Мистечко Владислав Павлович')",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 2.1854987144470215,
+   "size": 88
+  },
+  {
+   "label": "полное ФИО, верхний регистр",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE FULL_NAME='МИСТЕЧКО ВЛАДИСЛАВ ПАВЛОВИЧ')",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 2.1556077003479004,
+   "size": 88
+  },
+  {
+   "label": "UPPER(FULL_NAME) = полное ФИО верх",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UPPER(FULL_NAME)='МИСТЕЧКО ВЛАДИСЛАВ ПАВЛОВИЧ')",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 2.889159917831421,
+   "size": 95
+  },
+  {
+   "label": "подстрока: МИСТЕЧКО ВЛАДИСЛАВ (верх)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE SUBSTR(UPPER(FULL_NAME),1,17)='МИСТЕЧКО ВЛАДИСЛАВ')",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.563896417617798,
+   "size": 99
+  },
+  {
+   "label": "CHR(195) — первый символ «Г»",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774' AND SUBSTR(FULL_NAME,1,1)=CHR(195))",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.394484519958496,
+   "size": 99
+  },
+  {
+   "label": "имя таблицы в нижнем регистре (тест приведения)",
+   "cond": "EXISTS(SELECT 1 FROM reestrfl_rn WHERE UNP='100870774')",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.300806999206543,
+   "size": 64
+  }
+ ]
+}

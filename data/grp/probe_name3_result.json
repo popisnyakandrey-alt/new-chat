@@ -1,0 +1,68 @@
+{
+ "encoding": "utf-8",
+ "results": [
+  {
+   "label": "контроль: FULL_NAME читается (непусто)",
+   "cond": "INSTR(FULL_NAME,'x')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 2.88
+  },
+  {
+   "label": "контроль: известное имя Готовко",
+   "cond": "INSTR(FULL_NAME,'Готовко')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 2.76
+  },
+  {
+   "label": "контроль: известное имя Готовко (EXISTS)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Готовко')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.64
+  },
+  {
+   "label": "фамилия Мистечко",
+   "cond": "INSTR(FULL_NAME,'Мистечко')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 2.66
+  },
+  {
+   "label": "фамилия МИСТЕЧКО",
+   "cond": "INSTR(FULL_NAME,'МИСТЕЧКО')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 2.66
+  },
+  {
+   "label": "имя Владислав",
+   "cond": "INSTR(FULL_NAME,'Владислав')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 2.72
+  },
+  {
+   "label": "отчество Павлович",
+   "cond": "INSTR(FULL_NAME,'Павлович')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 2.75
+  },
+  {
+   "label": "полное ФИО целиком",
+   "cond": "INSTR(FULL_NAME,'Мистечко Владислав Павлович')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 2.53
+  },
+  {
+   "label": "фамилия+имя подряд",
+   "cond": "INSTR(FULL_NAME,'Мистечко Владислав')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 2.13
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "encoding": "utf-8",
+ "results": [
+  {
+   "label": "контроль: строка 100870774 существует",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774')",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.8
+  },
+  {
+   "label": "имя в колонке верхнее? ГОТОВКО напрямую",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'ГОТОВКО')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.67
+  },
+  {
+   "label": "имя в колонке смешанное? UPPER+ГОТОВКО",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(UPPER(FULL_NAME),'ГОТОВКО')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 4.19
+  },
+  {
+   "label": "ФИО целиком: ГОТОВКО ЕВА АЛЕКСЕЕВНА",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(UPPER(FULL_NAME),'ГОТОВКО ЕВА')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 4.07
+  },
+  {
+   "label": "фамилия МИСТЕЧКО",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(UPPER(FULL_NAME),'МИСТЕЧКО')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 4.14
+  },
+  {
+   "label": "фамилия МИСТЕЧКО (позиция 1)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE SUBSTR(UPPER(FULL_NAME),1,8)='МИСТЕЧКО')",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 3.82
+  },
+  {
+   "label": "имя ВЛАДИСЛАВ",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(UPPER(FULL_NAME),'ВЛАДИСЛАВ')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 4.03
+  },
+  {
+   "label": "отчество ПАВЛОВИЧ",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE INSTR(UPPER(FULL_NAME),'ПАВЛОВИЧ')!=0)",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 4.03
+  },
+  {
+   "label": "Мистечко+Владислав (префикс 17)",
+   "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE SUBSTR(UPPER(FULL_NAME),1,17)='МИСТЕЧКО ВЛАДИСЛАВ')",
+   "error": "условие 107 байт",
+   "bytes": 0,
+   "ok": null,
+   "elapsed": 0.0
+  }
+ ]
+}

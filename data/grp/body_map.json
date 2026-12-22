@@ -1,0 +1,82 @@
+[
+ {
+  "case": "карточка (точный УНП)",
+  "fio": "Готовко Ева Алексеевна",
+  "unp": "100870774",
+  "status": 200,
+  "bytes": 235,
+  "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"104\",\"Готовко Ева Алексеевна\",\"100870774\"],0,7]"
+ },
+ {
+  "case": "нет данных (неверный УНП)",
+  "fio": "Готовко Ева Алексеевна",
+  "unp": "x100870774",
+  "status": 200,
+  "bytes": 153,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+ },
+ {
+  "case": "инъекция 1=1",
+  "fio": "Готовко Ева Алексеевна",
+  "unp": "x'OR(1=1)--",
+  "status": 200,
+  "bytes": 107,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]"
+ },
+ {
+  "case": "инъекция с ложью",
+  "fio": "Готовко Ева Алексеевна",
+  "unp": "x'OR(1=1)AND'1'='2'--",
+  "status": 200,
+  "bytes": 153,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+ },
+ {
+  "case": "комментарий после точного УНП",
+  "fio": "Готовко Ева Алексеевна",
+  "unp": "100870774'--",
+  "status": 200,
+  "bytes": 107,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]"
+ },
+ {
+  "case": "конкатенация",
+  "fio": "Готовко Ева Алексеевна",
+  "unp": "100870774||''",
+  "status": 500,
+  "bytes": 57,
+  "body": "The call failed on the server; see server log for details"
+ },
+ {
+  "case": "повтор УНП",
+  "fio": "Готовко Ева Алексеевна",
+  "unp": "100870774'AND UNP='100870774",
+  "status": 200,
+  "bytes": 107,
+  "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]"
+ },
+ {
+  "case": "мусорный хвост",
+  "fio": "Готовко Ева Алексеевна",
+  "unp": "100870774x",
+  "status": 200,
+  "bytes": 153,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+ },
+ {
+  "case": "пустое поле УНП",
+  "fio": "Готовко Ева Алексеевна",
+  "unp": "",
+  "status": 200,
+  "bytes": 153,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+ },
+ {
+  "case": "пустое поле ФИО",
+  "fio": "",
+  "unp": "100870774",
+  "status": 200,
+  "bytes": 200,
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"Возникли сложности при поиске! Попробуйте позже повторить запрос.\"],0,7]"
+ }
+]

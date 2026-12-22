@@ -1,0 +1,14 @@
+{
+ "out": "/vercel/share/v0-project/data/grp/probe_name5_result.json",
+ "probes": [
+  {"label": "контроль: строка с УНП 100870774 есть", "cond": "EXISTS(SELECT 1 FROM REESTRFL_RN WHERE UNP='100870774')"},
+  {"label": "контроль: ГОТОВКО в UPPER(FULL_NAME)", "cond": "INSTR(UPPER(FULL_NAME),UNISTR('\\u0413\\u041e\\u0422\\u041e\\u0412\\u041a\\u041e'))!=0"},
+  {"label": "контроль: готовко (нижний литерал)", "cond": "INSTR(UPPER(FULL_NAME),UNISTR('\\u0433\\u043e\\u0442\\u043e\\u0432\\u043a\\u043e'))!=0"},
+  {"label": "МИСТЕЧКО в UPPER(FULL_NAME)", "cond": "INSTR(UPPER(FULL_NAME),UNISTR('\\u041c\\u0418\\u0421\\u0422\\u0415\\u0427\\u041a\\u041e'))!=0"},
+  {"label": "мистечко (нижний литерал)", "cond": "INSTR(UPPER(FULL_NAME),UNISTR('\\u043c\\u0438\\u0441\\u0442\\u0435\\u0447\\u043a\\u043e'))!=0"},
+  {"label": "ВЛАДИСЛАВ в UPPER(FULL_NAME)", "cond": "INSTR(UPPER(FULL_NAME),UNISTR('\\u0412\\u041b\\u0410\\u0414\\u0418\\u0421\\u041b\\u0410\\u0412'))!=0"},
+  {"label": "ПАВЛОВИЧ в UPPER(FULL_NAME)", "cond": "INSTR(UPPER(FULL_NAME),UNISTR('\\u041f\\u0410\\u0412\\u041b\\u041e\\u0412\\u0418\\u0427'))!=0"},
+  {"label": "префикс ФИО: МИСТЕЧКО (точное начало)", "cond": "SUBSTR(FULL_NAME,1,8)=UNISTR('\\u041c\\u0418\\u0421\\u0422\\u0415\\u0427\\u041a\\u041e')"},
+  {"label": "фамилия+имя: МИСТЕЧКО ВЛАДИСЛАВ", "cond": "INSTR(UPPER(FULL_NAME),UNISTR('\\u041c\\u0418\\u0421\\u0422\\u0415\\u0427\\u041a\\u041e \\u0412\\u041b\\u0410\\u0414\\u0418'))!=0"}
+ ]
+}

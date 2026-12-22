@@ -1,0 +1,13 @@
+{
+ "out": "/vercel/share/v0-project/data/grp/probe_name2_result.json",
+ "probes": [
+  {"label": "реестр: есть строка с FULL_NAME (контроль)", "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE FULL_NAME IS NOT NULL)>0"},
+  {"label": "реестр: Мистечко есть?", "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Мистечко')>0)>0"},
+  {"label": "реестр: МИСТЕЧКО есть?", "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'МИСТЕЧКО')>0)>0"},
+  {"label": "реестр: Владислав есть? (контроль)", "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Владислав')>0)>0"},
+  {"label": "реестр: Павлович есть? (контроль)", "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Павлович')>0)>0"},
+  {"label": "реестр: полное ФИО целиком", "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE INSTR(FULL_NAME,'Мистечко Владислав Павлович')>0)>0"},
+  {"label": "детали: TNS04001.VNAIMP содержит Мистечко", "cond": "(SELECT COUNT(*) FROM TNS04001 WHERE INSTR(VNAIMP,'Мистечко')>0)>0"},
+  {"label": "детали: TNS04001.VNAIMP полное ФИО", "cond": "(SELECT COUNT(*) FROM TNS04001 WHERE INSTR(VNAIMP,'Мистечко Владислав Павлович')>0)>0"}
+ ]
+}

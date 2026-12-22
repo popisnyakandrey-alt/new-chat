@@ -1,0 +1,82 @@
+[
+ {
+  "case": "ФИО целиком",
+  "fio": "Готовко Ева Алексеевна",
+  "status": 200,
+  "bytes": 235,
+  "verdict": "КАРТОЧКА",
+  "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"104\",\"Готовко Ева Алексеевна\",\"100870774\"],0,7]"
+ },
+ {
+  "case": "ФИО в верхнем регистре",
+  "fio": "ГОТОВКО ЕВА АЛЕКСЕЕВНА",
+  "status": 200,
+  "bytes": 235,
+  "verdict": "КАРТОЧКА",
+  "body": "//OK[7,6,0,0,0,0,5,4,0,0,3,1,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\",\"by.sws.grp.shared.dto.Data/3096416740\",\"\",\"104\",\"Готовко Ева Алексеевна\",\"100870774\"],0,7]"
+ },
+ {
+  "case": "ФИО только фамилия",
+  "fio": "Готовко",
+  "status": 200,
+  "bytes": 153,
+  "verdict": "ПУСТО",
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+ },
+ {
+  "case": "ФИО первые 6 букв",
+  "fio": "Готовк",
+  "status": 200,
+  "bytes": 153,
+  "verdict": "ПУСТО",
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+ },
+ {
+  "case": "ФИО одна буква",
+  "fio": "Г",
+  "status": 200,
+  "bytes": 153,
+  "verdict": "ПУСТО",
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+ },
+ {
+  "case": "ФИО без последней буквы",
+  "fio": "Готовко Ева Алексеевн",
+  "status": 200,
+  "bytes": 153,
+  "verdict": "ПУСТО",
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+ },
+ {
+  "case": "ФИО с пробелом в конце",
+  "fio": "Готовко Ева Алексеевна ",
+  "status": 200,
+  "bytes": 153,
+  "verdict": "ПУСТО",
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+ },
+ {
+  "case": "ФИО с % в конце",
+  "fio": "Готовко Ева Алексеевна%",
+  "status": 200,
+  "bytes": 154,
+  "verdict": "ОШИБКА",
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"Использование спецсимволов недопустимо.\"],0,7]"
+ },
+ {
+  "case": "ФИО с _ вместо буквы",
+  "fio": "Готовко Ева Алексеев_",
+  "status": 200,
+  "bytes": 153,
+  "verdict": "ПУСТО",
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+ },
+ {
+  "case": "ФИО с *, карточка не ждётся",
+  "fio": "*",
+  "status": 200,
+  "bytes": 153,
+  "verdict": "ПУСТО",
+  "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+ }
+]

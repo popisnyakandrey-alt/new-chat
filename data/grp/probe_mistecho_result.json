@@ -1,0 +1,79 @@
+{
+ "encoding": "utf-8",
+ "results": [
+  {
+   "label": "контроль: hex верхнего регистра (ГО)",
+   "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'C3CE')!=0",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 6.987105846405029,
+   "size": 52
+  },
+  {
+   "label": "МИСТЕЧКО, верхний регистр (фамилия)",
+   "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE')!=0",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 6.850426197052002,
+   "size": 64
+  },
+  {
+   "label": "МИСТЕЧКО, полное ФИО, верхний",
+   "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE20C2CBC0C4C8D1CBC0C220CFC0C2CBCEC2C8D7')!=0",
+   "skip": "длина 102 Б"
+  },
+  {
+   "label": "Мистечко, смешанный регистр (фамилия)",
+   "cond": "INSTR(RAWTOHEX(FULL_NAME),'CCE8F1F2E5F7EAEE')!=0",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 5.972006797790527,
+   "size": 57
+  },
+  {
+   "label": "Мистечко, полное ФИО, смешанный",
+   "cond": "INSTR(RAWTOHEX(FULL_NAME),'CCE8F1F2E5F7EAEE20C2EBA0E4E8F1EBA0E220CFE0E2EBEEE2E8F7')!=0",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 4.519168138504028,
+   "size": 95
+  },
+  {
+   "label": "ВЛАДИСЛАВ, верхний",
+   "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'C2CBC0C4C8D1CBC0C2')!=0",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 6.607839822769165,
+   "size": 66
+  },
+  {
+   "label": "ПАВЛОВИЧ, верхний",
+   "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CFC0C2CBCEC2C8D7')!=0",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 6.241002559661865,
+   "size": 64
+  },
+  {
+   "label": "МИСТЕЧКО + ПАВЛОВИЧ (фамилия+отчество)",
+   "cond": "INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CCC8D1D2C5D7CACE')!=0 AND INSTR(RAWTOHEX(UPPER(FULL_NAME)),'CFC0C2CBCEC2C8D7')!=0",
+   "skip": "длина 124 Б"
+  },
+  {
+   "label": "контроль ошибки: деление на ноль",
+   "cond": "1/0=1",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.20200037956237793,
+   "size": 14
+  },
+  {
+   "label": "контроль ошибки: несуществующая колонка",
+   "cond": "NO_SUCH_COLUMN_XYZ=1",
+   "ok": false,
+   "bytes": 153,
+   "elapsed": 0.20047664642333984,
+   "size": 29
+  }
+ ]
+}

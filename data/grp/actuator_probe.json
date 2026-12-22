@@ -1,0 +1,282 @@
+[
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/actuator",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/actuator/env",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/actuator/configprops",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/actuator/beans",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/actuator/health",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/actuator/metrics",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/actuator/info",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/actuator/heapdump",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/env",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/configprops",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/jmx",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/druid/index.html",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/druid/login.html",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/h2-console",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/console",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/admin",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/status",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/error",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/WEB-INF/web.xml",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/META-INF/context.xml",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/jdbc.properties",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/application.properties",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/application.yml",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/WEB-INF/classes/application.properties",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/WEB-INF/classes/application.yml",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/WEB-INF/classes/jdbc.properties",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/WEB-INF/classes/db.properties",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/WEB-INF/classes/datasource.properties",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/WEB-INF/classes/hibernate.properties",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/api/config",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/rest/config",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/swagger-ui.html",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/swagger-resources",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/v2/api-docs",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ },
+ {
+  "base": "https://grp.nalog.gov.by",
+  "path": "/v3/api-docs",
+  "status": 200,
+  "size": 680,
+  "hit": false,
+  "body": "<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <title>Поиск юридических лиц в ГРП РБ</title>\n  <base href=\"/grp/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n<link rel=\"stylesheet\" href=\"styles.8abd6c66ba5e0f9b9a13.css\"></head>\n\n<body>\n  <app-root></app-root>\n  <!-- build date: __date__ -->\n<script src=\"runtime.2dc4514d817ac54f1848.js\" defer></script><script src=\"polyfills.a767e7bdf58d264b93c0.js\" defer></script><script src=\"main.9b5b6a0f3e25f146c023.js\" defer></script></body>\n\n</html>\n"
+ }
+]

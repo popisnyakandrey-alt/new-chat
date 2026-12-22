@@ -14,10 +14,12 @@ import {
   Waypoints,
   Database,
   IdCard,
+  Layers,
 } from 'lucide-react'
 import { finding } from '@/lib/grp'
 import { GrpDataPanel } from './grp-data-panel'
 import { GrpPersonPanel } from './person-panel'
+import { GrpBulkPanel } from './grp-bulk-panel'
 import {
   GrpAppSearchPanel,
   GrpBodiesPanel,
@@ -42,6 +44,7 @@ type Tab =
   | 'person'
   | 'contour'
   | 'people'
+  | 'bulk'
   | 'speed'
   | 'app'
   | 'tables'
@@ -57,6 +60,7 @@ const TABS: Array<{ id: Tab; label: string; icon: typeof Table2 }> = [
   { id: 'person', label: 'Карточка', icon: IdCard },
   { id: 'contour', label: 'Контур', icon: Radar },
   { id: 'people', label: 'Выгрузка', icon: Users },
+  { id: 'bulk', label: 'Массово', icon: Layers },
   { id: 'speed', label: 'Темп', icon: Gauge },
   { id: 'app', label: 'Приложение', icon: Search },
   { id: 'tables', label: 'Таблицы', icon: ListChecks },
@@ -101,6 +105,7 @@ export function GrpView() {
       {tab === 'person' && <GrpPersonPanel />}
       {tab === 'contour' && <GrpContourPanel />}
       {tab === 'people' && <GrpPeoplePanel />}
+      {tab === 'bulk' && <GrpBulkPanel />}
       {tab === 'speed' && <GrpSpeedPanel />}
       {tab === 'app' && <GrpAppSearchPanel />}
       {tab === 'tables' && <GrpTablesPanel />}

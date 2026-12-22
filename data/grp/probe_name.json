@@ -1,0 +1,14 @@
+{
+ "out": "/vercel/share/v0-project/data/grp/probe_name_result.json",
+ "probes": [
+  {"label": "фамилия Мисте (смешанный)", "cond": "INSTR(FULL_NAME,CONCAT(CHR(204),CONCAT(CHR(232),CHR(241),CHR(242))))>0"},
+  {"label": "фамилия МИСТЕ (верхний)", "cond": "INSTR(FULL_NAME,CONCAT(CHR(204),CONCAT(CHR(200),CHR(209),CHR(210))))>0"},
+  {"label": "фамилия мисте (нижний)", "cond": "INSTR(FULL_NAME,CONCAT(CHR(236),CONCAT(CHR(232),CHR(241),CHR(242))))>0"},
+  {"label": "имя Влад (смешанный)", "cond": "INSTR(FULL_NAME,CONCAT(CHR(194),CONCAT(CHR(235),CHR(224),CHR(228))))>0"},
+  {"label": "отчество Павл (смешанный)", "cond": "INSTR(FULL_NAME,CONCAT(CHR(207),CONCAT(CHR(224),CHR(226),CHR(235))))>0"},
+  {"label": "контроль: известное имя Готов", "cond": "INSTR(FULL_NAME,CONCAT(CHR(195),CONCAT(CHR(238),CHR(242),CHR(238))))>0"},
+  {"label": "контроль: известное имя в верхнем", "cond": "INSTR(FULL_NAME,CONCAT(CHR(195),CONCAT(CHR(206),CHR(210),CHR(206))))>0"},
+  {"label": "Таблица TNS04001: Влад", "cond": "EXISTS(SELECT 1 FROM TNS04001 WHERE INSTR(VNAIMP,CONCAT(CHR(194),CONCAT(CHR(235),CHR(224),CHR(228))))>0)"},
+  {"label": "Таблица TNS04001: Мисте", "cond": "EXISTS(SELECT 1 FROM TNS04001 WHERE INSTR(VNAIMP,CONCAT(CHR(204),CONCAT(CHR(232),CHR(241),CHR(242))))>0)"}
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "encoding": "utf-8",
+ "results": [
+  {
+   "label": "базовая стоимость 1=1",
+   "cond": "1=1",
+   "ok": true,
+   "bytes": 107,
+   "elapsed": 1.4
+  },
+  {
+   "label": "сканирование ~1 тыс. строк",
+   "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE ROWNUM<=1000)>0",
+   "ok": false,
+   "bytes": 154,
+   "elapsed": 0.58
+  },
+  {
+   "label": "сканирование ~10 тыс. строк",
+   "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE ROWNUM<=10000)>0",
+   "ok": false,
+   "bytes": 154,
+   "elapsed": 0.57
+  },
+  {
+   "label": "сканирование ~100 тыс. строк",
+   "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE ROWNUM<=100000)>0",
+   "ok": false,
+   "bytes": 154,
+   "elapsed": 0.58
+  },
+  {
+   "label": "сканирование ~1 млн строк",
+   "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE ROWNUM<=1000000)>0",
+   "ok": false,
+   "bytes": 154,
+   "elapsed": 0.58
+  },
+  {
+   "label": "сканирование ~5 млн строк",
+   "cond": "(SELECT COUNT(*) FROM REESTRFL_RN WHERE ROWNUM<=5000000)>0",
+   "ok": false,
+   "bytes": 154,
+   "elapsed": 0.57
+  },
+  {
+   "label": "сканирование всей таблицы",
+   "cond": "(SELECT COUNT(*) FROM REESTRFL_RN)>0",
+   "ok": false,
+   "bytes": 154,
+   "elapsed": 0.58
+  }
+ ]
+}
