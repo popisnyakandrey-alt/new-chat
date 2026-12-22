@@ -1,0 +1,12 @@
+{
+ "reads": {
+  "min_export_table": "не помещается",
+  "max_export_table": "не помещается",
+  "min_role": "",
+  "max_role": "",
+  "min_dir_name": "ошибка: полезная нагрузка 102 B — лимит 100 B",
+  "max_dir_name": "ошибка: полезная нагрузка 102 B — лимит 100 B",
+  "min_job_id": "",
+  "max_job_id": ""
+ }
+}

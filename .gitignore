@@ -33,6 +33,8 @@ __pycache__/
 v0_memories/
 # состояние цепочек выгрузки — рабочий файл, восстанавливается прогоном
 data/grp/*.state.json
+# служебный stdout конвейеров проб (журналы проб *.log остаются в репозитории)
+data/grp/*.out
 data/edoctor/phaseD.log
 data/edoctor/phaseD.old.log
 data/grp/person_full.log

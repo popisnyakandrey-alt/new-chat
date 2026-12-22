@@ -1,0 +1,14 @@
+{
+ "recon": {
+  "password вне SYS": false,
+  "PASSWORD вне SYS": false,
+  "passwd вне SYS": false,
+  "PROXY вне SYS": false,
+  "UTL_FILE вне SYS": true,
+  "пароль (кириллица)": false,
+  "IDENTIFIED BY": false,
+  "password в SYS": true,
+  "пароль в объектах (не исходник)": false,
+  "комментарии: jdbc": false
+ }
+}

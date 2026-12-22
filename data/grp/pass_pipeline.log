@@ -1,0 +1,189 @@
+16:55:11  min_file_name: режим anchor, форма range
+16:55:14    min_file_name: 0/60 позиций
+16:55:16    min_file_name: 0/60 позиций
+16:55:16  min_file_name → ''
+16:55:16  max_file_name: режим anchor, форма range
+16:55:19    max_file_name: 0/60 позиций
+16:55:21    max_file_name: 0/60 позиций
+16:55:21  max_file_name → ''
+16:55:21  min_job_name: режим anchor, форма range
+16:55:24    min_job_name: 0/60 позиций
+16:55:26    min_job_name: 0/60 позиций
+16:55:26  min_job_name → ''
+16:55:26  min_dir_path: режим anchor, форма range
+16:55:27    min_dir_path: 0/90 позиций
+16:55:27    min_dir_path: 0/90 позиций
+16:55:27    min_dir_path: 0/90 позиций
+16:55:27  min_dir_path → ''
+16:55:27  max_dir_path: режим anchor, форма range
+16:55:28    max_dir_path: 0/90 позиций
+16:55:28    max_dir_path: 0/90 позиций
+16:55:28    max_dir_path: 0/90 позиций
+16:55:28  max_dir_path → ''
+16:55:28  min_dir_name: режим anchor, форма range
+16:55:29    min_dir_name: 0/40 позиций
+16:55:29    min_dir_name: 0/40 позиций
+16:55:29  min_dir_name → ''
+16:55:29  max_dir_name: режим anchor, форма range
+16:55:30    max_dir_name: 0/40 позиций
+16:55:30    max_dir_name: 0/40 позиций
+16:55:30  max_dir_name → ''
+16:55:30  min_export_table: сбой unsupported format character ''' (0x27) at index 83
+16:55:30  max_export_table: сбой unsupported format character ''' (0x27) at index 83
+16:55:30  min_jdbc_table: сбой unsupported format character 'J' (0x4a) at index 77
+16:55:30  owner_of_jdbc_table: сбой unsupported format character 'J' (0x4a) at index 72
+16:55:30  min_role: режим anchor, форма range
+16:55:33    min_role: 0/40 позиций
+16:55:34    min_role: 0/40 позиций
+16:55:34  min_role → ''
+16:55:34  max_role: режим anchor, форма range
+16:55:37    max_role: 0/40 позиций
+16:55:38    max_role: 0/40 позиций
+16:55:38  max_role → ''
+16:55:38  min_priv: режим anchor, форма range
+16:55:41    min_priv: 0/40 позиций
+16:55:42    min_priv: 0/40 позиций
+16:55:42  min_priv → ''
+16:56:31  min_file_name: режим anchor, форма range
+16:56:43    min_file_name: 23/60 позиций
+16:56:43    min_file_name: 23/60 позиций
+16:56:43  min_file_name → 'edeclfl_declaration.DMP'
+16:56:43  max_file_name: режим anchor, форма range
+16:56:49    max_file_name: 23/60 позиций
+16:56:49    max_file_name: 23/60 позиций
+16:56:49  max_file_name → 'edeclfl_declaration.DMP'
+16:56:49  min_job_name: режим anchor, форма range
+16:56:51    min_job_name: 0/60 позиций
+16:56:51    min_job_name: 0/60 позиций
+16:56:51  min_job_name → ''
+16:56:51  min_dir_path: режим anchor, форма range
+16:56:53    min_dir_path: 9/90 позиций
+16:56:53    min_dir_path: 9/90 позиций
+16:56:53    min_dir_path: 9/90 позиций
+16:56:53  min_dir_path → '\t\t\t\t\t\t\t\t\t'
+16:56:53  max_dir_path: режим anchor, форма range
+16:56:54    max_dir_path: 9/90 позиций
+16:56:54    max_dir_path: 9/90 позиций
+16:56:54    max_dir_path: 9/90 позиций
+16:56:54  max_dir_path → '\t\t\t\t\t\t\t\t\t'
+16:56:54  min_dir_name: режим anchor, форма range
+16:56:55    min_dir_name: 9/40 позиций
+16:56:55    min_dir_name: 9/40 позиций
+16:56:55  min_dir_name → '\t\t\t\t\t\t\t\t\t'
+16:56:55  max_dir_name: режим anchor, форма range
+16:56:57    max_dir_name: 6/40 позиций
+16:56:57    max_dir_name: 6/40 позиций
+16:56:57  max_dir_name → '\t\t\t\t\t\t'
+16:56:57  min_export_table: сбой unsupported format character ''' (0x27) at index 83
+16:56:57  max_export_table: сбой unsupported format character ''' (0x27) at index 83
+16:56:57  min_jdbc_table: сбой unsupported format character 'J' (0x4a) at index 77
+16:56:57  owner_of_jdbc_table: сбой unsupported format character 'J' (0x4a) at index 72
+16:56:57  min_role: режим anchor, форма range
+16:56:58    min_role: 0/40 позиций
+16:56:58    min_role: 0/40 позиций
+16:56:58  min_role → ''
+16:56:58  max_role: режим anchor, форма range
+16:57:00    max_role: 0/40 позиций
+16:57:00    max_role: 0/40 позиций
+16:57:00  max_role → ''
+16:57:00  min_priv: режим anchor, форма range
+16:57:05    min_priv: 20/40 позиций
+16:57:05    min_priv: 20/40 позиций
+16:57:05  min_priv → 'CREATE ANY DIRECTORY'
+17:00:09  min_dir_path: режим anchor, форма range
+17:00:15    min_dir_path: 0/90 позиций
+17:00:15    min_dir_path: 0/90 позиций
+17:00:15    min_dir_path: 0/90 позиций
+17:00:15    min_dir_path: 0/90 позиций
+17:00:15    min_dir_path: 0/90 позиций
+17:00:15  min_dir_path → ''
+17:00:15  max_dir_path: режим anchor, форма range
+17:00:22    max_dir_path: 0/90 позиций
+17:00:22    max_dir_path: 0/90 позиций
+17:00:22    max_dir_path: 0/90 позиций
+17:00:22    max_dir_path: 0/90 позиций
+17:00:22    max_dir_path: 0/90 позиций
+17:00:22  max_dir_path → ''
+17:00:22  min_dir_name: режим anchor, форма range
+17:00:28    min_dir_name: 0/40 позиций
+17:00:28    min_dir_name: 0/40 позиций
+17:00:28    min_dir_name: 0/40 позиций
+17:00:28  min_dir_name → ''
+17:00:28  max_dir_name: режим anchor, форма range
+17:00:32    max_dir_name: 0/40 позиций
+17:00:32    max_dir_name: 0/40 позиций
+17:00:32    max_dir_name: 0/40 позиций
+17:00:32  max_dir_name → ''
+17:00:32  min_export_table: режим or, форма eq
+17:02:01    min_export_table: 0/40 позиций
+17:02:01    min_export_table: 0/40 позиций
+17:02:01    min_export_table: 0/40 позиций
+17:02:01  min_export_table → ''
+17:02:01  max_export_table: режим or, форма eq
+17:03:30    max_export_table: 0/40 позиций
+17:03:30    max_export_table: 0/40 позиций
+17:03:30    max_export_table: 0/40 позиций
+17:03:30  max_export_table → ''
+17:03:30  min_jdbc_table: режим or, форма eq
+17:03:46  min_dir_name: режим anchor, форма range
+17:03:53    min_dir_name: 0/40 позиций
+17:03:53    min_dir_name: 0/40 позиций
+17:03:53    min_dir_name: 0/40 позиций
+17:03:53  min_dir_name → ''
+17:04:55  min_dir_name: режим anchor, форма range
+17:04:56    min_dir_name: первая проба → True (ASCII(SUBSTR((SELECT MIN(DIRECTORY_NAME) FROM ALL_DIRECTORIE)
+17:05:02    min_dir_name: 0/40 позиций
+17:05:02    min_dir_name: 0/40 позиций
+17:05:02    min_dir_name: 0/40 позиций
+17:05:02  min_dir_name → ''
+17:05:36  min_dir_path: режим or, форма range
+17:05:39    min_dir_path: первая проба → True (ASCII(SUBSTR((SELECT MIN(DIRECTORY_PATH) FROM ALL_DIRECTORIE)
+17:07:47    min_dir_path: 18/90 позиций
+17:09:56    min_dir_path: 36/90 позиций
+17:10:29    min_dir_path: 36/90 позиций
+17:11:04    min_dir_path: 36/90 позиций
+17:11:37    min_dir_path: 36/90 позиций
+17:11:37  min_dir_path → '/u01/app/oracle/admin/edeclfl/adump/'
+17:11:37  max_dir_path: режим or, форма range
+17:11:40    max_dir_path: первая проба → True (ASCII(SUBSTR((SELECT MAX(DIRECTORY_PATH) FROM ALL_DIRECTORIE)
+17:13:59    max_dir_path: 18/90 позиций
+17:16:09    max_dir_path: 36/90 позиций
+17:17:15    max_dir_path: 42/90 позиций
+17:17:49    max_dir_path: 42/90 позиций
+17:18:24    max_dir_path: 42/90 позиций
+17:18:24  max_dir_path → '/u01/app/oracle/product/11gR2/db/rdbms/xml'
+17:18:24  min_dir_name: режим or, форма range
+17:18:27    min_dir_name: первая проба → True (ASCII(SUBSTR((SELECT MIN(DIRECTORY_NAME) FROM ALL_DIRECTORIE)
+17:20:09    min_dir_name: 13/40 позиций
+17:20:44    min_dir_name: 13/40 позиций
+17:20:52    min_dir_name: 13/40 позиций
+17:20:52  min_dir_name → 'DATA_PUMP_DIR'
+17:20:52  max_dir_name: режим or, форма range
+17:20:55    max_dir_name: первая проба → True (ASCII(SUBSTR((SELECT MAX(DIRECTORY_NAME) FROM ALL_DIRECTORIE)
+17:21:53    max_dir_name: 6/40 позиций
+17:22:29    max_dir_name: 6/40 позиций
+17:22:37    max_dir_name: 6/40 позиций
+17:22:37  max_dir_name → 'XMLDIR'
+17:22:37  min_export_table: условие не помещается
+17:22:37  max_export_table: условие не помещается
+17:22:37  min_jdbc_table: условие не помещается
+17:22:37  owner_of_jdbc_table: режим or, форма eq
+17:22:37    owner_of_jdbc_table: первая проба → False (ASCII(SUBSTR((SELECT MIN(OWNER) FROM ALL_TABLES WHERE TABLE_)
+17:24:52  min_export_table: условие не помещается
+17:24:52  max_export_table: условие не помещается
+17:24:52  min_jdbc_table: условие не помещается
+17:24:52  max_jdbc_table: условие не помещается
+17:24:52  owner_of_jdbc_table: режим or, форма eq
+17:24:53    owner_of_jdbc_table: первая проба → False (ASCII(SUBSTR((SELECT MIN(OWNER) FROM ALL_TABLES WHERE TABLE_)
+17:27:57    owner_of_jdbc_table: 0/40 позиций
+17:31:11    owner_of_jdbc_table: 0/40 позиций
+17:32:09  count_export_tables: режим or, форма eq
+17:32:09    count_export_tables: первая проба → False (ASCII(SUBSTR((SELECT COUNT(*) FROM USER_TABLES WHERE TABLE_N)
+17:34:08    count_export_tables: 0/8 позиций
+17:34:08  count_export_tables → ''
+17:34:08  count_jdbc_tables: режим or, форма eq
+17:34:08    count_jdbc_tables: первая проба → False (ASCII(SUBSTR((SELECT COUNT(*) FROM USER_TABLES WHERE TABLE_N)
+17:36:06    count_jdbc_tables: 0/8 позиций
+17:36:06  count_jdbc_tables → ''
+17:36:06  owner_of_jdbc_src: режим or, форма eq
+17:36:09    owner_of_jdbc_src: первая проба → False (ASCII(SUBSTR((SELECT MIN(OWNER) FROM ALL_SOURCE WHERE INSTR()

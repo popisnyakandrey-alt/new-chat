@@ -1,0 +1,13 @@
+{
+ "reads": {
+  "owner_of_jdbc": "ошибка: полезная нагрузка 101 B — лимит 100 B",
+  "min_jdbc_table": "",
+  "max_jdbc_table": "",
+  "owner_of_jdbc_table": "",
+  "jdbc_table_ours": "",
+  "min_pwd_table": "",
+  "min_cred_table": "",
+  "min_env_table": "",
+  "min_connect_table": "не помещается"
+ }
+}

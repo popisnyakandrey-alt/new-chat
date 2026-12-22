@@ -1,0 +1,154 @@
+16:39:19    исходники: getConnection             → False
+16:39:19    исходники: setConnection             → False
+16:39:19    исходники: setPassword               → False
+16:39:19    исходники: oracle.jdbc               → False
+16:39:19    исходники: jdbc:oracle               → False
+16:39:19    исходники: DataSource                → False
+16:39:22    исходники: PRIVATE_JDBC              → True
+16:39:27    исходники: DBMS_UTILITY              → True
+16:39:27    исходники: ALTER SESSION             → True
+16:39:27    исходники: PROXY                     → True
+16:39:27    исходники: UTL_FILE                  → True
+16:39:27    исходники: DBMS_SCHEDULER            → True
+16:39:27    привилегия: EXECUTE UTL_FILE         → False
+16:39:27    привилегия: EXECUTE UTL_HTTP         → False
+16:39:27    привилегия: EXECUTE DBMS_SCHEDULER   → False
+16:39:27    роль DBA выдана                      → False
+16:39:31    системная: ANY DIRECTORY             → True
+16:39:31    системная: ANY TABLE                 → True
+16:39:31    роли в сессии                        → False
+16:39:31    каталогов DIRECTORY всего            → True
+16:39:31    каталог с PUMP                       → True
+16:39:31    каталогов у нас                      → False
+16:39:31    привилегии на каталог PUMP           → False
+16:39:31    внешние таблицы                      → False
+16:39:31    таблиц экспорта EXPORT000*           → True
+16:39:31    журнал выгрузки: есть строки         → True
+16:39:33    журнал выгрузки: 1-2 строки          → False
+16:39:33    журнал выгрузки: 3-20 строк          → False
+16:39:35    журнал выгрузки: 21-200 строк        → False
+16:39:35    журнал выгрузки: файлы .DMP          → True
+16:39:35  запросов: 30
+16:40:39    исходники: CONNECT                       → True
+16:40:41    исходники: PASSWORD                      → True
+16:40:41    исходники: password                      → True
+16:40:41    исходники: HOST                          → True
+16:40:43    исходники: SERVICE_NAME                  → True
+16:40:43    исходники: SID                           → True
+16:40:43    исходники: URL                           → True
+16:41:02    исходники: DSN                           → True
+16:41:02    исходники: LOGIN                         → True
+16:41:02    исходники: WALLET                        → True
+16:41:02    исходники: ALTER USER                    → True
+16:41:02    исходники: CREATE USER                   → False
+16:41:04    исходники: SYS_CONTEXT                   → True
+16:41:04    исходники: DBMS_SESSION                  → True
+16:41:04    исходники: SET ROLE                      → True
+16:41:04    исходники: UTL_HTTP                      → True
+16:41:04    исходники: UTL_TCP                       → True
+16:41:04    исходники: EXECUTE IMMEDIATE             → True
+16:41:04    таблица: JDBC                            → True
+16:41:04    таблица: CONNECT                         → True
+16:41:04    таблица: CONFIG                          → True
+16:41:04    таблица: SETTING                         → True
+16:41:04    таблица: CRED                            → True
+16:41:04    таблица: PWD                             → True
+16:41:04    таблица: PASSWORD                        → True
+16:41:04    таблица: PROP                            → True
+16:41:04    таблица: LINK                            → True
+16:41:04    таблица: DUMP                            → False
+16:41:04    таблица: ENV                             → True
+16:41:04    планировщик: jdbc                        → False
+16:41:04    планировщик: password                    → False
+16:41:04    планировщик: expdp                       → False
+16:41:04    планировщик: utl_file                    → False
+16:41:04    колонка: FILE в EXPORT000087             → не помещается
+16:41:04    колонка: DIRECTORY в EXPORT000087        → не помещается
+16:41:04    журнал: 201-500 строк                    → True
+16:41:04    журнал: 501-2000 строк                   → False
+16:41:04    журнал: 2001-9999 строк                  → False
+16:41:04    таблиц EXPORT000: 1-2                    → True
+16:41:04    таблиц EXPORT000: 3-10                   → False
+16:41:05    таблиц EXPORT000: 11-30                  → False
+16:41:05    ролей выдано: 1-3                        → False
+16:41:05    ролей выдано: 4-20                       → True
+16:41:05  запросов: 41
+16:42:35    таблица PRIVATE_JDBC_WRAPPER (все схемы) → False
+16:42:35    таблица PRIVATE_JDBC_WRAPPER (наша схема) → False
+16:42:36    пакет PRIVATE_JDBC_WRAPPER (наша схема)  → False
+16:42:36    строк исходника пакета: 1-2              → False
+16:42:37    строк исходника пакета: 3-10             → False
+16:42:37    строк исходника пакета: 11-50            → False
+16:42:39    строк исходника пакета: 51-200           → False
+16:42:40    строк исходника пакета: 201-999          → False
+16:42:40    объекты JDBC в нашей схеме               → False
+16:42:42    таблицы JDBC в нашей схеме               → False
+16:42:42    пакет: токен PW                          → False
+16:42:42    пакет: токен CON                         → False
+16:42:42    пакет: токен HOST                        → False
+16:42:43    пакет: токен URL                         → False
+16:42:43    пакет: токен DSN                         → False
+16:42:45    пакет: токен SID                         → False
+16:42:48    пакет: токен PROXY                       → False
+16:42:48    пакет: токен UTL                         → False
+16:42:48    пакет: токен DBMS                        → False
+16:42:48    пакет: токен EXEC                        → False
+16:42:48    пакет: токен ROLE                        → False
+16:42:48    пакет: токен PASS                        → False
+16:42:48    пакет: токен LINK                        → False
+16:42:48  запросов: 23
+16:46:39    объект JDBC: TABLE                       → не помещается
+16:46:39    объект JDBC: VIEW                        → не помещается
+16:46:39    объект JDBC: PACKAGE                     → не помещается
+16:46:39    объект JDBC: SYNONYM                     → не помещается
+16:46:39    объект JDBC: SEQUENCE                    → не помещается
+16:46:39    объект JDBC: PROCEDURE                   → не помещается
+16:46:39    объект JDBC: FUNCTION                    → не помещается
+16:47:46    синонимов JDBC                           → True
+16:47:46    db-ссылки (все)                          → False
+16:47:46    db-ссылки (наши)                         → False
+16:47:46    системная: ANY VIEW                      → True
+16:47:46    системная: CREATE USER                   → False
+16:47:46    системная: CREATE PROCEDURE              → False
+16:47:46    системная: DROP ANY                      → True
+16:47:46    системная: ALTER ANY                     → False
+16:47:46    системная: CREATE SESSION                → True
+16:47:46    объектов в экземпляре                    → False
+16:47:46    пользователей всего                      → False
+16:47:46  запросов: 11
+16:48:45    password вне SYS                         → False
+16:48:55    PASSWORD вне SYS                         → False
+16:48:55    passwd вне SYS                           → False
+16:48:55    PROXY вне SYS                            → False
+16:48:55    UTL_FILE вне SYS                         → True
+16:48:56    пароль (кириллица)                       → False
+16:48:56    IDENTIFIED BY                            → False
+16:48:56    password в SYS                           → True
+16:48:56    пароль в объектах (не исходник)          → False
+16:49:00    комментарии: jdbc                        → False
+16:49:00  запросов: 10
+16:51:44    min_file_name      → 'ошибка: The read operation timed out'
+16:52:15    max_file_name      → 'ошибка: The read operation timed out'
+16:53:52    min_job_name       → ''
+16:53:52    min_dir_path       → 'ошибка: полезная нагрузка 102 B — лимит 100 B'
+16:53:56    max_dir_path       → 'ошибка: полезная нагрузка 102 B — лимит 100 B'
+16:53:56  запросов: 312
+16:53:56    min_export_table   → 'не помещается'
+16:53:56    max_export_table   → 'не помещается'
+16:54:58    min_role           → ''
+16:54:58    max_role           → ''
+16:55:11    min_dir_name       → 'ошибка: полезная нагрузка 102 B — лимит 100 B'
+16:55:11    max_dir_name       → 'ошибка: полезная нагрузка 102 B — лимит 100 B'
+16:55:20    min_job_id         → ''
+16:55:32    max_job_id         → ''
+16:55:32  запросов: 178
+16:56:42    owner_of_jdbc      → 'ошибка: полезная нагрузка 101 B — лимит 100 B'
+16:56:42    min_jdbc_table     → ''
+16:56:47    max_jdbc_table     → ''
+16:59:13    owner_of_jdbc_table → ''
+16:59:13    jdbc_table_ours    → ''
+17:00:39    min_pwd_table      → ''
+17:00:39    min_cred_table     → ''
+17:02:18    min_env_table      → ''
+17:02:18    min_connect_table  → 'не помещается'
+17:02:18  запросов: 31732

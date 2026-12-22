@@ -20,6 +20,7 @@ import schemaProfileRaw from '@/data/grp/schema_profile.json'
 import schemaColumnsRaw from '@/data/grp/schema_columns.json'
 import pgRestRaw from '@/data/grp/pg_rest.json'
 import bulkRaw from '@/data/grp/bulk.json'
+import chainRaw from '@/data/grp/access_chain.json'
 
 export type GrpVector = {
   dto: string
@@ -451,6 +452,39 @@ export type GrpSourceRule = {
   detail: string
 }
 
+export type GrpChainDoc = {
+  generatedAt: string
+  target: string
+  summary: string
+  privileges: Array<{ name: string; granted: boolean; note: string }>
+  roles: Array<{ name: string; granted: boolean; enabled: boolean; note: string }>
+  dictionary: Array<{ name: string; readable: boolean; note: string }>
+  escalation: Array<{ vector: string; state: string; detail: string }>
+  export: {
+    directoryPath: string | null
+    directoryPathMax: string | null
+    directoryName: string | null
+    directoryNameMax: string | null
+    logTable: string | null
+    logTablesCount: number | null
+    fileName: string
+    rowsCount: number | null
+    note: string
+  }
+  jdbc: {
+    tokensFound: string[]
+    tokensAbsent: string[]
+    passwordLiterals: string
+    passwordNote: string
+    tablesCount: number | null
+    tableNote: string
+    sourceOwner: string | null
+    sourceMarkerLines: number | null
+    sourceLines: Array<{ line: number; text: string; length: number }>
+  }
+  verdict: string
+}
+
 export type GrpSourceToken = {
   line: number
   found: string[]
@@ -580,6 +614,7 @@ export const schemaProfile = schemaProfileRaw as GrpSchemaProfileDoc
 export const schemaColumns = schemaColumnsRaw as GrpSchemaColumnsDoc
 export const pgRest = pgRestRaw as GrpRestDoc
 export const bulk = bulkRaw as GrpBulkDoc
+export const chain = chainRaw as GrpChainDoc
 
 export function schemaTableRows(): GrpSchemaTableRow[] {
   const profiles = schemaProfile.tables ?? {}

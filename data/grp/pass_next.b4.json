@@ -1,0 +1,22 @@
+{
+ "recon": {
+  "объект JDBC: TABLE": "не помещается",
+  "объект JDBC: VIEW": "не помещается",
+  "объект JDBC: PACKAGE": "не помещается",
+  "объект JDBC: SYNONYM": "не помещается",
+  "объект JDBC: SEQUENCE": "не помещается",
+  "объект JDBC: PROCEDURE": "не помещается",
+  "объект JDBC: FUNCTION": "не помещается",
+  "синонимов JDBC": true,
+  "db-ссылки (все)": false,
+  "db-ссылки (наши)": false,
+  "системная: ANY VIEW": true,
+  "системная: CREATE USER": false,
+  "системная: CREATE PROCEDURE": false,
+  "системная: DROP ANY": true,
+  "системная: ALTER ANY": false,
+  "системная: CREATE SESSION": true,
+  "объектов в экземпляре": false,
+  "пользователей всего": false
+ }
+}

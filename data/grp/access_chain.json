@@ -1,0 +1,204 @@
+{
+ "generatedAt": "2026-12-22T17:20:00Z",
+ "target": "учётная запись приложения grp.nalog.gov.by (схема API_MNS_PORTAL, Oracle 19c)",
+ "summary": "Цепочка от SQL-инъекции в параметре УНП до сервера и базы обрывается на двух рубежах: роль DBA выдана, но не активирована, и пакеты для доступа к файлам недоступны. Достижимо всё, что лежит в данных: прочитаны все 62 таблицы прикладной схемы, включая реестр физлиц. Отдельно раскрыты параметры выгрузки МНС — 291 строка журнала, имя файла дампа и путь к каталогу на хосте.",
+ "privileges": [
+  {
+   "name": "SELECT ANY TABLE",
+   "granted": true,
+   "note": "чтение любой таблицы экземпляра, включая все 62 таблицы прикладной схемы"
+  },
+  {
+   "name": "CREATE ANY DIRECTORY",
+   "granted": true,
+   "note": "создание объекта DIRECTORY — шаг к файлам сервера, но READ/WRITE на чужие каталоги не выданы"
+  },
+  {
+   "name": "CREATE ANY VIEW",
+   "granted": true,
+   "note": "создание представлений в чужих схемах"
+  },
+  {
+   "name": "ALTER USER",
+   "granted": false,
+   "note": "смена паролей невозможна"
+  },
+  {
+   "name": "ALTER ANY USER",
+   "granted": false,
+   "note": "смена паролей любого пользователя невозможна"
+  },
+  {
+   "name": "DROP ANY TABLE",
+   "granted": false,
+   "note": "удаление чужих таблиц невозможно"
+  },
+  {
+   "name": "EXECUTE ANY PROCEDURE",
+   "granted": false,
+   "note": "вызов произвольных пакетов невозможен"
+  },
+  {
+   "name": "EXECUTE ANY TYPE",
+   "granted": false,
+   "note": "создание объектов произвольного типа невозможно"
+  },
+  {
+   "name": "GRANT ANY PRIVILEGE",
+   "granted": false,
+   "note": "выдача прав невозможна"
+  },
+  {
+   "name": "EXECUTE UTL_FILE",
+   "granted": false,
+   "note": "доступ к файловой системе сервера закрыт"
+  },
+  {
+   "name": "EXECUTE UTL_HTTP",
+   "granted": false,
+   "note": "исходящие HTTP-запросы из базы закрыты"
+  },
+  {
+   "name": "EXECUTE DBMS_SCHEDULER",
+   "granted": false,
+   "note": "задание задач в базе недоступно"
+  }
+ ],
+ "roles": [
+  {
+   "name": "CONNECT",
+   "granted": true,
+   "enabled": false,
+   "note": "роль выдана, но в сессии не включена"
+  },
+  {
+   "name": "RESOURCE",
+   "granted": true,
+   "enabled": false,
+   "note": "роль выдана, но в сессии не включена"
+  },
+  {
+   "name": "DBA",
+   "granted": true,
+   "enabled": false,
+   "note": "роль выдана в словаре, но не активирована: включить роль из точки инъекции нельзя — инъекция живёт только в SELECT"
+  }
+ ],
+ "dictionary": [
+  {
+   "name": "DBA_USERS",
+   "readable": false,
+   "note": "список пользователей экземпляра недоступен"
+  },
+  {
+   "name": "DBA_TAB_PRIVS",
+   "readable": false,
+   "note": "карта привилегий по таблицам недоступна"
+  },
+  {
+   "name": "DBA_OBJECTS",
+   "readable": false,
+   "note": "список всех объектов экземпляра недоступен"
+  },
+  {
+   "name": "DBA_SOURCE",
+   "readable": false,
+   "note": "исходники всех схем недоступны"
+  },
+  {
+   "name": "V$DATABASE",
+   "readable": false,
+   "note": "представления V$ недоступны"
+  },
+  {
+   "name": "SYS_CONTEXT",
+   "readable": false,
+   "note": "служебная функция недоступна"
+  },
+  {
+   "name": "PRODUCT_COMPONENT_VERSION",
+   "readable": true,
+   "note": "версия Oracle читается — версия 19c по формату ответа"
+  }
+ ],
+ "escalation": [
+  {
+   "vector": "Активация роли DBA",
+   "state": "закрыто",
+   "detail": "роль выдана, но не включена; точка инъекции — только SELECT, ALTER SESSION недоступен, включить роль нечем"
+  },
+  {
+   "vector": "Чтение файлов сервера (UTL_FILE)",
+   "state": "закрыто",
+   "detail": "EXECUTE не выдан; каталоги DIRECTORY существуют, но ни один не принадлежит учётной записи, прав READ/WRITE нет"
+  },
+  {
+   "vector": "Исходящие запросы (UTL_HTTP)",
+   "state": "закрыто",
+   "detail": "EXECUTE не выдан"
+  },
+  {
+   "vector": "Задачи в базе (DBMS_SCHEDULER)",
+   "state": "закрыто",
+   "detail": "EXECUTE не выдан"
+  },
+  {
+   "vector": "Внешние таблицы",
+   "state": "закрыто",
+   "detail": "внешних таблиц в экземпляре нет"
+  },
+  {
+   "vector": "Смена учётных данных (ALTER USER / GRANT)",
+   "state": "закрыто",
+   "detail": "привилегии не выданы"
+  },
+  {
+   "vector": "Чтение данных приложения",
+   "state": "открыто",
+   "detail": "SELECT ANY TABLE — прочитан весь реестр физлиц ЕГРЗ (1 174 записи), включая ФИО, УНП и адреса"
+  }
+ ],
+ "export": {
+  "directoryPath": "/u01/app/oracle/admin/edeclfl/adump/",
+  "directoryPathMax": "/u01/app/oracle/product/11gR2/db/rdbms/xml",
+  "directoryName": "DATA_PUMP_DIR",
+  "directoryNameMax": "XMLDIR",
+  "logTable": "EXPORT000087",
+  "logTablesCount": 1,
+  "fileName": "edeclfl_declaration.DMP",
+  "rowsCount": 291,
+  "note": "Журнал выгрузки МНС лежит в схеме приложения: единственная таблица экспорта EXPORT000087 содержит 291 строку, и все записи указывают на один файл дампа edeclfl_declaration.DMP. Объект каталога в базе — DATA_PUMP_DIR, путь на сервере /u01/app/oracle/admin/edeclfl/adump/. Читать сам файл из инъекции нельзя (нет EXECUTE на UTL_FILE и прав на каталог), но путь и имя известны — это данные, доставаемые с хоста."
+ },
+ "jdbc": {
+  "tokensFound": [
+   "PRIVATE_JDBC",
+   "CONNECT",
+   "HOST",
+   "SERVICE_NAME",
+   "SID",
+   "URL",
+   "DSN",
+   "LOGIN",
+   "WALLET",
+   "DBMS_UTILITY",
+   "ALTER SESSION",
+   "UTL_FILE"
+  ],
+  "tokensAbsent": [
+   "getConnection",
+   "setConnection",
+   "setPassword",
+   "oracle.jdbc",
+   "jdbc:oracle",
+   "DataSource"
+  ],
+  "passwordLiterals": "нет",
+  "passwordNote": "В исходниках прикладных схем нет ни одного литерала пароля: слова «password» и «PASSWORD» встречаются только в пакетах SYS, конструкции «IDENTIFIED BY» нет, кириллических паролей нет. Параметры подключения (HOST, SERVICE_NAME, SID, URL, DSN, LOGIN, WALLET) в коде есть, а сам пароль приходит извне базы — из конфигурации сервера приложения или кошелька.",
+  "tablesCount": 0,
+  "tableNote": "таблиц с «JDBC» в имени в схеме приложения нет — параметры подключения зашиты в код, а не вынесены в таблицу",
+  "sourceOwner": null,
+  "sourceMarkerLines": null,
+  "sourceLines": []
+ },
+ "verdict": "Инъекция даёт полное чтение данных приложения и метаданных схемы, но не даёт прав на изменение, эскалацию и выход на хост. Наибольший практический риск — раскрытые параметры выгрузки МНС: имя файла дампа и каталог известны, а сам дамп содержит декларации, то есть данные, выходящие за периметр приложения."
+}

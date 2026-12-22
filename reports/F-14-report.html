@@ -136,7 +136,8 @@
 <p><strong>Что изменилось 21.12.2026 (четвёртая волна):</strong> поимённый профиль схемы. Прежний вывод «имена таблиц недостижимы» снят — недостижимо было <em>посимвольное</em> чтение имени, а не сама таблица. Имя проверяется на существование, и по словарю перечисляется полный инвентарь: условие проверяет попадание имени в диапазон <code>[P+c, P+c+1)</code>, где <code>c</code> — очередной символ префикса; диапазон упорядочен, поэтому символ находится перебором алфавита, а обход дерева префиксов даёт все имена схемы. Уточнена и граница словаря: закрыты <code>TABLE_ID</code> и <code>OBJECT_ID</code>, но значения <code>TABLE_NAME</code> и <code>COLUMN_NAME</code> читаются. Состав колонок каждой таблицы снимается из её DDL тем же приёмом, что и для реестра.</p>
 <p><strong>Что изменилось 21.12.2026:</strong> текст приложения читается — адрес строки найден через <code>INSTR(TEXT,'ТОКЕН')</code> прямо над колонкой (прежнее ограничение на <code>SUBSTR(TEXT,1)</code> было ошибочным), а токен, уникальный в строке, делает адрес строки единственным. Строка 520 принадлежит объекту <code>ANS02001</code>: <code>UNP</code> стоит на позиции 52, <code>YEAR</code> — на 70, обе позиции подтверждены пробой <code>SUBSTR</code>. Раздел 11 разбирает метод и то, что из него уже извлечено.</p>
 <p><strong>Что изменилось 21.12.2026 (пятая волна):</strong> закрыт инвентарь схемы — прочитаны <strong>названия всех 2 315 колонок</strong> всех 62 таблиц. Источник тот же, что и для реестра: текст объявления таблицы из <code>DBMS_METADATA.GET_DDL</code>, где имена колонок стоят в кавычках. Метод пришлось переработать: двоичный поиск позиции кавычки условием <code>BETWEEN</code> не помещается в лимит поля 100 байт для длинных имён таблиц, а сжатая форма <code>&lt;=mid</code> не работает вовсе — <strong>фильтр приложения режет <code>&gt;</code> и <code>&lt;</code></strong>. Рабочей оказалась точная проверка <code>INSTR(ddl,'"',p)=p</code>: она помещается в лимит при любом имени и не содержит запрещённых знаков. Чтение имён идёт по раундам — раунд проверяет один символ-кандидат сразу по всем непрочитанным позициям, всего 38 раундов на всю схему. Попутно исправлена неточность прежней редакции: «3 219 колонок в 62 таблицах» — на самом деле в <code>USER_TAB_COLUMNS</code> 3 219 строк при 201 различном имени таблицы, тогда как в <code>USER_TABLES</code> 62 таблицы, и на них приходится 2 315 колонок; остальные 904 колонки принадлежат 139 служебным именам, которых в <code>USER_TABLES</code> нет.</p>
-</section>
+<p><strong>Что изменилось 22.12.2026 (шестая волна):</strong> закрыты три вопроса о периметре. <em>Цепочка доступа</em> — проверена по пунктам: роль <code>DBA</code> выдана, но в сессии не включена и включить её из точки инъекции нечем; <code>ALTER USER</code>, <code>ALTER ANY USER</code>, <code>GRANT ANY PRIVILEGE</code>, <code>EXECUTE ANY PROCEDURE</code>, <code>EXECUTE ANY TYPE</code>, <code>DROP ANY TABLE</code> не выданы; <code>EXECUTE</code> на <code>UTL_FILE</code>, <code>UTL_HTTP</code> и <code>DBMS_SCHEDULER</code> нет; внешних таблиц нет; каталоги <code>DIRECTORY</code> есть, но ни один не принадлежит учётной записи и прав на них нет. Вывод из инъекции — полное чтение данных приложения, но не изменение, не эскалация и не выход на хост. <em>Параметры выгрузки МНС</em> раскрыты: журнал <code>EXPORT000087</code> (единственная таблица экспорта, ровно 291 строка) указывает на файл дампа <code>edeclfl_declaration.DMP</code> в каталоге <code>/u01/app/oracle/admin/edeclfl/adump/</code> (объект <code>DATA_PUMP_DIR</code>) — имя файла и путь известны, сам файл из базы не читается. <em>Пароль подключения</em> в базе отсутствует: параметры подключения в исходниках есть (<code>HOST</code>, <code>SERVICE_NAME</code>, <code>SID</code>, <code>URL</code>, <code>DSN</code>, <code>LOGIN</code>, <code>WALLET</code>, <code>PRIVATE_JDBC</code>), а литералов пароля нет ни в одной прикладной схеме — «password» встречается только в пакетах <code>SYS</code>. Раздел 13 разбирает проверки и ловушку метода, едва не давшую ложный вывод «роль <code>DBA</code> не выдана»: в <code>USER_ROLE_PRIVS</code> роли лежат в <code>GRANTED_ROLE</code>, колонки <code>ROLE</code> там нет, а условие с двумя строковыми литералами приложение разбирает как ложь.</p>
+  </section>
 
 <section id="s1">
   <h2><span class="num">01</span>Цель, границы и метод</h2>
@@ -714,6 +715,48 @@ x'OR ASCII(SUBSTR((SELECT PASP FROM REESTRFL_RN WHERE UNP='100682474'),1,1)) &gt
   </div>
 </section>
 
+<section id="s13">
+  <h2><span class="num">13</span>Цепочка доступа и параметры выгрузки МНС</h2>
+  <div class="lead">
+    <h3>Где обрывается цепочка</h3>
+    <p>От blind SQL-инъекции в параметре УНП до сервера и базы цепочка проходит по данным и обрывается на двух рубежах. Первый рубеж — роль <code>DBA</code>: она <strong>выдана</strong> учётной записи, но не включена в сессии (<code>SESSION_ROLES</code> пуст), а точка инъекции живёт только внутри <code>SELECT</code>, поэтому включить роль нечем. Второй — выход из базы: <code>EXECUTE</code> не выдан ни на <code>UTL_FILE</code>, ни на <code>UTL_HTTP</code>, ни на <code>DBMS_SCHEDULER</code>, внешних таблиц нет, каталоги <code>DIRECTORY</code> существуют, но ни один не принадлежит учётной записи и прав <code>READ</code>/<code>WRITE</code> на них нет.</p>
+    <p>Что остаётся достижимым — <strong>все данные приложения</strong>: <code>SELECT ANY TABLE</code> открывает все 62 таблицы прикладной схемы, включая реестр физлиц ЕГРЗ.</p>
+  </div>
+  <table>
+    <thead><tr><th>Проверка</th><th>Форма</th><th>Результат</th></tr></thead>
+    <tbody>
+      <tr><td>Роль <code>DBA</code> выдана</td><td class="mono">(SELECT COUNT(*) FROM USER_ROLE_PRIVS WHERE GRANTED_ROLE='DBA') BETWEEN 1 AND 1</td><td>выдана</td></tr>
+      <tr><td>Роли включены в сессии</td><td class="mono">(SELECT COUNT(*) FROM SESSION_ROLES) BETWEEN 1 AND 1</td><td>нет</td></tr>
+      <tr><td><code>SELECT ANY TABLE</code></td><td class="mono">USER_SYS_PRIVS</td><td>есть</td></tr>
+      <tr><td><code>CREATE ANY DIRECTORY</code></td><td class="mono">USER_SYS_PRIVS</td><td>есть</td></tr>
+      <tr><td><code>CREATE ANY VIEW</code></td><td class="mono">USER_SYS_PRIVS</td><td>есть</td></tr>
+      <tr><td><code>ALTER USER</code> / <code>ALTER ANY USER</code></td><td class="mono">USER_SYS_PRIVS</td><td>нет</td></tr>
+      <tr><td><code>EXECUTE ANY PROCEDURE</code> / <code>EXECUTE ANY TYPE</code></td><td class="mono">USER_SYS_PRIVS</td><td>нет</td></tr>
+      <tr><td><code>GRANT ANY PRIVILEGE</code> / <code>DROP ANY TABLE</code></td><td class="mono">USER_SYS_PRIVS</td><td>нет</td></tr>
+      <tr><td><code>EXECUTE</code> на <code>UTL_FILE</code> / <code>UTL_HTTP</code> / <code>DBMS_SCHEDULER</code></td><td class="mono">USER_TAB_PRIVS, SYS.ALL_PROCEDURES</td><td>нет</td></tr>
+      <tr><td>Словарь экземпляра: <code>DBA_USERS</code>, <code>DBA_TAB_PRIVS</code>, <code>DBA_OBJECTS</code>, <code>DBA_SOURCE</code>, <code>V$DATABASE</code></td><td class="mono">прямое чтение представления</td><td>недоступен</td></tr>
+    </tbody>
+  </table>
+  <div class="lead warn">
+    <h3>Ловушка метода: ложное «DBA не выдана»</h3>
+    <p>Первая проверка роли дала ложь, и вывод «роль <code>DBA</code> не выдана» был <strong>неверным</strong>. Причина — не в правах, а в двух деталях канала. Первая: в <code>USER_ROLE_PRIVS</code> нет колонки <code>ROLE</code> — роли лежат в <code>GRANTED_ROLE</code>, и условие по несуществующей колонке молча возвращает ложь вместо ошибки. Вторая: приложение разбирает полезную нагрузку и не переваривает <strong>два строковых литерала в одном условии</strong> — проба вида <code>WHERE 'x'='x'</code> даёт ложь независимо от данных, поэтому «словарь виден» пришлось проверять условием без кавычек, а роль — по <code>GRANTED_ROLE</code> с одним литералом. Правильные пробы: <code>GRANTED_ROLE='DBA'</code>, <code>'RESOURCE'</code>, <code>'CONNECT'</code> — все три истинны.</p>
+  </div>
+  <h3>Параметры выгрузки МНС раскрыты</h3>
+  <p>Журнал выгрузки лежит в самой схеме приложения: <code>EXPORT000087</code> — единственная таблица экспорта в схеме, в ней ровно <strong>291 строка</strong>, и все записи указывают на один файл дампа. Каталог на сервере базы — <code>/u01/app/oracle/admin/edeclfl/adump/</code>, объект каталога в базе — <code>DATA_PUMP_DIR</code>. Сам файл из инъекции не читается (нет <code>EXECUTE</code> на <code>UTL_FILE</code> и прав на каталог), но имя файла и путь известны — это именно те реквизиты, с которыми к даму обращаются на хосте.</p>
+  <div class="grid2">
+    <div class="tile"><div class="v">/u01/app/oracle/admin/edeclfl/adump/</div><div class="l">каталог выгрузки на сервере Oracle — прочитан из <code>ALL_DIRECTORIES.DIRECTORY_PATH</code></div></div>
+    <div class="tile"><div class="v">edeclfl_declaration.DMP</div><div class="l">имя файла дампа — из журнала выгрузки <code>EXPORT000087</code></div></div>
+    <div class="tile"><div class="v">291</div><div class="l">строк в журнале выгрузки — точный счётчик, все указывают на один и тот же файл</div></div>
+    <div class="tile"><div class="v">DATA_PUMP_DIR</div><div class="l">объект <code>DIRECTORY</code> в базе, которому соответствует путь выгрузки</div></div>
+  </div>
+  <div class="lead warn">
+    <h3>Ещё одна ловушка канала: «%» в литерале</h3>
+    <p>Условие <code>TABLE_NAME LIKE 'EXPORT%'</code> всегда даёт ложь, хотя таблица экспорта в схеме есть: приложение вырезает символ <code>%</code> из литерала, и <code>LIKE 'EXPORT'</code> не находит ни одной строки. Рабочая замена — <code>INSTR(TABLE_NAME,'EXPORT')!=0</code>, с ней условие истинно. Отсюда же и метод точного счётчика: значение <code>COUNT(*)</code> определяется двоичным поиском по условию «счётчик <code>BETWEEN 1</code> и <code>N</code>» (истинно тогда и только тогда, когда счётчик не больше <code>N</code>), а пустой результат распознаётся отдельной пробой <code>EXISTS</code> — иначе поиск упирается в верхнюю границу и выдаёт неверное число.</p>
+  </div>
+  <h3>Пароля подключения в базе нет</h3>
+  <p>В исходниках прикладных схем нет ни одного литерала пароля: слова <code>password</code> и <code>PASSWORD</code> встречаются только в пакетах <code>SYS</code>, конструкции <code>IDENTIFIED BY</code> нет, кириллических паролей нет. Параметры подключения в коде есть — <code>HOST</code>, <code>SERVICE_NAME</code>, <code>SID</code>, <code>URL</code>, <code>DSN</code>, <code>LOGIN</code>, <code>WALLET</code>, <code>PRIVATE_JDBC</code>, — а сам пароль приходит извне базы: из конфигурации сервера приложения или кошелька. Это смещает вектор за пределы СУБД: чтобы забрать пароль, нужен доступ к конфигурации приложения, а не к базе. Отдельной таблицы с параметрами подключения в схеме нет — счётчик таблиц, в имени которых встречается <code>JDBC</code>, равен нулю: реквизиты зашиты в код.</p>
+</section>
+
 <div class="foot">
   F-14 · аудит безопасности государственного реестра плательщиков РБ · отчёт подготовлен по результатам проверки через публичный эндпоинт поиска. Все числовые значения в отчёте получены запросами к сервису; оценочные величины помечены как расчёт.
 </div>
@@ -736,6 +779,7 @@ x'OR ASCII(SUBSTR((SELECT PASP FROM REESTRFL_RN WHERE UNP='100682474'),1,1)) &gt
     <li><a href="#s10">Артефакты</a></li>
     <li><a href="#s11">Чтение исходника</a></li>
     <li><a href="#s12">Состав колонок: DDL</a></li>
+    <li><a href="#s13">Цепочка доступа и выгрузка</a></li>
   </ol>
 </aside>
 </div>
