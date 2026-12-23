@@ -1,0 +1,132 @@
+{
+ "generatedAt": "2026-12-23T00:57:19Z",
+ "note": "Словарь читается только по квалифицированным именам. Ложь и ошибка Oracle неразличимы — приложение отдаёт их одинаково.",
+ "probes": [
+  {
+   "probe": "строки пакета DBMS_UTILITY видны",
+   "result": "ИСТИНА",
+   "seconds": 5.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "видны строки с именем аргумента (подпрограммы)",
+   "result": "ИСТИНА",
+   "seconds": 4.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "подпрограмма видна по OBJECT_NAME",
+   "result": "ИСТИНА",
+   "seconds": 4.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "ALL_PROCEDURES: пакет UTL_HTTP виден",
+   "result": "ИСТИНА",
+   "seconds": 1.8,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "ALL_PROCEDURES: есть подпрограмма REQUEST",
+   "result": "ИСТИНА",
+   "seconds": 1.8,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "ALL_PROCEDURES: REQUEST принадлежит UTL_HTTP",
+   "result": "не помещается"
+  },
+  {
+   "probe": "ALL_PROCEDURES: видны подпрограммы UTL_FILE",
+   "result": "ИСТИНА",
+   "seconds": 1.7,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "грант EXECUTE на UTL_HTTP есть",
+   "result": "не помещается"
+  },
+  {
+   "probe": "грант выдан роли PUBLIC",
+   "result": "ИСТИНА",
+   "seconds": 1.7,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "грант EXECUTE на UTL_FILE есть",
+   "result": "не помещается"
+  },
+  {
+   "probe": "длина владельца UTL_HTTP не больше 10",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "длина владельца UTL_HTTP больше 10",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "владелец UTL_HTTP — MDSYS",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 1.7,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "владелец UTL_HTTP — ORDSYS",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 1.9,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "владелец UTL_HTTP — DBSNMP",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 1.9,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "владелец UTL_HTTP — WMSYS",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 1.7,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "владелец UTL_HTTP — CTXSYS",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 1.8,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "владелец UTL_HTTP — PUBLIC",
+   "result": "ИСТИНА",
+   "seconds": 1.7,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "объект UTL_HTTP — пакет",
+   "result": "не помещается"
+  },
+  {
+   "probe": "объект UTL_HTTP — синоним",
+   "result": "не помещается"
+  },
+  {
+   "probe": "объект UTL_HTTP — функция",
+   "result": "не помещается"
+  },
+  {
+   "probe": "сетевой вызов на TEST-NET-2 (долгая задержка?)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "сетевой вызов на приватный адрес (долгая задержка?)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  }
+ ]
+}

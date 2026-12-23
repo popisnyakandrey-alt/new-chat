@@ -1,0 +1,54 @@
+{
+ "generatedAt": "2026-12-22T23:42:04Z",
+ "note": "Если длина литерала отличается от ожидаемой, значит имя пакета вырезано из значения инъекции.",
+ "probes": [
+  {
+   "probe": "длина литерала UTL_HTTP (прописными)",
+   "result": true
+  },
+  {
+   "probe": "длина литерала utl_http (строчными)",
+   "result": true
+  },
+  {
+   "probe": "длина литерала UTL_FILE",
+   "result": true
+  },
+  {
+   "probe": "длина литерала DBMS_UTILITY",
+   "result": true
+  },
+  {
+   "probe": "длина литерала DBMS_RANDOM",
+   "result": true
+  },
+  {
+   "probe": "длина литерала UTL_RAW",
+   "result": true
+  },
+  {
+   "probe": "длина литерала DBMS_SCHEDULER",
+   "result": false
+  },
+  {
+   "probe": "вызов UTL_HTTP строчными",
+   "result": false
+  },
+  {
+   "probe": "вызов UTL_HTTP со смешанным регистром",
+   "result": false
+  },
+  {
+   "probe": "вызов UTL_HTTP с разделителем точка в другом месте",
+   "result": false
+  },
+  {
+   "probe": "вызов DBMS_UTILITY (контроль: пакет не режется)",
+   "result": true
+  },
+  {
+   "probe": "вызов UTL_RAW (контроль: пакет не режется)",
+   "result": true
+  }
+ ]
+}

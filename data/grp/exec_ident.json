@@ -1,0 +1,108 @@
+{
+ "generatedAt": "2026-12-23T00:48:00Z",
+ "note": "Ложь и ошибка Oracle неразличимы: приложение отдаёт их одинаково. Различить разбор (ORA-00904, мгновенно) и сетевой вызов (виснет до таймаута) можно только по времени ответа.",
+ "probes": [
+  {
+   "probe": "локальный объект UTL_HTTP в схеме приложения",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 5.6,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "локальный объект UTL_FILE в схеме приложения",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 4.5,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "в базе есть объект SYS.UTL_HTTP",
+   "result": "ИСТИНА",
+   "seconds": 2.5,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "в базе есть объект SYS.UTL_FILE",
+   "result": "ИСТИНА",
+   "seconds": 1.9,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "владелец UTL_HTTP — API_MNS_PORTAL (15 знаков)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 2.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "владелец UTL_HTTP — SYS (3 знака)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 1.8,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "у UTL_HTTP больше 10 подпрограмм",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "у UTL_HTTP не больше 10 подпрограмм",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "контроль: подпрограмма GET_HASH_VALUE видна",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "подпрограмма REQUEST видна",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "подпрограмма GET_BODY_CHARS видна",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "подпрограмма FOPEN видна",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "SYS.UTL_HTTP.REQUEST на тихий адрес (тайминг)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "SYS.UTL_HTTP.REQUEST к аудируемому хосту, код 200",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "SYS.UTL_HTTP.REQUEST к аудируемому хосту, код 301",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "контроль ожидания: SYS.DBMS_LOCK.SLEEP(6)=1",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "длина литерала SYS.UTL_HTTP (12 знаков)",
+   "result": "ИСТИНА",
+   "seconds": 1.2,
+   "http": "HTTP 200"
+  }
+ ]
+}

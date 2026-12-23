@@ -1,0 +1,94 @@
+{
+ "generatedAt": "2026-12-23T02:04:06Z",
+ "note": "Стоимость формы пробы по USER_SOURCE: LONG-колонка делает агрегат дорогим, EXISTS — дешёвым.",
+ "probes": [
+  {
+   "probe": "EXISTS + INSTR + TYPE",
+   "bytes": 93,
+   "seconds": [
+    4.61,
+    4.61,
+    2.63
+   ],
+   "result": true,
+   "median": 4.61
+  },
+  {
+   "probe": "EXISTS + INSTR без TYPE",
+   "bytes": 73,
+   "seconds": [
+    2.67,
+    2.21,
+    1.94
+   ],
+   "result": true,
+   "median": 2.21
+  },
+  {
+   "probe": "MIN(NAME) — агрегат",
+   "bytes": 107,
+   "seconds": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "result": "ошибка: ValueError",
+   "median": 0.0
+  },
+  {
+   "probe": "MIN(NAME) — первый символ равенством",
+   "bytes": 115,
+   "seconds": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "result": "ошибка: ValueError",
+   "median": 0.0
+  },
+  {
+   "probe": "MIN(NAME) — первый символ диапазоном",
+   "bytes": 129,
+   "seconds": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "result": "ошибка: ValueError",
+   "median": 0.0
+  },
+  {
+   "probe": "MIN(LINE) — агрегат",
+   "bytes": 107,
+   "seconds": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "result": "ошибка: ValueError",
+   "median": 0.0
+  },
+  {
+   "probe": "счётчик объектов схемы",
+   "bytes": 71,
+   "seconds": [
+    2.27,
+    2.0,
+    1.63
+   ],
+   "result": true,
+   "median": 2.0
+  },
+  {
+   "probe": "счётчик функций по словарю",
+   "bytes": 61,
+   "seconds": [
+    1.54,
+    1.86,
+    1.86
+   ],
+   "result": true,
+   "median": 1.86
+  }
+ ]
+}

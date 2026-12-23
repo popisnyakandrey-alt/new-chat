@@ -1,0 +1,38 @@
+{
+ "generatedAt": "2026-12-22T23:39:43Z",
+ "note": "Пробы строго последовательные: канал отдаёт один бит, параллельные запросы дают нестабильные тайминги.",
+ "probes": [
+  {
+   "probe": "пробел в литерале: длина",
+   "result": true
+  },
+  {
+   "probe": "пробел в литерале: длина без него",
+   "result": true
+  },
+  {
+   "probe": "UTL_HTTP.URLENCODE без пробела",
+   "result": false
+  },
+  {
+   "probe": "UTL_HTTP.URLENCODE с пробелом",
+   "result": false
+  },
+  {
+   "probe": "DBMS_RANDOM.VALUE (контроль вызова функции)",
+   "result": true
+  },
+  {
+   "probe": "DBMS_UTILITY.GET_HASH_VALUE (контроль вызова с аргументами)",
+   "result": true
+  },
+  {
+   "probe": "UTL_HTTP.URLENCODE, аргумент собран через CHR(32)",
+   "result": null
+  },
+  {
+   "probe": "UTL_HTTP.BODY_HEX_TO_STRING (вторая функция пакета)",
+   "result": false
+  }
+ ]
+}

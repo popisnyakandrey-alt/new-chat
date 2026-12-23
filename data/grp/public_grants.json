@@ -1,0 +1,40 @@
+{
+ "generatedAt": "2026-12-22T23:21:35Z",
+ "note": "USER_TAB_PRIVS не показывает гранты роли PUBLIC — их видно только в ALL_TAB_PRIVS. Функциональная проба бьёт по 127.0.0.1:1, наружу не уходит ни одного пакета.",
+ "dictionary": [
+  {
+   "probe": "UTL_FILE: грант PUBLIC",
+   "result": true
+  },
+  {
+   "probe": "UTL_HTTP: грант PUBLIC",
+   "result": true
+  },
+  {
+   "probe": "DBMS_SCHEDULER: грант PUBLIC",
+   "result": true
+  },
+  {
+   "probe": "DBMS_XMLGEN: грант PUBLIC",
+   "result": true
+  },
+  {
+   "probe": "контроль: прямой грант UTL_FILE",
+   "result": false
+  },
+  {
+   "probe": "контроль: есть гранты PUBLIC на пакеты SYS",
+   "result": false
+  }
+ ],
+ "functional": [
+  {
+   "probe": "UTL_HTTP.REQUEST вызывается",
+   "result": false
+  },
+  {
+   "probe": "UTL_FILE доступен как пакет",
+   "result": true
+  }
+ ]
+}

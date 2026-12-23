@@ -1,0 +1,198 @@
+{
+ "generatedAt": "2026-12-23T02:07:43Z",
+ "note": "Дешёвые проверки словаря: права на каталоги DIRECTORY и сигнатуры функций прикладной схемы. Столбец TEXT — LONG, обращение к нему дорого, поэтому объект ищется по USER_ARGUMENTS, а не по тексту исходника.",
+ "catalog": [
+  {
+   "probe": "в базе есть объекты DIRECTORY",
+   "result": true
+  },
+  {
+   "probe": "список каталогов читается",
+   "result": true
+  },
+  {
+   "probe": "сессия владеет каталогом DIRECTORY",
+   "result": false
+  },
+  {
+   "probe": "у сессии есть READ на каталоги",
+   "result": false
+  },
+  {
+   "probe": "у сессии есть WRITE на каталоги",
+   "result": false
+  },
+  {
+   "probe": "есть гранты PUBLIC на каталоги",
+   "result": false
+  }
+ ],
+ "counts": [
+  {
+   "probe": "в схеме есть функции",
+   "result": true
+  },
+  {
+   "probe": "функции с аргументом VARCHAR2",
+   "result": true
+  },
+  {
+   "probe": "функции с тремя и более аргументами",
+   "result": true
+  },
+  {
+   "probe": "функции с пятью и более аргументами",
+   "result": true
+  },
+  {
+   "probe": "в USER_SOURCE есть строка с UTL_FILE",
+   "result": true
+  },
+  {
+   "probe": "в USER_SOURCE есть строка с EXECUTE IMM",
+   "result": true
+  }
+ ],
+ "arguments": [
+  {
+   "argument": "SQL",
+   "result": false
+  },
+  {
+   "argument": "CMD",
+   "result": true
+  },
+  {
+   "argument": "TXT",
+   "result": true
+  },
+  {
+   "argument": "DIR",
+   "result": false
+  },
+  {
+   "argument": "URL",
+   "result": true
+  },
+  {
+   "argument": "SQLQ",
+   "result": false
+  },
+  {
+   "argument": "TEXT",
+   "result": false
+  },
+  {
+   "argument": "PATH",
+   "result": false
+  },
+  {
+   "argument": "FILE",
+   "result": false
+  },
+  {
+   "argument": "QUERY",
+   "result": false
+  },
+  {
+   "argument": "STMNT",
+   "result": false
+  },
+  {
+   "argument": "SCRIPT",
+   "result": false
+  },
+  {
+   "argument": "EXPR",
+   "result": true
+  },
+  {
+   "argument": "BODY",
+   "result": false
+  },
+  {
+   "argument": "INPUT",
+   "result": false
+  },
+  {
+   "argument": "SRC",
+   "result": true
+  },
+  {
+   "argument": "SQLCMD",
+   "result": false
+  },
+  {
+   "argument": "FILENAME",
+   "result": false
+  },
+  {
+   "argument": "FILENAME_",
+   "result": false
+  },
+  {
+   "argument": "FILEPATH",
+   "result": false
+  },
+  {
+   "argument": "QUERYSQL",
+   "result": false
+  },
+  {
+   "argument": "SQLTEXT",
+   "result": false
+  },
+  {
+   "argument": "COMMAND",
+   "result": false
+  },
+  {
+   "argument": "STATEMENT",
+   "result": false
+  },
+  {
+   "argument": "DIRECTORY",
+   "result": false
+  },
+  {
+   "argument": "P_SQL",
+   "result": false
+  },
+  {
+   "argument": "P_FILE",
+   "result": true
+  },
+  {
+   "argument": "P_PATH",
+   "result": false
+  },
+  {
+   "argument": "P_QUERY",
+   "result": false
+  },
+  {
+   "argument": "P_TEXT",
+   "result": false
+  },
+  {
+   "argument": "V_SQL",
+   "result": false
+  },
+  {
+   "argument": "V_FILE",
+   "result": false
+  },
+  {
+   "argument": "V_PATH",
+   "result": false
+  },
+  {
+   "argument": "SQL_QUERY",
+   "result": false
+  },
+  {
+   "argument": "SQL_CMD",
+   "result": false
+  }
+ ]
+}

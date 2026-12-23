@@ -1,0 +1,42 @@
+{
+ "generatedAt": "2026-12-22T23:33:31Z",
+ "note": "USER_TAB_PRIVS показывает только прямые гранты и не видит гранты роли PUBLIC — на этом строился прежний вывод «EXECUTE не выдан». OWNER в этом контексте не читается.",
+ "probes": [
+  {
+   "probe": "UTL_FILE: EXECUTE у PUBLIC",
+   "result": true
+  },
+  {
+   "probe": "UTL_HTTP: EXECUTE у PUBLIC",
+   "result": true
+  },
+  {
+   "probe": "DBMS_SCHEDULER: EXECUTE у PUBLIC",
+   "result": null
+  },
+  {
+   "probe": "DBMS_UTILITY: EXECUTE у PUBLIC",
+   "result": true
+  },
+  {
+   "probe": "контроль вызова: DBMS_UTILITY.GET_HASH_VALUE",
+   "result": true
+  },
+  {
+   "probe": "контроль вызова: DBMS_RANDOM.VALUE",
+   "result": true
+  },
+  {
+   "probe": "контроль вызова: UTL_RAW (PUBLIC, без эффектов)",
+   "result": true
+  },
+  {
+   "probe": "UTL_HTTP.REQUEST на петлю (ожидается ложь при успешном вызове)",
+   "result": false
+  },
+  {
+   "probe": "UTL_FILE: пакет виден в словаре",
+   "result": true
+  }
+ ]
+}

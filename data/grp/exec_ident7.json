@@ -1,0 +1,31 @@
+{
+ "generatedAt": "2026-12-23T01:40:41Z",
+ "note": "Маркер найден в коде приложения — важно, в каком объекте он лежит: из точки инъекции вызываются только функции. Ложь и ошибка Oracle приложение отдаёт одинаково.",
+ "markers": {
+  "UTL_FILE": {
+   "FUNCTION": true,
+   "PACKAGE BODY": true,
+   "PROCEDURE": false,
+   "TRIGGER": false
+  },
+  "UTL_HTTP": {
+   "FUNCTION": false,
+   "PACKAGE BODY": true,
+   "PROCEDURE": false,
+   "TRIGGER": false
+  },
+  "EXECUTE IMM": {
+   "FUNCTION": true,
+   "PACKAGE BODY": true,
+   "PROCEDURE": false,
+   "TRIGGER": false
+  },
+  "ALTER SESSION": {
+   "FUNCTION": false,
+   "PACKAGE BODY": null,
+   "PROCEDURE": false,
+   "TRIGGER": false
+  }
+ },
+ "catalog": []
+}

@@ -15,10 +15,10 @@
   {
    "pos": 67,
    "line": 1095,
-   "name": "",
-   "owner": "",
-   "text": "",
-   "length": 0
+   "name": "SDO_NET",
+   "owner": "MDSYS",
+   "text": "  -- the variant using the cursor to facilitate the calls made by JDBC\n",
+   "length": 71
   }
  ]
 }

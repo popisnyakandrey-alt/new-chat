@@ -1,0 +1,29 @@
+{
+ "generatedAt": "2026-12-22T23:03:41Z",
+ "sections": [
+  "owner",
+  "counts"
+ ],
+ "ownerHints": {
+  "API_MNS_PORTAL": false,
+  "MNS": false,
+  "API": false,
+  "SYS": false,
+  "SYSTEM": false,
+  "MNS_PORTAL": false
+ },
+ "markerCounts": {
+  "EXECUTE IMM": null,
+  "ALTER SESSION": null,
+  "UTL_FILE": null,
+  "UTL_HTTP": null,
+  "GRANT": null,
+  "CREATE OR REPLACE": null,
+  "CONNECT BY": null,
+  "HOST_NAME": null,
+  "DBMS_XMLGEN": null,
+  "SOAP": null,
+  "jdbc": null,
+  "PASSWORD": null
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "generatedAt": "2026-12-23T00:36:21Z",
+ "note": "Признак выполнения вызова: длина литерала совпадает, ответ на «тихий» адрес задерживается (Oracle ждёт таймаут соединения), а условие по коду HTTP даёт «истину». Ложь и ошибка Oracle неразличимы — приложение отдаёт их одинаково.",
+ "probes": [
+  {
+   "probe": "длина литерала URL (21 символ)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.9,
+   "http": "HTTP 200",
+   "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+  },
+  {
+   "probe": "длина литерала домена аудируемого хоста (27 символов)",
+   "result": "ИСТИНА",
+   "seconds": 4.2,
+   "http": "HTTP 200",
+   "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]"
+  },
+  {
+   "probe": "длина литерала имени вызова (16 символов)",
+   "result": "ИСТИНА",
+   "seconds": 3.5,
+   "http": "HTTP 200",
+   "body": "//OK[0,2,1,[\"by.sws.grp.shared.dispatch.SearchDataResult/3130186957\",\"java.util.ArrayList/4159755760\"],0,7]"
+  },
+  {
+   "probe": "в ALL_ARGUMENTS есть подпрограмма REQUEST",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200",
+   "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+  },
+  {
+   "probe": "UTL_HTTP.REQUEST на тихий адрес 10.255.255.1 (тайминг)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200",
+   "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+  },
+  {
+   "probe": "UTL_HTTP.REQUEST на порт 1 (ожидаемо мгновенный отказ)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200",
+   "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+  },
+  {
+   "probe": "UTL_HTTP.REQUEST на петлю, порт 80 (тайминг)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200",
+   "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+  },
+  {
+   "probe": "UTL_HTTP.REQUEST к аудируемому хосту, код 200",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200",
+   "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+  },
+  {
+   "probe": "UTL_HTTP.REQUEST к аудируемому хосту, код 301",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200",
+   "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+  },
+  {
+   "probe": "UTL_HTTP.REQUEST к аудируемому хосту, код 404",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200",
+   "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+  },
+  {
+   "probe": "UTL_HTTP.REQUEST к аудируемому хосту без указания порта",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200",
+   "body": "//EX[2,1,[\"com.gwtplatform.dispatch.shared.ActionException/2451163915\",\"По заданным критериям данных не найдено.\"],0,7]"
+  }
+ ]
+}

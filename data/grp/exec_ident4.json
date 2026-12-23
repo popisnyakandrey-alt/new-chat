@@ -1,0 +1,148 @@
+{
+ "generatedAt": "2026-12-23T01:08:38Z",
+ "note": "Ветка CASE WHEN 1=2 разбирается и проверяет право на вызов, но функцию не выполняет: истина означает, что имя разрешается и EXECUTE есть. Ложь и ошибка Oracle приложение отдаёт одинаково.",
+ "probes": [
+  {
+   "probe": "словарь: строки UTL_HTTP видны",
+   "result": "ИСТИНА",
+   "seconds": 5.6,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "словарь: у UTL_HTTP видны строки аргументов",
+   "result": "не помещается"
+  },
+  {
+   "probe": "словарь: у UTL_HTTP видна подпрограмма REQUEST",
+   "result": "не помещается"
+  },
+  {
+   "probe": "словарь: у UTL_HTTP виден аргумент URL",
+   "result": "не помещается"
+  },
+  {
+   "probe": "словарь: у UTL_FILE видны строки аргументов",
+   "result": "не помещается"
+  },
+  {
+   "probe": "контроль словаря: DBMS_UTILITY видна",
+   "result": "не помещается"
+  },
+  {
+   "probe": "контроль словаря: DBMS_SYSTEM не видна",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 4.6,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "объект UTL_HTTP — пакет",
+   "result": "не помещается"
+  },
+  {
+   "probe": "объект UTL_HTTP — синоним",
+   "result": "не помещается"
+  },
+  {
+   "probe": "владелец пакета UTL_HTTP — SYS",
+   "result": "ИСТИНА",
+   "seconds": 4.5,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "владелец синонима UTL_HTTP — PUBLIC",
+   "result": "ИСТИНА",
+   "seconds": 1.7,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "есть публичный синоним UTL_HTTP",
+   "result": "ИСТИНА",
+   "seconds": 2.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "грант EXECUTE на UTL_HTTP",
+   "result": "не помещается"
+  },
+  {
+   "probe": "грант на UTL_HTTP выдан роли PUBLIC",
+   "result": "ИСТИНА",
+   "seconds": 1.6,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "грант EXECUTE на UTL_FILE",
+   "result": "не помещается"
+  },
+  {
+   "probe": "грант EXECUTE на DBMS_UTILITY",
+   "result": "не помещается"
+  },
+  {
+   "probe": "разбор: UTL_HTTP.REQUEST допустим (без вызова)",
+   "result": "ИСТИНА",
+   "seconds": 1.8,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "разбор: SYS.UTL_HTTP.REQUEST допустим (без вызова)",
+   "result": "ИСТИНА",
+   "seconds": 1.7,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "контроль разбора: несуществующий пакет (ожидаем ложь)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "контроль разбора: DBMS_UTILITY.GET_HASH_VALUE (ожидаем истину)",
+   "result": "ИСТИНА",
+   "seconds": 1.7,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "контроль разбора: SYS.DBMS_UTILITY.GET_HASH_VALUE (ожидаем истину)",
+   "result": "ИСТИНА",
+   "seconds": 1.7,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "текст URL доходит целиком (example.com)",
+   "result": "ИСТИНА",
+   "seconds": 1.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "текст URL доходит целиком (аудируемый хост)",
+   "result": "ИСТИНА",
+   "seconds": 1.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "сеть: запрос к example.com, код 200",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "сеть: запрос к example.com, ответ не пустой",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "сеть: запрос к аудируемому хосту, код 200",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "сеть: чёрный адрес с таймаутом 5 с (долгая задержка = идёт соединение)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  }
+ ]
+}

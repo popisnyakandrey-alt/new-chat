@@ -1,0 +1,50 @@
+{
+ "generatedAt": "2026-12-23T00:29:01Z",
+ "note": "Видимость пакета в ALL_ARGUMENTS означает привилегию у сессии: словарь показывает аргументы только доступных объектов. Контроль — DBMS_SYSTEM, доступный только владельцу. Функция отличается от процедуры полем FUNCTION_NAME: из контекста SELECT вызываются только функции.",
+ "probes": [
+  {
+   "probe": "контроль: DBMS_SYSTEM (доступен только владельцу)",
+   "result": false
+  },
+  {
+   "probe": "UTL_HTTP виден в ALL_ARGUMENTS",
+   "result": true
+  },
+  {
+   "probe": "UTL_FILE виден в ALL_ARGUMENTS",
+   "result": true
+  },
+  {
+   "probe": "контроль: DBMS_UTILITY виден (PUBLIC, вызывается)",
+   "result": true
+  },
+  {
+   "probe": "DBMS_SCHEDULER виден в ALL_ARGUMENTS",
+   "result": true
+  },
+  {
+   "probe": "DBMS_PIPE виден в ALL_ARGUMENTS",
+   "result": false
+  },
+  {
+   "probe": "у UTL_FILE FOPEN — функция",
+   "result": false
+  },
+  {
+   "probe": "у UTL_HTTP есть функция REQUEST",
+   "result": false
+  },
+  {
+   "probe": "грант на UTL_HTTP принадлежит SYS",
+   "result": false
+  },
+  {
+   "probe": "в базе есть объекты DIRECTORY",
+   "result": true
+  },
+  {
+   "probe": "есть гранты PUBLIC на каталоги",
+   "result": false
+  }
+ ]
+}

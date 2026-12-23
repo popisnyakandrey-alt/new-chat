@@ -1,0 +1,70 @@
+{
+ "generatedAt": "2026-12-22T23:53:08Z",
+ "note": "OWNER в этом контексте не читается (разрешается в колонку внешнего запроса приложения), поэтому ownership не проверяется; сопоставление по TABLE_NAME.",
+ "probes": [
+  {
+   "probe": "UTL_HTTP: строк в ALL_TAB_PRIVS всего",
+   "result": true
+  },
+  {
+   "probe": "UTL_HTTP: строк у PUBLIC",
+   "result": true
+  },
+  {
+   "probe": "UTL_HTTP: строк с правом EXECUTE",
+   "result": true
+  },
+  {
+   "probe": "UTL_FILE: строк в ALL_TAB_PRIVS всего",
+   "result": true
+  },
+  {
+   "probe": "UTL_FILE: строк у PUBLIC",
+   "result": true
+  },
+  {
+   "probe": "UTL_FILE: строк с правом EXECUTE",
+   "result": true
+  },
+  {
+   "probe": "DBMS_SCHEDULER: строк у PUBLIC",
+   "result": null
+  },
+  {
+   "probe": "DBMS_XMLGEN: строк у PUBLIC",
+   "result": true
+  },
+  {
+   "probe": "контроль DBMS_UTILITY: строк у PUBLIC",
+   "result": true
+  },
+  {
+   "probe": "в схеме есть объект UTL_HTTP",
+   "result": false
+  },
+  {
+   "probe": "в схеме есть объект UTL_FILE",
+   "result": false
+  },
+  {
+   "probe": "в схеме есть исходник пакета UTL_HTTP",
+   "result": false
+  },
+  {
+   "probe": "ALL_ARGUMENTS: у UTL_HTTP есть REQUEST",
+   "result": null
+  },
+  {
+   "probe": "ALL_ARGUMENTS: у UTL_HTTP есть URLENCODE",
+   "result": null
+  },
+  {
+   "probe": "ALL_ARGUMENTS: у UTL_HTTP есть BODY_HEX_TO_STRING",
+   "result": null
+  },
+  {
+   "probe": "контроль ALL_ARGUMENTS: у DBMS_UTILITY есть GET_HASH_VALUE",
+   "result": null
+  }
+ ]
+}

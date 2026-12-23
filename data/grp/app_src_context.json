@@ -1,0 +1,64 @@
+{
+ "generatedAt": "2026-12-22T23:13:24Z",
+ "urlSchemes": {
+  "http": false,
+  "https": false,
+  "xml": false,
+  "ftp": false,
+  "ldap": false,
+  "file": false,
+  "soap": false,
+  "jms": false,
+  "tcp": false,
+  "mailto": false,
+  "data": false,
+  "urn": false,
+  "ws": false,
+  "wss": false,
+  "jdbc": false,
+  "oracle": false,
+  "svn": false,
+  "gopher": false
+ },
+ "packageMembers": {
+  "utl_http": [],
+  "UTL_HTTP": [],
+  "utl_file": [
+   "F"
+  ],
+  "UTL_FILE": [
+   "F"
+  ]
+ },
+ "sidWords": {
+  "SID": true,
+  "CONSID": false,
+  "PRESID": false,
+  "RESID": false,
+  "INSID": false,
+  "SUBSID": false,
+  "SID=": false,
+  "=SID": false,
+  "SID ": true,
+  " SID": false,
+  "SID)": true,
+  "SID,": true,
+  "SID;": true,
+  "SID.": false
+ },
+ "urlWords": {
+  "URL": true,
+  "CURL": false,
+  "URL=": false,
+  "=URL": false,
+  "URL ": false,
+  " URL": true,
+  "URL)": false,
+  "URL.": true,
+  "URL,": false,
+  "URL_": false,
+  "MYURL": false,
+  "DBURL": false,
+  "BASEURL": false
+ }
+}

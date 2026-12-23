@@ -1,0 +1,112 @@
+{
+ "generatedAt": "2026-12-23T01:22:41Z",
+ "note": "Значения читаются из словаря через MIN(...) — длина, затем сравнение с ожидаемым. Ложь и ошибка Oracle приложение отдаёт одинаково, поэтому «ЛОЖЬ/ОШИБКА» означает «не совпало». Право EXECUTE на UTL_HTTP/UTL_FILE доказано разбором вызова (CASE WHEN 1=2), поэтому наличие права на каталог решает, читаются ли файлы сервера.",
+ "probes": [
+  {
+   "probe": "длина привилегии на UTL_HTTP = 7 (EXECUTE)",
+   "result": "ИСТИНА",
+   "seconds": 5.1,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "привилегия на UTL_HTTP — EXECUTE",
+   "result": "ИСТИНА",
+   "seconds": 4.6,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "длина привилегии на UTL_FILE = 7 (EXECUTE)",
+   "result": "ИСТИНА",
+   "seconds": 1.9,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "привилегия на UTL_FILE — EXECUTE",
+   "result": "ИСТИНА",
+   "seconds": 2.0,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "длина привилегии на DBMS_UTILITY = 7 (EXECUTE)",
+   "result": "ИСТИНА",
+   "seconds": 2.1,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "владелец каталога DATA_PUMP_DIR — длина 15 (API_MNS_PORTAL)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 1.9,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "владелец каталога DATA_PUMP_DIR — API_MNS_PORTAL",
+   "result": "не помещается"
+  },
+  {
+   "probe": "владелец каталога XMLDIR — длина 15 (API_MNS_PORTAL)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 1.8,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "есть ли в базе каталоги DIRECTORY",
+   "result": "ИСТИНА",
+   "seconds": 1.8,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "длина имени первого каталога = 12 (DATA_PUMP_DIR)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 2.6,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "есть ли гранты на каталоги DIRECTORY",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "есть ли гранты на каталоги от PUBLIC",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "есть ли гранты READ на каталоги",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "есть ли гранты WRITE на каталоги",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "есть ли у сессии гранты как у получателя",
+   "result": "ИСТИНА",
+   "seconds": 3.0,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "привилегия CREATE JOB есть в сессии",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 1.7,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "привилегия CREATE ANY DIRECTORY есть в сессии",
+   "result": "ИСТИНА",
+   "seconds": 1.9,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "привилегия CREATE ANY TABLE есть в сессии",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 2.0,
+   "http": "HTTP 200"
+  }
+ ]
+}

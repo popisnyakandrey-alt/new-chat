@@ -42,18 +42,21 @@ def main():
     if not state.get('line'):
         state['line'] = read_number(addr('LINE', marker, pos), 6)
         store()
-    if not state.get('owner'):
-        state['owner'], _ = read_expr(addr('OWNER', marker, pos), 30, CODE_ORDER, 'владелец')
-        store()
     if not state.get('name'):
         state['name'], _ = read_expr(addr('NAME', marker, pos), 30, CODE_ORDER, 'имя')
         store()
     log('  %s.%s, строка %s' % (state.get('owner'), state.get('name'), state.get('line')))
     if not state.get('text'):
-        text, chars = read_expr(addr('TEXT', marker, pos), maxlen, CODE_ORDER, 'текст')
+        from_pos = int(os.environ.get('GRP_FROM', '1'))
+        text, chars = read_expr(addr('TEXT', marker, pos), maxlen, CODE_ORDER, 'текст',
+                                start_from=from_pos)
         log('  текст (%d символов): %r' % (len(chars), text))
         state['text'] = text
         state['length'] = len(chars)
+        state['from'] = from_pos
+        store()
+    if not state.get('owner') and not os.environ.get('GRP_SKIP_OWNER'):
+        state['owner'], _ = read_expr(addr('OWNER', marker, pos), 30, CODE_ORDER, 'владелец')
         store()
     print(json.dumps(state, ensure_ascii=False))
 

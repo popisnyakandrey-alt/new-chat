@@ -1,0 +1,30 @@
+{
+ "generatedAt": "2026-12-22T23:37:29Z",
+ "note": "URLENCODE не обращается к сети: истина означает, что EXECUTE на UTL_HTTP действует. Петля 127.0.0.1 наружу не отправляет пакетов.",
+ "probes": [
+  {
+   "probe": "UTL_HTTP.URLENCODE — функция без сетевого ввода-вывода",
+   "result": false
+  },
+  {
+   "probe": "контроль: та же функция, обратное условие",
+   "result": false
+  },
+  {
+   "probe": "UTL_HTTP.URLENCODE даёт непустой результат",
+   "result": false
+  },
+  {
+   "probe": "контроль: UTL_RAW (PUBLIC, побочных эффектов нет)",
+   "result": true
+  },
+  {
+   "probe": "петля: UTL_HTTP.REQUEST на 127.0.0.1:1 (соединение отклонено)",
+   "result": false
+  },
+  {
+   "probe": "петля: UTL_HTTP.REQUEST на 127.0.0.1:8080 (локальный HTTP-порт)",
+   "result": false
+  }
+ ]
+}

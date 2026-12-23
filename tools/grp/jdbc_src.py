@@ -90,7 +90,7 @@ def read_code_fast(expr, pos):
     return lo
 
 
-def read_expr(expr, maxlen, order, label=''):
+def read_expr(expr, maxlen, order, label='', start_from=1):
     """Текст выражения посимвольно. Возвращает строку и карту кодов.
 
     Позиции читаются партиями по BATCH: как только партия подряд пуста, строка
@@ -110,7 +110,7 @@ def read_expr(expr, maxlen, order, label=''):
         return pos, None
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        for start in range(1, maxlen + 1, BATCH):
+        for start in range(start_from, maxlen + 1, BATCH):
             block = list(range(start, min(start + BATCH, maxlen + 1)))
             got = 0
             for pos, code in pool.map(read_position, block):

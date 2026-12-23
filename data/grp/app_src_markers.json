@@ -1,0 +1,209 @@
+{
+ "generatedAt": "2026-12-22T23:06:33Z",
+ "markers": {
+  "jdbc": {
+   "found": false,
+   "meaning": "маркер JDBC — строки подключения"
+  },
+  "jdbc:": {
+   "found": false,
+   "meaning": "префикс строки подключения"
+  },
+  "thin:": {
+   "found": false,
+   "meaning": "тонкий драйвер Oracle"
+  },
+  "oracle:thin": {
+   "found": false,
+   "meaning": "тонкий драйвер Oracle"
+  },
+  "1521": {
+   "found": false,
+   "meaning": "порт прослушивателя Oracle"
+  },
+  "@grpp": {
+   "found": false,
+   "meaning": "имя узла базы"
+  },
+  "getConnection": {
+   "found": false,
+   "meaning": "открытие соединения из кода"
+  },
+  "setPassword": {
+   "found": false,
+   "meaning": "передача пароля"
+  },
+  "DataSource": {
+   "found": false,
+   "meaning": "источник данных"
+  },
+  "PASSWORD": {
+   "found": false,
+   "meaning": "литерал пароля"
+  },
+  "IDENTIFIED BY": {
+   "found": false,
+   "meaning": "создание учётной записи"
+  },
+  "SERVICE_NAME": {
+   "found": false,
+   "meaning": "имя службы в строке подключения"
+  },
+  "DSN": {
+   "found": false,
+   "meaning": "имя источника данных"
+  },
+  "LOGIN": {
+   "found": false,
+   "meaning": "логин в строке подключения"
+  },
+  "WALLET": {
+   "found": false,
+   "meaning": "кошелёк Oracle"
+  },
+  "EXECUTE IMMEDIATE": {
+   "found": true,
+   "meaning": "динамический SQL"
+  },
+  "EXECUTE IMMEDIATE ": {
+   "found": true,
+   "meaning": "динамический SQL с пробелом"
+  },
+  "ALTER SESSION SET": {
+   "found": true,
+   "meaning": "смена параметров сессии"
+  },
+  "UTL_FILE": {
+   "found": true,
+   "meaning": "работа с файлами сервера"
+  },
+  "FOPEN": {
+   "found": false,
+   "meaning": "открытие файла (UTL_FILE.FOPEN)"
+  },
+  "FILE_WRITE": {
+   "found": false,
+   "meaning": "запись в файл"
+  },
+  "utl_file": {
+   "found": true,
+   "meaning": "работа с файлами сервера в нижнем регистре"
+  },
+  "UTL_HTTP": {
+   "found": true,
+   "meaning": "исходящие HTTP-запросы"
+  },
+  "utl_http": {
+   "found": true,
+   "meaning": "исходящие HTTP-запросы в нижнем регистре"
+  },
+  "UTL_HTTP.open": {
+   "found": false,
+   "meaning": "открытие HTTP-соединения"
+  },
+  "UTL_HTTP.REQUEST": {
+   "found": false,
+   "meaning": "HTTP-запрос"
+  },
+  "DBMS_XMLGEN": {
+   "found": true,
+   "meaning": "генерация XML"
+  },
+  "SOAP": {
+   "found": true,
+   "meaning": "вызов SOAP-сервиса"
+  },
+  "http://": {
+   "found": false,
+   "meaning": "URL в коде"
+  },
+  "https://": {
+   "found": false,
+   "meaning": "URL в коде"
+  },
+  "://": {
+   "found": true,
+   "meaning": "схема URL"
+  },
+  "CONNECT BY": {
+   "found": true,
+   "meaning": "оператор иерархического запроса, а не подключение"
+  },
+  "CONNECT(": {
+   "found": false,
+   "meaning": "вызов CONNECT"
+  },
+  "HOST_NAME": {
+   "found": true,
+   "meaning": "имя узла в коде"
+  },
+  "DBMS_UTILITY.NAME": {
+   "found": true,
+   "meaning": "разбор параметров"
+  },
+  "GRANT ": {
+   "found": true,
+   "meaning": "выдача прав в коде"
+  },
+  "CREATE OR REPLACE": {
+   "found": true,
+   "meaning": "создание объектов в коде"
+  },
+  "utl_http.request": {
+   "found": false,
+   "meaning": ""
+  },
+  "utl_http.open": {
+   "found": false,
+   "meaning": ""
+  },
+  "utl_http.set": {
+   "found": false,
+   "meaning": ""
+  },
+  "utl_file.fopen": {
+   "found": false,
+   "meaning": ""
+  },
+  "utl_file.fclose": {
+   "found": true,
+   "meaning": ""
+  },
+  "utl_file.fwrite": {
+   "found": false,
+   "meaning": ""
+  },
+  "DBMS_XMLGEN.": {
+   "found": true,
+   "meaning": ""
+  },
+  "SOAP.": {
+   "found": false,
+   "meaning": ""
+  },
+  "EXECUTE IMMEDIATE v": {
+   "found": false,
+   "meaning": ""
+  },
+  "ALTER SESSION SET ": {
+   "found": true,
+   "meaning": ""
+  },
+  "dbms_xmlgen": {
+   "found": true,
+   "meaning": ""
+  },
+  "soap": {
+   "found": true,
+   "meaning": ""
+  },
+  "utl_http.request(": {
+   "found": false,
+   "meaning": ""
+  },
+  "utl_file.fopen(": {
+   "found": false,
+   "meaning": ""
+  }
+ }
+}

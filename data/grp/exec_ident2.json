@@ -1,0 +1,96 @@
+{
+ "generatedAt": "2026-12-23T00:52:43Z",
+ "note": "Все обращения к словарю квалифицированы: неквалифицированные имена столбцов в этом контексте разрешаются в область видимости внешнего запроса приложения, и чтение даёт ложь.",
+ "probes": [
+  {
+   "probe": "контроль: GET_HASH_VALUE видна",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.8,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "подпрограмма REQUEST видна",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "подпрограмма BODY_HEX_TO_STRING видна",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "подпрограмма GET_BODY_CHARS видна",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "подпрограмма FOPEN видна",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "подпрограмма SLEEP видна",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "видимый UTL_HTTP принадлежит SYS",
+   "result": "ИСТИНА",
+   "seconds": 5.8,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "в схеме приложения есть свой UTL_HTTP",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 4.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "в схеме приложения есть свой UTL_FILE",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 4.7,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "в схеме приложения есть исходник пакета UTL_HTTP",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 3.1,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "UTL_HTTP.BODY_HEX_TO_STRING — чистая функция (контроль EXECUTE)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "SYS.UTL_HTTP.BODY_HEX_TO_STRING — то же через SYS",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.2,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "UTL_FILE: функция FILE_LENGTH? (контроль видимости пакета)",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "контроль ожидания: DBMS_LOCK.SLEEP(6)=1",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  },
+  {
+   "probe": "контроль ожидания: SYS.DBMS_LOCK.SLEEP(6)=1",
+   "result": "ЛОЖЬ/ОШИБКА",
+   "seconds": 0.3,
+   "http": "HTTP 200"
+  }
+ ]
+}
