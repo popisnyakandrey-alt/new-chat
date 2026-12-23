@@ -1,0 +1,17 @@
+{
+ "cln": "4270138B022PB8",
+ "probes": {
+  "DROZHD заполнено": false,
+  "DREGR заполнено": false,
+  "DREG заполнено (контроль)": true,
+  "XMLPASP заполнен (контроль)": true,
+  "XML: тег ROZH": false,
+  "XML: тег DATR": false,
+  "XML: тег DATVYD": false,
+  "XML: тег DROJ": false,
+  "XML: тег DOB": false,
+  "XML: тег BIRTH": false,
+  "XML: длина > 50": false,
+  "XML: длина > 200": false
+ }
+}

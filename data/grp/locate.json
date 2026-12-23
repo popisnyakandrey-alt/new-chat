@@ -1,0 +1,11 @@
+{
+ "MNS04001 по CLN": false,
+ "MNS04001 по CUNPF": false,
+ "TNS04011 по CLN": "ошибка: The read operation timed out",
+ "NRZ04001 по CLN": false,
+ "WNS04001 по CLN": false,
+ "REESTRFL_REM по фамилии": false,
+ "REESTRFL_REM по паспорту": false,
+ "TNS11001 по CUNP": false,
+ "контроль: TNS04001 по CLN": true
+}
