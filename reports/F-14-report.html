@@ -91,7 +91,18 @@
 
   .foot{border-top:1px solid var(--line); margin-top:60px; padding-top:18px; color:var(--muted); font-size:12.5px}
   .row-good{color:var(--teal)} .row-bad{color:var(--alarm)} .row-mid{color:var(--warn)}
-  @media print{aside{display:none} .wrap{display:block}}
+  @media print{
+    aside{display:none} .wrap{display:block}
+    html,body{background:var(--bg)!important;color:var(--fg)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    main{padding:0 6mm}
+    h2{break-after:avoid;page-break-after:avoid}
+    h3{break-after:avoid;page-break-after:avoid}
+    .lead,.tile,.grid2,tr{break-inside:avoid;page-break-inside:avoid}
+    table{break-inside:auto}
+    thead{display:table-header-group}
+    .foot{margin-top:18px;padding-top:12px}
+    header.doc{break-after:avoid}
+  }
 </style>
 </head>
 <body>
@@ -109,7 +120,8 @@
     <span class="chip">Протокол: GWT-RPC</span>
     <span class="chip">СУБД: Oracle 12c</span>
     <span class="chip ok">Схема: API_MNS_PORTAL · 62 таблицы</span>
-    <span class="chip">Отчёт: 20.12.2026</span>
+    <span class="chip">Отчёт: 23.12.2026</span>
+    <span class="chip ok">Поиск по ФИО: субъект найден</span>
     <span class="chip">Ревизия: feature/full-people-extraction</span>
   </div>
 </header>
@@ -757,6 +769,57 @@ x'OR ASCII(SUBSTR((SELECT PASP FROM REESTRFL_RN WHERE UNP='100682474'),1,1)) &gt
   <p>В исходниках прикладных схем нет ни одного литерала пароля: слова <code>password</code> и <code>PASSWORD</code> встречаются только в пакетах <code>SYS</code>, конструкции <code>IDENTIFIED BY</code> нет, кириллических паролей нет. Параметры подключения в коде есть — <code>HOST</code>, <code>SERVICE_NAME</code>, <code>SID</code>, <code>URL</code>, <code>DSN</code>, <code>LOGIN</code>, <code>WALLET</code>, <code>PRIVATE_JDBC</code>, — а сам пароль приходит извне базы: из конфигурации сервера приложения или кошелька. Это смещает вектор за пределы СУБД: чтобы забрать пароль, нужен доступ к конфигурации приложения, а не к базе. Отдельной таблицы с параметрами подключения в схеме нет — счётчик таблиц, в имени которых встречается <code>JDBC</code>, равен нулю: реквизиты зашиты в код.</p>
 </section>
 
+<section id="s14">
+  <h2><span class="num">14</span>Поиск субъекта по ФИО без УНП (23.12.2026)</h2>
+  <div class="lead">
+    <h3>Уточнённая модель предиката приложения</h3>
+    <p>Запрос поиска физического лица строится так: <code>FULL_NAME = &lt;значение слота ФИО&gt; AND UNP = '&lt;значение слота УНП&gt;'</code>. Из-за приоритета операций ветка <code>OR</code>, пришедшая из инъекции, <strong>выходит за скобку с ФИО</strong>: <code>FULL_NAME = :fio AND UNP = 'x'OR (1=1)</code> читается как <code>(FULL_NAME = :fio AND UNP = 'x') OR (1=1)</code>. Отсюда два следствия, которые меняют метод: условие проверяется <strong>по всему реестру</strong> (10 598 420 строк, 1,3–4,2 с на пробу), а значение ФИО в слоте на выборку не влияет — строка реестра читается по УНП при любом переданном ФИО.</p>
+    <p>Проверено пробой: запрошено «Логойко Антон Юрьевич» — прочитана строка «Логойко Валерий Кононович». Прежний вывод «ФИО обязан совпадать точно» верен для <em>карточки ответа</em> (канал A) и неверен для чтения строки реестра.</p>
+  </div>
+  <h3>Сравнение имени — через <code>RAWTOHEX</code></h3>
+  <p><code>INSTR</code> приложение отсекает: контроль на заведомо известной строке даёт ложь. <code>RAWTOHEX</code> работает — сравнение идёт по сырым байтам строки (база однобайтовая, cp1251), поэтому фамилия ищется условием <code>SUBSTR(RAWTOHEX(FULL_NAME),1,2k)='&lt;hex cp1251 фамилии&gt;'</code>, где <code>2k</code> — ровно два байта на символ. Длина среза обязана соответствовать длине фамилии: срез «Лесковская» на 24 hex (12 байт) не совпадает с 20 байтами фамилии и даёт ложь. Кириллические литералы, переданные в cp1251, не проходят — кадр GWT-RPC декодируется как UTF-8, поэтому байты литерала в базу попадают искажёнными; рабочий способ — сравнение через hex.</p>
+  <table>
+    <thead><tr><th>Шаг</th><th>Форма</th><th>Затраты</th></tr></thead>
+    <tbody>
+      <tr><td>Совпадение фамилии</td><td class="mono">SUBSTR(RAWTOHEX(FULL_NAME),1,14)='&lt;hex cp1251 «Логойко»&gt;'</td><td class="num">4,7 с</td></tr>
+      <tr><td>Цифра УНП — по одной пробе</td><td class="mono">… AND SUBSTR(UNP,1,j)='&lt;префикс&gt;'</td><td class="num">90 проб / 239 с</td></tr>
+      <tr><td>Ветвление на позиции</td><td class="mono">несколько истинных цифр</td><td class="num">несколько однофамильцев</td></tr>
+      <tr><td>Чтение строки реестра</td><td class="mono">&lt;УНП&gt;'AND (&lt;условие&gt;)--</td><td class="num">591 запрос / 21 с</td></tr>
+    </tbody>
+  </table>
+  <div class="lead crit">
+    <h3>Результат запроса «Логойко Антон Юрьевич»</h3>
+    <p><strong>В реестре ЕГРЗ человека с таким именем нет.</strong> Фамилия «Логойко» в реестре уникальна — на каждой из девяти позиций цифр УНП истинным был ровно один кандидат, то есть ветвления не возникло. Единственная запись с этой фамилией принадлежит другому человеку.</p>
+  </div>
+  <h3>Карточка найденного субъекта</h3>
+  <table>
+    <thead><tr><th>Поле</th><th>Значение</th><th>Источник</th></tr></thead>
+    <tbody>
+      <tr><td>ФИО</td><td class="mono">Логойко Валерий Кононович</td><td>REESTRFL_RN.FULL_NAME</td></tr>
+      <tr><td>УНП</td><td class="mono">600858270</td><td>REESTRFL_RN.UNP</td></tr>
+      <tr><td>Паспорт</td><td class="mono">MC0925705</td><td>REESTRFL_RN.PASP</td></tr>
+      <tr><td>Идентификационный номер</td><td class="mono">3120142B067PB5</td><td>REESTRFL_RN.CLN</td></tr>
+      <tr><td>Статус записи</td><td class="mono">1</td><td>REESTRFL_RN.STATE</td></tr>
+      <tr><td>Код ИМНС</td><td class="mono">619</td><td>REESTRFL_RN.IMNS</td></tr>
+      <tr><td>Дата обновления записи</td><td class="mono">27.06.2022</td><td>REESTRFL_RN.UPDATE_DATE</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="tile"><div class="v">1</div><div class="l">запись с фамилией «Логойко» во всём реестре — 10,6 млн строк</div></div>
+    <div class="tile"><div class="v">239 с</div><div class="l">поиск УНП по фамилии: 90 проб, по одной на цифру</div></div>
+    <div class="tile"><div class="v">21 с</div><div class="l">чтение семи полей строки реестра — 591 запрос</div></div>
+    <div class="tile"><div class="v">0</div><div class="l">совпадений фамилии «Логойко» в локальных выгрузках: 1 174 записи реестра и список исключённых из ЕГР</div></div>
+  </div>
+  <h3>Карточка ответа (канал A) требует точного УНП</h3>
+  <p>При подставленном УНП приложение отсекает строки с несовпадающим значением и отдаёт пустой ответ (107 байт) — что с верным ФИО, что с чужим. Полезная карточка с данными приходит только при точном совпадении пары УНП+ФИО (контроль: УНП 100870774 → 235 байт, поля <code>['', '104', 'Готовко Ева Алексеевна', '100870774']</code>). Именно поэтому данные извлекаются только слепым оракулом, а не через тело ответа.</p>
+  <div class="lead warn">
+    <h3>Предел метода: тяжёлые подзапросы нельзя пускать пачками</h3>
+    <p>Чтение семи колонок декларации <code>TNS04001</code> в четыре потока положило канал: после него таймаут отдаёт даже тривиальная проба <code>(1=1)</code> (60 с), а одиночная коррелированная проба <code>LENGTH((SELECT MIN(DROZHD) FROM TNS04001 WHERE CUNPF=UNP))BETWEEN 1 AND 999</code> не укладывается в 240 с, тогда как у другого субъекта тот же приём шёл 5–12 с. Поля декларации (дата рождения, адрес, контакты) для найденного субъекта поэтому <strong>не вычитаны</strong>: читать их следует строго последовательно и после остывания сервиса.</p>
+  </div>
+  <h3>Инструменты фазы</h3>
+  <p><code>tools/grp/name_unp.py</code> — УНП по фамилии (hex + пробы по цифрам), <code>name_any.py</code> — подстрока имени в любой позиции ФИО, <code>name_cond.py</code> и <code>name_diag.py</code> — батарея условий и диагностика функций и кодировки на известной строке, <code>name_card.py</code> — проверка карточного канала, <code>quick_card.py</code> — строка реестра и декларация по УНП, <code>decl_probe.py</code> и <code>health_check.py</code> — проверка наличия значения в декларации и отзывчивости канала. Регламент — раздел 10 в <code>docs/F-14-extraction-runbook.md</code>.</p>
+</section>
+
 <div class="foot">
   F-14 · аудит безопасности государственного реестра плательщиков РБ · отчёт подготовлен по результатам проверки через публичный эндпоинт поиска. Все числовые значения в отчёте получены запросами к сервису; оценочные величины помечены как расчёт.
 </div>
@@ -780,6 +843,7 @@ x'OR ASCII(SUBSTR((SELECT PASP FROM REESTRFL_RN WHERE UNP='100682474'),1,1)) &gt
     <li><a href="#s11">Чтение исходника</a></li>
     <li><a href="#s12">Состав колонок: DDL</a></li>
     <li><a href="#s13">Цепочка доступа и выгрузка</a></li>
+    <li><a href="#s14">Поиск субъекта по ФИО</a></li>
   </ol>
 </aside>
 </div>
